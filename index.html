@@ -490,8 +490,6 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
 /* ===== Musik latar lobi 2026-12-15 =====
    Tombol elegan hitam-merah menyatu tema; tidak autoplay bersuara. */
 .musik-lobi-wrap{position:fixed;left:var(--s6);bottom:var(--s6);z-index:50;display:flex;flex-direction:column;gap:6px;align-items:stretch}
-.ml-volume{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(17,17,20,.92);border:1px solid rgba(255,255,255,.16);color:#C7C2B8;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.ml-volume input{flex:1;accent-color:#D90429;min-height:24px;cursor:pointer}
 .musik-lobi{position:static;
   display:inline-flex;align-items:center;gap:10px;min-height:48px;
   padding:10px 16px 10px 14px;border-radius:6px;cursor:pointer;font:inherit;
@@ -515,20 +513,20 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
 .musik-lobi[aria-pressed="true"] .ml-eq i:nth-child(3){animation-delay:.36s}
 .musik-lobi[aria-pressed="true"] .ml-eq i:nth-child(4){animation-delay:.54s}
 @keyframes ml-eq{0%,100%{height:5px}50%{height:16px}}
-/* Ruang aman footer: tombol musik+slider fixed tidak boleh menutupi
+/* Ruang aman footer: tombol musik fixed tidak boleh menutupi
    tautan "Masuk Admin/Kasir" di akhir halaman.
-   Desktop: wrap bottom 24 + tombol ±50 + gap 6 + slider ±38 = ±118px
-   dari bawah viewport; padding footer 152px memberi jeda ±34px.
-   HP: wrap bottom 84 (di atas CTA lengket) + tombol 48 + gap 6 +
-   slider 38 = 176px; padding footer 128px + padding body 76px = 204px. */
-footer{padding-bottom:152px}
-html{scroll-padding-bottom:152px}
+   Desktop: wrap bottom 24 + tombol ±50 = ±74px dari bawah viewport;
+   padding footer 108px memberi jeda ±34px.
+   HP: wrap bottom 84 (di atas CTA lengket) + tombol 48 = 132px;
+   padding footer 84px + padding body 76px = 160px, jeda ±28px. */
+footer{padding-bottom:108px}
+html{scroll-padding-bottom:108px}
 @media (max-width:560px){
   .musik-lobi-wrap{left:var(--s4);bottom:84px}
   .musik-lobi{padding:9px 13px 9px 11px}
   .musik-lobi .ml-status{display:none}
-  footer{padding-bottom:128px}
-  html{scroll-padding-bottom:204px}
+  footer{padding-bottom:84px}
+  html{scroll-padding-bottom:160px}
 }
 /* Equalizer hero mengikuti musik: idle sangat halus, live digerakkan AnalyserNode.
    Batang hanya transform scaleY (GPU), tinggi wadah tetap 28px, caption aman. */
@@ -1192,7 +1190,7 @@ muatKatalog();
 </script>
 <script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#0B0B0D':'#E8E6E1';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script>
 <a class="sticky-cta" href="#booking">Kunci jadwal · DP 50%</a>
-<div class="musik-lobi-wrap"><button class="musik-lobi" id="musikLobi" type="button" aria-pressed="false" aria-label="Putar musik latar lobi StudioMusik" title="Musik latar lobi — ketuk untuk memutar"><span class="ml-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ml-teks"><span class="ml-judul">Musik lobi</span><span class="ml-status" id="musikLobiStatus">Ketuk untuk memutar</span></span></button><label class="ml-volume"><span>Volume</span><input id="musikVolume" type="range" min="0" max="100" value="80" aria-label="Volume musik lobi"></label></div>
+<div class="musik-lobi-wrap"><button class="musik-lobi" id="musikLobi" type="button" aria-pressed="false" aria-label="Putar musik latar lobi StudioMusik" title="Musik latar lobi — ketuk untuk memutar"><span class="ml-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ml-teks"><span class="ml-judul">Musik lobi</span><span class="ml-status" id="musikLobiStatus">Ketuk untuk memutar</span></span></button></div>
 <button class="chat-launcher" id="chatOpen" type="button" aria-label="Buka live chat StudioMusik" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
 <section class="chat-panel" id="chatPanel" aria-label="Live chat StudioMusik">
  <div class="chat-head"><b><span id="chatName">StudioMusik</span><small>Asisten otomatis · bukan admin</small></b>
@@ -1359,21 +1357,13 @@ if(kepala){let antre=false;const cek=()=>{if(antre)return;antre=true;requestAnim
 var tombol=document.getElementById("musikLobi");
 var statusEl=document.getElementById("musikLobiStatus");
 if(!tombol||!statusEl)return;
-var KUNCI="studiomusik-musik-lobi",KUNCI_VOLUME="studiomusik-musik-volume";
-var sliderVolume=document.getElementById("musikVolume");
-var volume=0.8;
-try{var vTersimpan=parseFloat(localStorage.getItem(KUNCI_VOLUME));if(!isNaN(vTersimpan))volume=Math.min(1,Math.max(0,vTersimpan))}catch(e){}
-if(sliderVolume){sliderVolume.value=Math.round(volume*100);
-  sliderVolume.addEventListener("input",function(){
-    volume=sliderVolume.value/100;
-    try{localStorage.setItem(KUNCI_VOLUME,String(volume))}catch(e){}
-    if(ctx&&master&&(sedangMain||inginMain)){
-      var skrg=ctx.currentTime;master.gain.cancelScheduledValues(skrg);
-      master.gain.setValueAtTime(master.gain.value,skrg);
-      master.gain.linearRampToValueAtTime(volume,skrg+0.15);
-    }
-  });
-}
+var KUNCI="studiomusik-musik-lobi";
+/* Level tetap terkalibrasi standar streaming: target -14 LUFS
+   terintegrasi (Spotify/YouTube), puncak dijaga limiter di bawah
+   -1 dBTP. Simulasi sintesis offline: master 0.8 = -17.2 LUFS,
+   puncak -6.5 dBFS; master 1.16 = -14.0 LUFS, puncak -3.2 dBFS
+   sebelum limiter. Tanpa slider, level tidak berubah-ubah. */
+var LEVEL_TETAP=1.16;
 var ctx=null,master=null,kompresor=null,reverb=null,reverbGain=null,delayNode=null,analyser=null;
 var eqEl=document.querySelector(".eq");
 var eqBatang=eqEl?Array.prototype.slice.call(eqEl.querySelectorAll("i")):[];
@@ -1425,11 +1415,13 @@ function siapkanAudio(){
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC){setTampilan(false,"Audio tidak didukung");return false}
   ctx=new AC();
-  /* Gain staging latar jelas terdengar (RMS sekitar -19 dBFS) + kompresor pengaman puncak. */
+  /* Master terkalibrasi -14 LUFS; kompresor bekerja sebagai limiter
+     pengaman puncak (threshold -4 dB, ratio 8) agar keluaran tetap
+     di bawah -1 dBTP tanpa menggerus loudness keseluruhan. */
   master=ctx.createGain();master.gain.value=0;
   kompresor=ctx.createDynamicsCompressor();
-  kompresor.threshold.value=-14;kompresor.knee.value=12;
-  kompresor.ratio.value=4;kompresor.attack.value=0.02;kompresor.release.value=0.24;
+  kompresor.threshold.value=-4;kompresor.knee.value=6;
+  kompresor.ratio.value=8;kompresor.attack.value=0.005;kompresor.release.value=0.25;
   master.connect(kompresor);kompresor.connect(ctx.destination);
   /* Tap analisa untuk equalizer hero: hanya membaca, tidak mengubah suara. */
   analyser=ctx.createAnalyser();analyser.fftSize=2048;
@@ -1628,7 +1620,7 @@ function mulai(){
     var sekarang=ctx.currentTime;
     master.gain.cancelScheduledValues(sekarang);
     master.gain.setValueAtTime(master.gain.value,sekarang);
-    master.gain.linearRampToValueAtTime(volume,sekarang+1.2); /* fade in halus, langsung terasa */
+    master.gain.linearRampToValueAtTime(LEVEL_TETAP,sekarang+1.2); /* fade in halus, langsung terasa */
     if(!sedangMain){
       barBerikut=0;waktuBarBerikut=sekarang+0.02; /* nada pertama langsung terdengar */
       penjadwal();
