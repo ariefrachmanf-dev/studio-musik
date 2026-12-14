@@ -59,7 +59,7 @@ h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 6px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
 .toolbar select{width:auto}
 .btn{display:inline-block;background:var(--teal);color:#FFF;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
-html[data-theme="dark"] .btn{color:#04211C}
+html[data-theme="dark"] .btn:not(.ghost):not(.danger){color:#04211C}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.small{padding:7px 12px;font-size:14px}
 .btn.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 55%,transparent)}
@@ -70,7 +70,7 @@ thead th{border-top:0;color:var(--mut);font-size:13px;letter-spacing:.06em;text-
 tbody tr:hover{background:color-mix(in srgb,var(--teal-soft) 45%,transparent)}
 td .acts{display:flex;gap:8px;flex-wrap:wrap}
 .pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal-strong)}
-html[data-theme="dark"] .pill{color:var(--teal)}
+html[data-theme="dark"] .pill:not(.warn):not(.ok):not(.bad){color:var(--teal)}
 .pill.warn{background:var(--amber-soft);color:var(--amber)}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
@@ -171,6 +171,15 @@ dialog{border-radius:12px}
 .preview-mini{border-radius:10px;padding:20px;background:var(--surface)}
 .preview-mini h3{font-size:24px}
 @media(max-width:700px){.wrap,main.wrap{padding:0 16px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px}.stat b{font-size:24px}.toolbar .grow{flex-basis:100%}.tabs{display:flex;width:100%}.tabs button{flex:1;padding:7px 8px;font-size:13px}footer{padding:18px 16px 28px}}
+/* perbaikan-kontras-admin-2026-12-14 */
+:root{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn.danger:hover{background:var(--bad-soft)}
+html[data-theme="dark"] .btn.ghost{border-color:#FFFFFF61}
+html[data-theme="dark"] .btn.danger{border-color:color-mix(in srgb,var(--bad) 70%,transparent)}
+.pill.warn{color:#9A4408}
+html[data-theme="dark"] .pill.warn{color:var(--amber)}
+::placeholder{color:var(--mut);opacity:1}
 </style>
 </head>
 <body class="terkunci">
