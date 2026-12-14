@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F4F8F7">
+<meta name="theme-color" content="#E8E6E1">
 <meta name="robots" content="noindex,nofollow">
-<script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#071627':'#F4F8F7'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0B0B0D':'#E8E6E1'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 <title>Dashboard Admin StudioMusik | Primovia</title>
 <meta name="description" content="Dashboard admin StudioMusik: kelola alat musik, member, studio, booking, pembayaran, dan media audio/foto/video lewat API Spring dan MySQL.">
 
@@ -19,7 +19,7 @@
 :root{
   color-scheme:light;
   --navy:#0A1F33; --mint:#5EEAD4; --teal:#0F766E; --teal-strong:#0B5F58;
-  --bg:#F4F8F7; --surface:#FFFFFF; --surface-2:#EDF4F2;
+  --bg:#E8E6E1; --surface:#FFFFFF; --surface-2:#EDF4F2;
   --ink:#0A1F33; --mut:#33566B; --line:#D8E4E0;
   --teal-soft:#CCFBF1; --amber:#92400E; --amber-soft:#FEF3C7;
   --ok:#166534; --ok-soft:#DCFCE7; --bad:#991B1B; --bad-soft:#FEE2E2;
@@ -35,8 +35,8 @@
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#071627; --surface:#0A1F33; --surface-2:#10293F;
-  --ink:#F2F7F5; --mut:#B9CBD6; --line:rgba(255,255,255,.16);
+  --bg:#0B0B0D; --surface:#0A1F33; --surface-2:#10293F;
+  --ink:#F2EFE9; --mut:#C7C2B8; --line:rgba(255,255,255,.16);
   --teal:#5EEAD4; --teal-strong:#99F6E4; --teal-soft:#134E4A; --on-teal:#0A1F33;
   --amber:#FBBF24; --amber-soft:#33270F; --ok:#86EFAC; --ok-soft:#123324;
   --bad:#FCA5A5; --bad-soft:#3B1A1A;
@@ -67,19 +67,19 @@ header{position:sticky;top:0;z-index:40;background:var(--glass);
 .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:#fff;margin-right:auto}
 .brand-name{font-size:var(--fs-20);font-weight:800;letter-spacing:-.02em}
 .brand-name span{color:var(--mint)}
-.brand small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#B9CBD6}
+.brand small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C7C2B8}
 nav{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
-nav a{color:#E6FFFA;text-decoration:none;font-weight:600;font-size:14px;
+nav a{color:#F2EFE9;text-decoration:none;font-weight:600;font-size:14px;
   padding:var(--s3);min-height:44px;display:inline-flex;align-items:center;border-radius:var(--r-ctl);
   transition:background-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
-nav a:hover{background:rgba(94,234,212,.16)}
+nav a:hover{background:rgba(255,90,78,.18)}
 nav a:active{transform:scale(.96)}
 .admin-btn,.lihat-btn,.keluar-btn{border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:var(--s2) var(--s4)}
-.keluar-btn{background:transparent;color:#E6FFFA;font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+.keluar-btn{background:transparent;color:#F2EFE9;font:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
 .role-badge{background:var(--mint);color:var(--on-mint);font-size:var(--fs-13);font-weight:700;
   padding:var(--s1) var(--s3);border-radius:var(--r-pill)}
 .theme-toggle{display:inline-flex;border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:2px}
-.theme-toggle button{background:transparent;border:0;color:#B9CBD6;cursor:pointer;
+.theme-toggle button{background:transparent;border:0;color:#C7C2B8;cursor:pointer;
   min-width:44px;min-height:44px;border-radius:var(--r-pill);display:grid;place-items:center;
   transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .theme-toggle button[aria-pressed="true"]{background:var(--mint);color:var(--on-mint)}
@@ -191,12 +191,12 @@ td select[data-status]{width:auto;min-height:44px;padding:var(--s2) var(--s3);fo
 .tampil-grid .full{grid-column:1/-1}
 .kat-rows{display:grid;gap:var(--s3);margin:var(--s4) 0}
 .kat-row{display:grid;grid-template-columns:1fr 200px;gap:var(--s4)}
-.preview-mini{background:var(--navy);color:#F2F7F5;border-radius:var(--r-card);
+.preview-mini{background:var(--navy);color:#F2EFE9;border-radius:var(--r-card);
   padding:var(--s6);margin:var(--s6) 0}
 .pm-badge{background:var(--teal-soft);color:var(--teal-strong);font-size:var(--fs-13);
   font-weight:700;padding:var(--s1) var(--s3);border-radius:var(--r-pill)}
 .preview-mini h3{font-size:var(--fs-25);margin:var(--s3) 0 var(--s2)}
-.preview-mini p{color:#B9CBD6;margin:0}
+.preview-mini p{color:#C7C2B8;margin:0}
 .tampil-acts{display:flex;gap:var(--s3);flex-wrap:wrap}
 dialog{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);
   color:var(--ink);padding:0;width:min(480px,calc(100vw - 32px));box-shadow:var(--shadow-lg)}
@@ -205,7 +205,7 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
 .dlg-body h2{font-size:var(--fs-25)}
 .dlg-acts{display:flex;gap:var(--s3);justify-content:flex-end;margin-top:var(--s6)}
 .toast{position:fixed;left:50%;bottom:var(--s6);transform:translate(-50%,16px);z-index:55;
-  background:var(--navy);color:#E6FFFA;border:1px solid var(--glass-line);
+  background:var(--navy);color:#F2EFE9;border:1px solid var(--glass-line);
   padding:var(--s3) var(--s6);border-radius:var(--r-pill);font-weight:600;font-size:14px;
   opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -288,6 +288,77 @@ dialog::backdrop{animation:sm-fade 180ms var(--ease)}
 .empty{animation:sm-rise var(--dur-med) var(--ease)}
 @media (prefers-reduced-motion:reduce){
   html.motion .login-card,dialog[open],.empty{animation:none!important}
+}
+</style>
+
+<style>
+/* ===== Grade Linkin Park 2026-12-15 =====
+   Gelap, gritty, desaturasi, industrial: hitam arang, abu beton,
+   putih tulang, merah sinyal menggantikan mint sebagai aksen utama.
+   Tanpa logo/artwork band. Fungsi dan animasi scroll tidak berubah. */
+:root{
+  --navy:#111114; --mint:#D90429; --teal:#B3001B; --teal-strong:#8F0016;
+  --bg:#E8E6E1; --surface:#F5F3EF; --surface-2:#DDD9D2;
+  --ink:#141416; --mut:#4A4A4F; --line:#C9C4BB;
+  --teal-soft:#F3D9D7; --amber:#8A4B00; --amber-soft:#F1E2C8;
+  --ok:#1E6B3A; --ok-soft:#DCE8DC; --bad:#8F0F2E; --bad-soft:#F3D7DE;
+  --on-teal:#FFFFFF; --on-mint:#FFFFFF;
+  --glass:rgba(17,17,20,.82); --glass-line:rgba(255,90,78,.45);
+  --shadow:0 1px 2px rgba(0,0,0,.14),0 12px 32px rgba(0,0,0,.14);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.18),0 24px 48px rgba(0,0,0,.28);
+  --r-card:10px; --r-ctl:6px;
+}
+html[data-theme="dark"]{
+  --bg:#0B0B0D; --surface:#17171A; --surface-2:#222227;
+  --ink:#F2EFE9; --mut:#C7C2B8; --line:rgba(242,239,233,.18);
+  --teal:#FF6B5E; --teal-strong:#FF8A7A; --teal-soft:#3A1114; --on-teal:#141416;
+  --amber:#F0B35E; --amber-soft:#332211; --ok:#8FD0A0; --ok-soft:#16281B;
+  --bad:#FF9DB0; --bad-soft:#33141C;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 32px rgba(0,0,0,.45);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.55),0 24px 48px rgba(0,0,0,.6);
+}
+/* Vignette + dinding industrial samar */
+body{background-image:
+  radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.28) 100%),
+  repeating-linear-gradient(90deg,transparent 0 119px,rgba(128,128,135,.05) 119px 120px)}
+html[data-theme="light"] body{background-image:
+  radial-gradient(120% 90% at 50% 0%,transparent 60%,rgba(20,20,22,.12) 100%),
+  repeating-linear-gradient(90deg,transparent 0 119px,rgba(20,20,22,.045) 119px 120px)}
+/* Film grain halus di atas segalanya, tanpa gambar eksternal */
+body::after{content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+html[data-theme="light"] body::after{opacity:.035}
+/* Tipografi tegas ala poster */
+h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1{text-shadow:2px 0 rgba(217,4,41,.38),-2px 0 rgba(140,140,150,.38)}
+.brand-name span{color:#FF7A6E}
+@keyframes lp-glitch{0%,92%,100%{text-shadow:none}94%{text-shadow:2px 0 rgba(217,4,41,.8),-2px 0 rgba(160,160,170,.8)}96%{text-shadow:-2px 0 rgba(217,4,41,.8),2px 0 rgba(160,160,170,.8)}}
+.brand-name{animation:lp-glitch 7s steps(1) infinite}
+/* Tombol menyudut industrial, bukan pill lembut */
+.btn,.pick,.sticky-cta{border-radius:6px}
+.btn{box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.hero-cta .btn:first-child:hover,.summary .btn:hover{background:#B3001B;color:#fff}
+.dp,.sum-meta{color:#FF7A6E}
+.summary{border-top:3px solid var(--mint)}
+.rules-mini li::before{background:#FF5A4E;border-radius:1px}
+/* Foto di-grade desaturasi kontras tinggi + scanline */
+.hero-photo img,.card-photo img{filter:saturate(.42) contrast(1.16) brightness(.93)}
+.card-photo img{filter:saturate(.55) contrast(1.1) brightness(.96)}
+.card:hover .card-photo img{filter:saturate(.8) contrast(1.08)}
+.hero-photo-media::after,.card-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 3px 4px)}
+.hero-photo-media::after{border-radius:var(--r-card)}
+/* Equalizer merah-abu */
+.eq i{background:linear-gradient(180deg,#FF5A4E,#8F0016);opacity:.9}
+.eq i:nth-child(3n){background:linear-gradient(180deg,#C7C2B8,#55555C)}
+/* Status tetap beda bukan hanya warna: bentuk border ikut bicara */
+.badge,.avail,.status-pill,.pill{border:1px solid currentColor}
+.pill.warn,.status-pill{border-style:dashed}
+.pill.bad{border-width:2px}
+::selection{background:#D90429;color:#fff}
+@media (prefers-reduced-motion:reduce){
+  .brand-name{animation:none}
+  .hero h1{text-shadow:none}
 }
 </style>
 </head>
@@ -926,7 +997,7 @@ var meta=document.querySelector('meta[name="theme-color"]');
 function syncTema(){btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===document.documentElement.dataset.theme))})}
 btns.forEach(function(b){b.addEventListener("click",function(){
  var t=b.dataset.themeChoice;document.documentElement.dataset.theme=t;
- if(meta)meta.content=t==="dark"?"#071627":"#F4F8F7";
+ if(meta)meta.content=t==="dark"?"#0B0B0D":"#E8E6E1";
  try{localStorage.setItem("arief-theme",t)}catch(e){}
  syncTema();
 })});
