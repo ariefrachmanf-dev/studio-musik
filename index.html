@@ -1402,19 +1402,22 @@ if(kepala){let antre=false;const cek=()=>{if(antre)return;antre=true;requestAnim
    piano elektrik lembut, pad hangat, bass halus, brush sangat pelan.
    Progresi jazz-lounge Am9–Fmaj9–Cmaj9–G13–Am9–Fmaj9–Dm9–E7sus4,
    72 BPM, terasa seperti menunggu di lobi hotel bintang 5 sebelum konser.
-   Tanpa file audio, tanpa lagu berhak cipta, tanpa autoplay bersuara. */
+   Tanpa file audio, tanpa lagu berhak cipta. Autoplay bersuara dicoba
+   saat halaman dibuka; bila browser memblokirnya, musik mulai pada
+   interaksi pertama pengguna di mana pun di halaman. */
 (function(){
 "use strict";
 var tombol=document.getElementById("musikLobi");
 var statusEl=document.getElementById("musikLobiStatus");
 if(!tombol||!statusEl)return;
 var KUNCI="studiomusik-musik-lobi";
-/* Level tetap terkalibrasi standar streaming: target -14 LUFS
-   terintegrasi (Spotify/YouTube), puncak dijaga limiter di bawah
-   -1 dBTP. Simulasi sintesis offline: master 0.8 = -17.2 LUFS,
-   puncak -6.5 dBFS; master 1.16 = -14.0 LUFS, puncak -3.2 dBFS
-   sebelum limiter. Tanpa slider, level tidak berubah-ubah. */
-var LEVEL_TETAP=1.16;
+/* Level latar lobi hotel bintang 5 / lorong resort: target -23 LUFS
+   terintegrasi, 9 dB di bawah standar streaming -14 LUFS. Di lobi,
+   percakapan dan suasana ruangan yang dominan; musik hanya lapisan
+   latar, terdengar pas tanpa nyaring dan tanpa hilang. Simulasi
+   sintesis offline BS.1770: master 1.16 = -14.0 LUFS; master 0.41
+   = -23.0 LUFS, puncak jauh di bawah limiter. Tanpa slider. */
+var LEVEL_TETAP=0.41;
 var ctx=null,master=null,kompresor=null,reverb=null,reverbGain=null,delayNode=null,analyser=null;
 var eqEl=document.querySelector(".eq");
 var eqBatang=eqEl?Array.prototype.slice.call(eqEl.querySelectorAll("i")):[];
@@ -1466,9 +1469,9 @@ function siapkanAudio(){
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC){setTampilan(false,"Audio tidak didukung");return false}
   ctx=new AC();
-  /* Master terkalibrasi -14 LUFS; kompresor bekerja sebagai limiter
-     pengaman puncak (threshold -4 dB, ratio 8) agar keluaran tetap
-     di bawah -1 dBTP tanpa menggerus loudness keseluruhan. */
+  /* Master terkalibrasi -23 LUFS latar lobi; kompresor tetap sebagai
+     limiter pengaman puncak (threshold -4 dB, ratio 8), praktis tidak
+     bekerja di level ini, hanya jaga-jaga. */
   master=ctx.createGain();master.gain.value=0;
   kompresor=ctx.createDynamicsCompressor();
   kompresor.threshold.value=-4;kompresor.knee.value=6;
@@ -1663,17 +1666,30 @@ if(eqEl&&"IntersectionObserver" in window){
       eqRaf=requestAnimationFrame(langkahEq);
   },{threshold:0.05}).observe(eqEl);
 }
+/* Kurva fade smoothstep (S-curve): mulai dari hening, naik sangat
+   pelan di awal, lembut di tengah, mendarat tanpa sentakan di akhir.
+   Fade pertama 6.5 detik agar tidak mengagetkan; mulai ulang 2.5 detik. */
+function fadeMasuk(durasi){
+  var sekarang=ctx.currentTime,langkah=65,kurva=new Float32Array(langkah);
+  var awal=master.gain.value;
+  for(var i=0;i<langkah;i++){
+    var t=i/(langkah-1),halus=t*t*(3-2*t);
+    kurva[i]=awal+(LEVEL_TETAP-awal)*halus;
+  }
+  master.gain.cancelScheduledValues(sekarang);
+  master.gain.setValueCurveAtTime(kurva,sekarang,durasi);
+}
+var pernahMain=false;
 function mulai(){
   if(!siapkanAudio())return;
   inginMain=true;terjedaTab=false;
   ctx.resume().then(function(){
     if(!inginMain)return;
     var sekarang=ctx.currentTime;
-    master.gain.cancelScheduledValues(sekarang);
-    master.gain.setValueAtTime(master.gain.value,sekarang);
-    master.gain.linearRampToValueAtTime(LEVEL_TETAP,sekarang+1.2); /* fade in halus, langsung terasa */
+    fadeMasuk(pernahMain?2.5:6.5);
+    pernahMain=true;
     if(!sedangMain){
-      barBerikut=0;waktuBarBerikut=sekarang+0.02; /* nada pertama langsung terdengar */
+      barBerikut=0;waktuBarBerikut=sekarang+0.3; /* nada pertama muncul dari hening lewat fade */
       penjadwal();
       timer=setInterval(penjadwal,110);
       sedangMain=true;
@@ -1685,6 +1701,7 @@ function mulai(){
 }
 function jeda(simpan){
   inginMain=false;
+  if(simpan!==false)lepasInteraksi();
   redupkanEq();
   if(ctx&&master){
     var sekarang=ctx.currentTime;
@@ -1714,9 +1731,54 @@ document.addEventListener("visibilitychange",function(){
   }
 });
 window.addEventListener("pagehide",function(){if(sedangMain||inginMain)jeda(false)});
-/* Ingat pilihan, tapi tidak pernah autoplay bersuara saat halaman dibuka. */
-if(pilihanTersimpan()==="on")setTampilan(false,"Ketuk untuk melanjutkan");
-else setTampilan(false,"Ketuk untuk memutar");
+/* Autoplay: coba mulai sendiri saat halaman dibuka. Browser modern
+   (Chrome/HP) memblokir suara sebelum pengguna berinteraksi, jadi bila
+   percobaan itu gagal, musik mulai seketika pada interaksi pertama
+   apa pun di halaman (ketuk/klik/sentuh scroll/tombol keyboard),
+   tanpa harus menekan tombol Musik Lobi, dengan fade in 6.5 detik.
+   Pengguna yang pernah mematikan musik tidak dipaksa bunyi. */
+var interaksiTerpasang=false;
+function lepasInteraksi(){
+  if(!interaksiTerpasang)return;
+  interaksiTerpasang=false;
+  ["pointerdown","touchstart","keydown"].forEach(function(jenis){
+    document.removeEventListener(jenis,interaksiPertama,true);
+  });
+}
+function interaksiPertama(e){
+  if(e.target&&e.target.closest&&e.target.closest("#musikLobi"))return;
+  lepasInteraksi();
+  if(pilihanTersimpan()==="off")return;
+  if(!sedangMain&&!inginMain)mulai();
+}
+function pasangInteraksi(){
+  if(interaksiTerpasang)return;
+  interaksiTerpasang=true;
+  ["pointerdown","touchstart","keydown"].forEach(function(jenis){
+    document.addEventListener(jenis,interaksiPertama,true);
+  });
+}
+if(pilihanTersimpan()==="off"){
+  setTampilan(false,"Ketuk untuk memutar");
+}else{
+  setTampilan(false,"Musik lobi menyusul");
+  if(siapkanAudio()){
+    ctx.resume().then(function(){
+      if(ctx.state==="running"){mulai()}
+      else{setTampilan(false,"Ketuk di mana saja · musik lobi");pasangInteraksi()}
+    }).catch(function(){
+      setTampilan(false,"Ketuk di mana saja · musik lobi");pasangInteraksi();
+    });
+    /* Sebagian browser membiarkan resume() menggantung saat diblokir:
+       bila dalam 600 ms belum jalan, anggap diblokir dan pasang
+       pendengar interaksi pertama. */
+    setTimeout(function(){
+      if(!sedangMain&&!inginMain&&ctx&&ctx.state!=="running"){
+        setTampilan(false,"Ketuk di mana saja · musik lobi");pasangInteraksi();
+      }
+    },600);
+  }
+}
 })();
 </script>
 </body>
