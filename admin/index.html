@@ -90,6 +90,22 @@ dialog::backdrop{background:rgba(7,17,38,.55);backdrop-filter:blur(4px)}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:820px){main.wrap{padding:0 20px;margin-top:16px}main>section{padding:32px 0}footer{padding:28px 20px}.studio-fluid:before{animation-duration:12s}.studio-fluid:after{animation-duration:15s}}
 @media(max-width:560px){.bar{gap:10px;padding:10px 0}.brand{font-size:16px}.brand small{font-size:10px;letter-spacing:.06em}.back{font-size:13px}.back-long{display:none}.bar nav{gap:8px}.theme-toggle button{padding:6px 7px}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:26px}}
+/* login-admin-kasir-2026-12-14 */
+body.terkunci main,body.terkunci footer{display:none}
+body.terkunci .perlu-login{display:none!important}
+.login-wrap{position:relative;z-index:1;max-width:460px;margin:48px auto;padding:0 20px}
+.login-card{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:14px;padding:36px 32px;box-shadow:var(--shadow)}
+.login-card h1{font-size:30px}
+.login-card .field{margin-bottom:14px}
+.login-card label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.login-card .btn{width:100%;text-align:center}
+.akun-demo{margin-top:20px;padding:14px 16px;border:1px dashed color-mix(in srgb,var(--amber) 65%,transparent);border-radius:10px;background:var(--amber-soft);font-size:14px}
+.akun-demo code{font-weight:700}
+.login-err{color:var(--bad);font-weight:600;min-height:1.4em;margin:10px 0}
+.role-badge{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal-strong);font-size:13px;font-weight:800;white-space:nowrap}
+html[data-theme="dark"] .role-badge{color:var(--teal)}
+.keluar-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+@media(max-width:560px){.login-card{padding:28px 22px}.role-badge{display:none}}
 </style>
 <style>/* admin-tampilan-nyambung-2026-12-14 */
 .lihat-btn{display:inline-flex;align-items:center;background:var(--teal);color:#fff!important;font-weight:700;font-size:15px;text-decoration:none;padding:9px 16px;border-radius:10px;white-space:nowrap}
@@ -108,25 +124,48 @@ html[data-theme="dark"] .lihat-btn{color:#04211C!important}
 @media(max-width:700px){.tampil-grid{grid-template-columns:1fr}.kat-row{grid-template-columns:1fr 130px}.back{display:none}.lihat-btn{font-size:13px;padding:8px 12px}}
 </style>
 </head>
-<body>
+<body class="terkunci">
 <div class="studio-fluid" aria-hidden="true"></div>
 <header>
   <div class="wrap bar">
     <a class="brand" href="../" aria-label="StudioMusik admin, kembali ke demo"><span class="brand-name">Studio<span>Musik</span></span><small>Admin · Demo Primovia</small></a>
     <nav aria-label="Navigasi admin">
-      <a class="back" href="../">← <span class="back-long">Kembali ke </span>demo</a>
-      <a class="lihat-btn" href="../">Lihat Website</a>
+      <a class="back perlu-login" href="../">← <span class="back-long">Kembali ke </span>demo</a>
+      <a class="lihat-btn perlu-login" href="../">Lihat Website</a>
+      <span class="role-badge perlu-login" id="roleBadge"></span>
+      <button type="button" class="keluar-btn perlu-login" id="btnKeluar">Keluar</button>
       <div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
     </nav>
   </div>
 </header>
+
+<div class="login-wrap" id="loginWrap">
+  <section class="login-card" aria-labelledby="judulLogin">
+    <p class="eyebrow">StudioMusik</p>
+    <h1 id="judulLogin">Masuk Admin / Kasir</h1>
+    <p class="sub">Halaman admin terkunci. Login dulu sebagai admin atau kasir untuk mengelola alat, member, studio, booking, dan tampilan website.</p>
+    <form id="formLogin" novalidate style="margin-top:24px">
+      <div class="field"><label for="loginUser">Username</label><input id="loginUser" type="text" autocomplete="username" required></div>
+      <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
+      <p class="login-err" id="loginErr" role="alert"></p>
+      <button type="submit" class="btn">Masuk</button>
+    </form>
+    <div class="akun-demo">
+      <strong>Akun demo</strong> (bukan password asli):<br>
+      Admin — <code>admin</code> / <code>admin123</code> (full)<br>
+      Kasir — <code>kasir</code> / <code>kasir123</code> (terbatas, tidak bisa hapus alat/member/studio)
+    </div>
+    <p class="note">Login demo ini jalan di browser (sessionStorage). Login beneran server-side disiapkan di struktur PHP/XAMPP: tabel <code>pengguna</code> + <code>api/login.php</code> (session + hash password, login pertama wajib ganti password).</p>
+    <p class="note"><a href="../">← Kembali ke website StudioMusik</a></p>
+  </section>
+</div>
 
 <main class="wrap">
   <section aria-labelledby="judulAdmin">
     <p class="eyebrow">Dashboard Admin</p>
     <h1 id="judulAdmin">Kelola studio dari satu tempat.</h1>
     <p class="sub">Alat musik, member, studio, dan booking — tambah, ubah, hapus, cari, dan atur status booking.</p>
-    <p class="demo-label"><strong>Mode demo:</strong> data contoh tersimpan di browser kamu (localStorage), <strong>belum terhubung MySQL</strong>. Versi XAMPP-nya disiapkan di folder <code>api/</code>.</p>
+    <p class="demo-label"><strong>Mode demo:</strong> login &amp; data contoh jalan di browser kamu (sessionStorage + localStorage), <strong>belum terhubung MySQL</strong>. Booking dari halaman depan browser ini langsung masuk daftar booking di bawah. Versi XAMPP-nya disiapkan di folder <code>api/</code>.</p>
     <div class="stats" id="stats" aria-label="Ringkasan statistik"></div>
   </section>
 
@@ -152,7 +191,7 @@ html[data-theme="dark"] .lihat-btn{color:#04211C!important}
   </section>
 
 
-  <section aria-labelledby="judulTampilan">
+  <section aria-labelledby="judulTampilan" id="sectionTampilan">
     <p class="eyebrow">Tampilan &amp; Konten Website</p>
     <h2 id="judulTampilan">Ngotak-atik tampilan StudioMusik.</h2>
     <p class="sub">Ubah nama studio, tagline, teks hero, kontak, dan nama + harga katalog. Simpan, lalu buka website — perubahannya langsung kelihatan, termasuk hitung harga booking.</p>
@@ -241,14 +280,12 @@ var SEED={
   {id:"s3",nama:"Studio C — Rekaman",kapasitas:4,harga:90000,fasilitas:"Audio interface, monitor speaker, booth vokal",status:"Maintenance"}
  ],
  booking:[
-  {id:"b1",kode:"SM-240101",member:"Raka Pratama",item:"Studio A — Band Lengkap",tanggal:"2026-12-15",jam:"19:00",durasi:2,total:120000,status:"Disetujui"},
-  {id:"b2",kode:"SM-240102",member:"Sari Wulandari",item:"Gitar Akustik Yamaha F310",tanggal:"2026-12-16",jam:"10:00",durasi:1,total:50000,status:"Menunggu"},
-  {id:"b3",kode:"SM-240103",member:"Budi Santoso",item:"Studio B — Akustik & Vokal",tanggal:"2026-12-14",jam:"16:00",durasi:2,total:80000,status:"Selesai"},
-  {id:"b4",kode:"SM-240104",member:"Dewi Lestari",item:"Keyboard 61 Tuts",tanggal:"2026-12-17",jam:"13:00",durasi:1,total:75000,status:"Menunggu"},
-  {id:"b5",kode:"SM-240105",member:"Raka Pratama",item:"Studio A — Band Lengkap",tanggal:"2026-12-12",jam:"20:00",durasi:3,total:180000,status:"Selesai"},
-  {id:"b6",kode:"SM-240106",member:"Sari Wulandari",item:"Studio B — Akustik & Vokal",tanggal:"2026-12-11",jam:"15:00",durasi:1,total:40000,status:"Batal"}
- ]
-};
+  {id:"b1",kode:"BK-20261214-AA01",member:"Raka Pratama",hp:"081234567890",kodeMember:"MBR-001",item:"Studio A — Band Lengkap",itemId:"studio-a",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-15",jam:"19:00",durasi:2,unit:"jam",total:120000,dp:60000,pembayaran:"DP",metode:"Transfer",status:"Terkonfirmasi",dibuat:"2026-12-14T01:00:00.000Z"},
+  {id:"b2",kode:"BK-20261214-BB02",member:"Sari Wulandari",hp:"081398765432",kodeMember:"",item:"Gitar Akustik",itemId:"gitar-akustik",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-16",jam:"",durasi:1,unit:"hari",total:50000,dp:25000,pembayaran:"Belum Bayar",metode:"",status:"Menunggu Konfirmasi",dibuat:new Date().toISOString()},
+  {id:"b3",kode:"BK-20261213-CC03",member:"Budi Santoso",hp:"085711223344",kodeMember:"MBR-003",item:"Studio B — Akustik & Vokal",itemId:"studio-b",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-14",jam:"16:00",durasi:2,unit:"jam",total:80000,dp:40000,pembayaran:"Lunas",metode:"QRIS",status:"Selesai",dibuat:"2026-12-13T02:00:00.000Z"},
+  {id:"b4",kode:"BK-20261214-DD04",member:"Dewi Lestari",hp:"082155667788",kodeMember:"",item:"Keyboard 61 Tuts",itemId:"keyboard",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-17",jam:"",durasi:1,unit:"hari",total:75000,dp:37500,pembayaran:"Belum Bayar",metode:"",status:"Menunggu Konfirmasi",dibuat:new Date().toISOString()},
+  {id:"b5",kode:"BK-20261212-EE05",member:"Raka Pratama",hp:"081234567890",kodeMember:"MBR-001",item:"Studio A — Band Lengkap",itemId:"studio-a",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-12",jam:"20:00",durasi:3,unit:"jam",total:180000,dp:90000,pembayaran:"Lunas",metode:"Tunai",status:"Selesai",dibuat:"2026-12-12T01:00:00.000Z"}
+ ]};
 
 var CONFIG={
  alat:{label:"Alat Musik",statusField:"kondisi",statusOptions:["Baik","Perlu servis","Rusak"],
@@ -260,37 +297,50 @@ var CONFIG={
  studio:{label:"Studio",statusField:"status",statusOptions:["Tersedia","Maintenance"],
   cols:[["nama","Nama studio"],["kapasitas","Kapasitas"],["harga","Harga / jam","rp"],["fasilitas","Fasilitas"],["status","Status","pill"]],
   fields:[["nama","Nama studio","text",1],["kapasitas","Kapasitas (orang)","number",1],["harga","Harga per jam (Rp)","number",1],["fasilitas","Fasilitas","text",0],["status","Status","select",["Tersedia","Maintenance"]]]},
- booking:{label:"Booking",statusField:"status",statusOptions:["Menunggu","Disetujui","Selesai","Batal"],
-  cols:[["kode","Kode"],["member","Member"],["item","Studio / alat"],["tanggal","Tanggal","tgl"],["jam","Jam"],["durasi","Durasi"],["total","Total","rp"],["status","Status","statusSelect"]],
-  fields:[["kode","Kode booking","text",1],["member","Nama member","text",1],["item","Studio / alat","text",1],["tanggal","Tanggal","date",1],["jam","Jam mulai","time",1],["durasi","Durasi (jam/hari)","number",1],["total","Total (Rp)","number",1],["status","Status","select",["Menunggu","Disetujui","Selesai","Batal"]]]}
+ booking:{label:"Booking",statusField:"status",statusOptions:["Menunggu Konfirmasi","Terkonfirmasi","Selesai","Ditolak","Kedaluwarsa","Batal"],
+  cols:[["kode","Kode"],["member","Nama"],["hp","No. HP"],["item","Studio / alat"],["tanggal","Tanggal","tgl"],["jam","Jam"],["durasi","Durasi"],["total","Total","rp"],["pembayaran","Pembayaran","pill"],["status","Status","statusSelect"]],
+  fields:[["kode","Kode booking","text",1],["member","Nama pemesan","text",1],["hp","No. HP","tel",1],["kodeMember","Kode member (opsional)","text",0],["item","Studio / alat","text",1],["tanggal","Tanggal","date",1],["jam","Jam mulai","time",0],["durasi","Durasi (jam/hari)","number",1],["total","Total (Rp)","number",1],["dp","DP (Rp)","number",0],["pembayaran","Pembayaran","select",["Belum Bayar","DP","Lunas"]],["metode","Metode bayar","select",["","Tunai","Transfer","QRIS"]],["status","Status","select",["Menunggu Konfirmasi","Terkonfirmasi","Selesai","Ditolak","Kedaluwarsa","Batal"]]]}
 };
 var ORDER=["alat","member","studio","booking"];
 var aktif="booking";
+var BOOKING_KEY="studiomusik-booking-v1";
 var db;
 try{db=JSON.parse(localStorage.getItem(KEY))||null}catch(e){db=null}
-if(!db||!db.alat){db=JSON.parse(JSON.stringify(SEED));simpan()}
-function simpan(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+if(!db||!db.alat){db=JSON.parse(JSON.stringify(SEED))}
+(function(){
+ var tersimpan=null; try{tersimpan=JSON.parse(localStorage.getItem(BOOKING_KEY))}catch(e){}
+ if(Array.isArray(tersimpan)&&tersimpan.length)db.booking=tersimpan;
+ var kini=Date.now();
+ db.booking.forEach(function(b){
+  if(b.status==="Menunggu")b.status="Menunggu Konfirmasi";
+  if(b.status==="Disetujui")b.status="Terkonfirmasi";
+  if(!b.pembayaran)b.pembayaran=b.status==="Terkonfirmasi"||b.status==="Selesai"?"DP":"Belum Bayar";
+  if(b.status==="Menunggu Konfirmasi"&&b.dibuat&&(kini-new Date(b.dibuat).getTime()>24*3600*1000))b.status="Kedaluwarsa";
+ });
+})();
+function simpan(){try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem(BOOKING_KEY,JSON.stringify(db.booking))}catch(e){}}
+simpan();
 
 var $=function(id){return document.getElementById(id)};
 var toastTimer;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 function pillClass(v){
- if(["Baik","Aktif","Tersedia","Disetujui","Selesai"].indexOf(v)>-1)return"pill ok";
- if(["Perlu servis","Maintenance","Menunggu"].indexOf(v)>-1)return"pill warn";
- if(["Rusak","Nonaktif","Batal"].indexOf(v)>-1)return"pill bad";
+ if(["Baik","Aktif","Tersedia","Terkonfirmasi","Selesai","Lunas","DP"].indexOf(v)>-1)return"pill ok";
+ if(["Perlu servis","Maintenance","Menunggu Konfirmasi","Belum Bayar"].indexOf(v)>-1)return"pill warn";
+ if(["Rusak","Nonaktif","Batal","Ditolak","Kedaluwarsa"].indexOf(v)>-1)return"pill bad";
  return"pill";
 }
 function fmtTgl(s){if(!s)return"-";var d=new Date(s+"T00:00:00");return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}
 
 function renderStats(){
- var pendapatan=db.booking.filter(function(b){return b.status==="Disetujui"||b.status==="Selesai"}).reduce(function(a,b){return a+Number(b.total||0)},0);
- var menunggu=db.booking.filter(function(b){return b.status==="Menunggu"}).length;
+ var pendapatan=db.booking.filter(function(b){return b.status==="Terkonfirmasi"||b.status==="Selesai"}).reduce(function(a,b){return a+Number(b.total||0)},0);
+ var menunggu=db.booking.filter(function(b){return b.status==="Menunggu Konfirmasi"}).length;
  var cards=[
   ["Total alat musik",db.alat.length,db.alat.reduce(function(a,x){return a+Number(x.stok||0)},0)+" unit stok"],
   ["Member",db.member.length,db.member.filter(function(m){return m.status==="Aktif"}).length+" aktif"],
   ["Studio",db.studio.length,db.studio.filter(function(s){return s.status==="Tersedia"}).length+" tersedia"],
-  ["Booking",db.booking.length,menunggu+" menunggu persetujuan"],
-  ["Pendapatan contoh",rp(pendapatan),"dari booking disetujui + selesai"]
+  ["Booking",db.booking.length,menunggu+" menunggu konfirmasi"],
+  ["Pendapatan contoh",rp(pendapatan),"dari booking terkonfirmasi + selesai"]
  ];
  $("stats").innerHTML=cards.map(function(c){return'<div class="stat"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div>'}).join("");
 }
@@ -324,7 +374,15 @@ function renderTable(){
    }
    return"<td>"+esc(v==null||v===""?"-":v)+"</td>";
   }).join("");
-  return"<tr>"+tds+'<td><div class="acts"><button type="button" class="btn ghost small" data-ubah="'+esc(r.id)+'">Ubah</button><button type="button" class="btn danger small" data-hapus="'+esc(r.id)+'">Hapus</button></div></td></tr>';
+  var bolehHapus=!(sesi&&sesi.role==="kasir"&&["alat","member","studio"].indexOf(aktif)>-1);
+  var aksi='<button type="button" class="btn ghost small" data-ubah="'+esc(r.id)+'">Ubah</button>';
+  if(aktif==="booking"&&r.status==="Menunggu Konfirmasi"){
+   if(r.pembayaran==="Belum Bayar")aksi+='<button type="button" class="btn small" data-dp="'+esc(r.id)+'">Catat DP</button>';
+   aksi+='<button type="button" class="btn small" data-konfirmasi="'+esc(r.id)+'">Konfirmasi</button>'
+        +'<button type="button" class="btn danger small" data-tolak="'+esc(r.id)+'">Tolak</button>';
+  }
+  if(bolehHapus)aksi+='<button type="button" class="btn danger small" data-hapus="'+esc(r.id)+'">Hapus</button>';
+  return"<tr>"+tds+'<td><div class="acts">'+aksi+'</div></td></tr>';
  }).join("");
  $("empty").hidden=rows.length>0;
  $("jumlahBaris").textContent="Menampilkan "+rows.length+" dari "+db[aktif].length+" "+cfg.label.toLowerCase()+".";
@@ -332,8 +390,36 @@ function renderTable(){
  Array.prototype.forEach.call($("tbody").querySelectorAll("[data-hapus]"),function(b){b.addEventListener("click",function(){hapus(b.dataset.hapus)})});
  Array.prototype.forEach.call($("tbody").querySelectorAll("[data-status]"),function(s){s.addEventListener("change",function(){
   var r=db.booking.find(function(x){return x.id===s.dataset.status});
-  if(r){r.status=s.value;simpan();renderStats();toast("Status booking "+r.kode+" jadi "+s.value+".")}
+  if(!r)return;
+  if(s.value==="Terkonfirmasi"&&r.pembayaran==="Belum Bayar"){
+   toast("DP wajib dicatat dulu sebelum booking "+r.kode+" dikonfirmasi.");renderTable();return;
+  }
+  r.status=s.value;simpan();renderStats();renderTable();toast("Status booking "+r.kode+" jadi "+s.value+".");
  })});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-dp]"),function(b){b.addEventListener("click",function(){catatDP(b.dataset.dp)})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-konfirmasi]"),function(b){b.addEventListener("click",function(){konfirmasiBooking(b.dataset.konfirmasi)})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-tolak]"),function(b){b.addEventListener("click",function(){tolakBooking(b.dataset.tolak)})});
+}
+function cariBooking(id){return db.booking.find(function(x){return x.id===id})}
+function catatDP(id){
+ var r=cariBooking(id);if(!r)return;
+ var metode=prompt("Catat DP "+rp(r.dp||Math.round(r.total/2))+" untuk "+r.kode+".\nMetode bayar: Tunai / Transfer / QRIS","Transfer");
+ if(metode===null)return;
+ metode=metode.trim().toLowerCase();
+ var cocok={"tunai":"Tunai","transfer":"Transfer","qris":"QRIS"}[metode];
+ if(!cocok){toast("Metode harus Tunai, Transfer, atau QRIS.");return}
+ r.pembayaran="DP";r.metode=cocok;if(!r.dp)r.dp=Math.round(r.total/2);
+ simpan();renderAll();toast("DP "+r.kode+" dicatat via "+cocok+". Sekarang bisa dikonfirmasi.");
+}
+function konfirmasiBooking(id){
+ var r=cariBooking(id);if(!r)return;
+ if(r.pembayaran==="Belum Bayar"){toast("DP wajib dicatat dulu sebelum booking "+r.kode+" dikonfirmasi.");return}
+ r.status="Terkonfirmasi";simpan();renderAll();toast("Booking "+r.kode+" terkonfirmasi, slot tetap terkunci.");
+}
+function tolakBooking(id){
+ var r=cariBooking(id);if(!r)return;
+ if(!confirm("Tolak booking "+r.kode+" atas nama "+r.member+"? Slot akan terbebas."))return;
+ r.status="Ditolak";simpan();renderAll();toast("Booking "+r.kode+" ditolak, slot terbebas.");
 }
 function renderAll(){renderStats();renderTabs();renderTable()}
 
@@ -381,6 +467,7 @@ $("dlgForm").addEventListener("submit",function(e){
  simpan();tutupForm();renderAll();
 });
 function hapus(id){
+ if(sesi&&sesi.role==="kasir"&&["alat","member","studio"].indexOf(aktif)>-1){toast("Kasir tidak bisa menghapus data ini. Minta admin ya.");return}
  var cfg=CONFIG[aktif];
  var r=db[aktif].find(function(x){return x.id===id});
  if(!r)return;
@@ -396,7 +483,43 @@ $("btnReset").addEventListener("click",function(){
 });
 $("cari").addEventListener("input",renderTable);
 $("filterStatus").addEventListener("change",renderTable);
-renderAll();
+
+/* login-admin-kasir-2026-12-14 — demo di browser, server-side di api/login.php */
+var AKUN={admin:{password:"admin123",role:"admin",nama:"Admin"},kasir:{password:"kasir123",role:"kasir",nama:"Kasir"}};
+var SESI_KEY="studiomusik-session-v1";
+var sesi=null;
+try{sesi=JSON.parse(sessionStorage.getItem(SESI_KEY))||null}catch(e){sesi=null}
+if(sesi&&!AKUN[sesi.user])sesi=null;
+function terapkanSesi(){
+ var masuk=!!sesi;
+ document.body.classList.toggle("terkunci",!masuk);
+ $("loginWrap").style.display=masuk?"none":"";
+ if(masuk){
+  $("roleBadge").textContent=sesi.nama+" · "+sesi.user;
+  var sec=$("sectionTampilan"); if(sec)sec.style.display=sesi.role==="admin"?"":"none";
+  renderAll();
+ }else{
+  setTimeout(function(){$("loginUser").focus()},50);
+ }
+}
+$("formLogin").addEventListener("submit",function(e){
+ e.preventDefault();
+ var u=$("loginUser").value.trim().toLowerCase(),pw=$("loginPass").value;
+ var akun=AKUN[u];
+ if(!akun||akun.password!==pw){$("loginErr").textContent="Username atau password salah. Cek akun demo di bawah form ya.";return}
+ sesi={user:u,role:akun.role,nama:akun.nama};
+ try{sessionStorage.setItem(SESI_KEY,JSON.stringify(sesi))}catch(err){}
+ $("loginErr").textContent="";$("loginPass").value="";
+ terapkanSesi();
+ toast("Selamat datang, "+akun.nama+".");
+});
+$("btnKeluar").addEventListener("click",function(){
+ sesi=null;
+ try{sessionStorage.removeItem(SESI_KEY)}catch(e){}
+ terapkanSesi();
+ toast("Sudah keluar. Sampai jumpa.");
+});
+terapkanSesi();
 
 /* Tema siang/malam, preferensi sama dengan halaman demo */
 var btns=Array.prototype.slice.call(document.querySelectorAll("[data-theme-choice]"));
@@ -496,5 +619,5 @@ $("btnResetTampilan").addEventListener("click",function(){
 isiForm(muat());
 })();
 </script>
-<!-- admin-tampilan-nyambung-2026-12-14 --></body>
+<!-- admin-tampilan-nyambung-2026-12-14 --><!-- login-booking-nyambung-2026-12-14 --></body>
 </html>

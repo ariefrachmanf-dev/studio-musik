@@ -7,10 +7,12 @@
 //   PUT    api/crud.php?tabel=booking&id=1          -> ubah   (body JSON)
 //   DELETE api/crud.php?tabel=alat_musik&id=1       -> hapus
 //
-// CATATAN KEAMANAN: ini contoh belajar untuk lokal. Sebelum dipakai beneran
-// di internet, tambahkan login admin, validasi input, dan batasi akses.
+// KEAMANAN: tulis/hapus (POST/PUT/DELETE) wajib login admin/kasir lewat
+// api/login.php (session PHP). Kasir tidak boleh DELETE alat_musik, member,
+// dan studio. GET katalog publik boleh tanpa login.
 declare(strict_types=1);
 
+session_start();
 require __DIR__ . '/koneksi.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -21,7 +23,7 @@ $TABEL = [
     'alat_musik' => ['nama', 'kategori', 'harga_per_hari', 'stok', 'kondisi'],
     'member'     => ['nama', 'telepon', 'email', 'status', 'bergabung'],
     'studio'     => ['nama', 'kapasitas', 'harga_per_jam', 'fasilitas', 'status'],
-    'booking'    => ['kode', 'member_id', 'item', 'tanggal', 'jam', 'durasi', 'total', 'status'],
+    'booking'    => ['kode', 'member_id', 'nama_pemesan', 'hp', 'kode_member', 'item', 'alat_tambahan', 'tanggal', 'jam', 'durasi', 'total', 'dp', 'pembayaran', 'metode', 'status'],
 ];
 
 $tabel  = $_GET['tabel'] ?? '';
@@ -34,6 +36,21 @@ if (!isset($TABEL[$tabel])) {
     exit;
 }
 $kolom = $TABEL[$tabel];
+
+if ($method !== 'GET') {
+    if (empty($_SESSION['pengguna_id'])) {
+        http_response_code(401);
+        echo json_encode(['error' => 'Wajib login admin/kasir dulu (api/login.php).']);
+        exit;
+    }
+    if ($method === 'DELETE'
+        && ($_SESSION['peran'] ?? '') === 'kasir'
+        && in_array($tabel, ['alat_musik', 'member', 'studio'], true)) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Kasir tidak boleh menghapus data ini. Minta admin.']);
+        exit;
+    }
+}
 
 function bodyJson(): array
 {

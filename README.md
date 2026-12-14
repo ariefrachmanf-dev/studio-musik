@@ -12,14 +12,16 @@ studio-musik/
 │                       lacak booking, harga & aturan, FAQ, live chat demo.
 │                       Tombol "Masuk Admin" di header.
 ├── admin/
-│   └── index.html      Dashboard admin: statistik, CRUD alat musik / member /
-│                       studio / booking, dan editor "Tampilan & Konten
-│                       Website" (nama studio, tagline, teks hero, kontak,
-│                       nama + harga katalog). Tombol "Lihat Website".
+│   └── index.html      Dashboard admin/kasir (wajib login): statistik, CRUD
+│                       alat musik / member / studio / booking, catat DP,
+│                       konfirmasi/tolak booking, dan editor "Tampilan &
+│                       Konten Website" (khusus admin). Tombol "Lihat Website"
+│                       dan "Keluar".
 ├── api/
 │   ├── koneksi.php         Koneksi PDO ke MySQL db_studio_musik (XAMPP)
-│   ├── crud.php            Endpoint CRUD dasar (whitelist + prepared statement)
-│   ├── db_studio_musik.sql Skema 4 tabel + data contoh, siap impor phpMyAdmin
+│   ├── login.php           Login admin/kasir (session + hash password)
+│   ├── crud.php            Endpoint CRUD (whitelist + prepared statement + guard sesi)
+│   ├── db_studio_musik.sql Skema 5 tabel (termasuk pengguna) + data contoh
 │   └── README.md           Panduan menjalankan mode XAMPP
 ├── assets/             Favicon
 ├── favicon.svg
@@ -35,10 +37,18 @@ Settings → Pages → Deploy from a branch `main` / root.
 
 Di mode ini:
 
-- Booking adalah simulasi di browser, tidak tersimpan ke database.
-- CRUD admin dan editor tampilan tersimpan di `localStorage` browser yang sama,
-  jadi perubahan di admin langsung kelihatan di halaman utama browser itu
-  (termasuk harga yang dipakai hitung booking).
+- Publik bisa lihat katalog dan booking tanpa login (tamu: nama + nomor HP,
+  kode member opsional). Booking masuk status **Menunggu Konfirmasi**,
+  mengunci slot (anti double booking), kode `BK-YYYYMMDD-XXXX`, pending
+  kedaluwarsa 24 jam, maks 1 pending per nomor HP. Total = durasi × harga
+  studio + alat tambahan flat.
+- Dashboard admin **wajib login**. Akun demo (bukan password asli):
+  `admin` / `admin123` (full) dan `kasir` / `kasir123` (terbatas: tidak bisa
+  hapus alat/member/studio, tidak bisa edit tampilan). Login demo jalan di
+  browser (`sessionStorage`); data di `localStorage` browser yang sama,
+  jadi booking dari halaman depan langsung tampil di admin, dan admin/kasir
+  mencatat DP (Tunai/Transfer/QRIS) dulu sebelum bisa mengonfirmasi.
+  Pembayaran: Belum Bayar / DP / Lunas.
 - File PHP di `api/` tidak jalan di GitHub Pages — itu normal.
 
 ## Mode 2 — XAMPP localhost (CRUD MySQL beneran)
