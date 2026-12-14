@@ -16,6 +16,7 @@
 
 
 
+<script>/* motion-awal: tandai sebelum paint agar tidak berkedip */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <style>
 /* ===== Sistem desain Primovia — token tunggal publik+admin =====
    Grid 12 kolom/1200px, spacing 4/8pt, skala tipe 1,25 (13-48px),
@@ -173,7 +174,7 @@ html[data-theme="dark"] .hero-info svg{color:var(--teal)}
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   padding:var(--s2) var(--s4);border-radius:var(--r-pill);font-size:14px;font-weight:600}
 .eq{display:flex;align-items:flex-end;gap:3px;height:28px;margin-top:var(--s3);overflow:hidden}
-.eq i{flex:1;background:var(--teal);border-radius:2px;opacity:.75;animation:eq 1.6s var(--ease) infinite alternate}
+.eq i{flex:1;background:var(--teal);border-radius:2px;opacity:.75;transform-origin:bottom;animation:eq 1.6s var(--ease) infinite alternate}
 @keyframes eq{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
 .eq i{transform-origin:bottom}
 .honest{background:var(--amber-soft);color:var(--amber);border-radius:var(--r-ctl);
@@ -192,7 +193,7 @@ html[data-theme="dark"] .filters button[aria-pressed="true"]{background:var(--mi
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s6)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
   padding:var(--s4);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:var(--s3);
-  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+  transition:transform var(--dur-med) var(--ease)}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .card-photo{margin:0;position:relative}
 .card-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;
@@ -326,10 +327,9 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
 @keyframes sm-row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sm-pulse{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes sm-swap{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-html.motion .reveal{opacity:0;transform:translateY(14px);
-  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
-  transition-delay:var(--rd,0ms)}
-html.motion .reveal.in{opacity:1;transform:translateY(0)}
+html.motion .reveal{opacity:0;transform:translate3d(0,14px,0);will-change:opacity,transform;
+  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease)}
+html.motion .reveal.in{opacity:1;transform:translate3d(0,0,0);transition-delay:var(--rd,0ms)}
 .badge,.avail,.status-pill,.pill{transition:background-color var(--dur-med) var(--ease),color var(--dur-med) var(--ease)}
 .theme-toggle button svg{transition:transform var(--dur-med) var(--ease)}
 .theme-toggle button[aria-pressed="true"] svg{transform:rotate(18deg) scale(1.08)}
@@ -358,12 +358,11 @@ html.motion .hero>div>*:nth-child(5){animation-delay:240ms}
 html.motion .hero>div>*:nth-child(6){animation-delay:300ms}
 html.motion .hero-photo{animation:sm-rise var(--dur-slow) var(--ease) 140ms both}
 html.motion .hero-photo figcaption{animation:sm-pop var(--dur-med) var(--ease) 320ms both}
-.hero-stats div{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease)}
+.hero-stats div{transition:transform var(--dur-med) var(--ease)}
 @media (hover:hover) and (pointer:fine){.hero-stats div:hover{transform:translateY(-3px);box-shadow:var(--shadow)}}
-header{transition:box-shadow var(--dur-med) var(--ease)}
 header.scrolled{box-shadow:0 10px 30px rgba(10,31,51,.22)}
 /* Kartu katalog/galeri */
-.card{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease),opacity var(--dur-slow) var(--ease)}
+.card{transition:transform var(--dur-med) var(--ease),opacity var(--dur-slow) var(--ease)}
 .card-photo{overflow:hidden;border-radius:var(--r-ctl)}
 .card-photo img{transition:transform var(--dur-slow) var(--ease)}
 .card-photo .icon{transition:transform var(--dur-med) var(--ease)}
@@ -373,14 +372,13 @@ header.scrolled{box-shadow:0 10px 30px rgba(10,31,51,.22)}
 }
 .pick{transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 /* Ringkasan harga: angka berhitung (JS), label berganti halus */
-#sumTotal,#sumDp,#sumRest,#sumSubtotal,#sumExtra,#sumDiscount{display:inline-block}
+#sumTotal,#sumDp,#sumRest,#sumSubtotal,#sumExtra,#sumDiscount{display:inline-block;font-variant-numeric:tabular-nums}
 .sum-swap{animation:sm-swap var(--dur-med) var(--ease)}
-.summary{transition:box-shadow var(--dur-med) var(--ease)}
 /* Hasil booking, lacak, FAQ */
 .result.show{animation:sm-pop var(--dur-med) var(--ease)}
 .timeline li{transition:color var(--dur-med) var(--ease)}
 .timeline li.now::before{animation:sm-pulse 1.6s var(--ease) infinite}
-details p{animation:sm-rise var(--dur-med) var(--ease)}
+details[open] p{animation:sm-rise var(--dur-med) var(--ease)}
 summary{transition:color var(--dur) var(--ease)}
 summary:hover{color:var(--teal-strong)}
 html[data-theme="dark"] summary:hover{color:var(--teal)}
@@ -388,7 +386,7 @@ tbody tr{transition:background-color var(--dur) var(--ease)}
 tbody tr.row-in{animation:sm-row var(--dur-med) var(--ease) both;animation-delay:var(--rd,0ms)}
 tbody tr:hover{background:var(--surface-2)}
 /* Live chat + CTA HP */
-.chat-launcher{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease)}
+.chat-launcher{transition:transform var(--dur-med) var(--ease)}
 @media (hover:hover) and (pointer:fine){.chat-launcher:hover{transform:translateY(-3px)}}
 .chat-panel.open{animation:sm-pop 180ms var(--ease);transform-origin:bottom right}
 .bubble{animation:sm-rise 180ms var(--ease)}
@@ -838,13 +836,13 @@ function animRp(id,nilai,prefix){
  var dari=__sumPrev[id],ke=Number(nilai||0);
  __sumPrev[id]=ke;
  var token=(__sumToken[id]=(__sumToken[id]||0)+1);
- if(dari==null||dari===ke||matchMedia("(prefers-reduced-motion: reduce)").matches){
+ if(dari==null||dari===ke||document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches){
   el.textContent=(prefix||"")+rp(ke);return}
  var mulai=null;
  function langkah(ts){
   if(__sumToken[id]!==token)return;
   if(mulai==null)mulai=ts;
-  var p=Math.min(1,(ts-mulai)/240),e=1-Math.pow(1-p,3);
+  var p=Math.min(1,(ts-mulai)/200),e=1-Math.pow(1-p,3);
   el.textContent=(prefix||"")+rp(Math.round(dari+(ke-dari)*e));
   if(p<1)requestAnimationFrame(langkah);
  }
@@ -1064,10 +1062,20 @@ const sync=()=>document.body.classList.toggle('fluid-paused',document.hidden);do
 if(kurangGerak||!('IntersectionObserver' in window)){
   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return}
 document.documentElement.classList.add('motion');
+const bersih=el=>{el.classList.remove('reveal','in');el.style.removeProperty('--rd');el.style.willChange=''};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{
-  if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('reveal','in');el.style.removeProperty('--rd')},700)}})},
-  {threshold:.12,rootMargin:'0px 0px -6% 0px'});
-const amati=el=>{if(el&&!el.classList.contains('in'))io.observe(el)};
+  if(e.isIntersecting){const el=e.target;io.unobserve(el);
+    requestAnimationFrame(()=>{el.classList.add('in');
+      const selesai=ev=>{if(ev.propertyName==='transform'){el.removeEventListener('transitionend',selesai);bersih(el)}};
+      el.addEventListener('transitionend',selesai);
+      setTimeout(()=>bersih(el),900)})}})},
+  {threshold:0,rootMargin:'0px 0px 12% 0px'});
+const amati=el=>{if(el&&el.classList.contains('reveal')&&!el.classList.contains('in'))io.observe(el)};
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{
+  if(n.nodeType!==1)return;
+  if(n.classList&&n.classList.contains('reveal'))amati(n);
+  if(n.querySelectorAll)n.querySelectorAll('.reveal').forEach(amati)}))})
+  .observe(document.body,{childList:true,subtree:true});
 window.__smObserve=akar=>{
   (akar||document).querySelectorAll('.reveal:not(.in)').forEach(amati)};
 /* Tandai judul/panel/kartu statis untuk reveal bertahap per induk */
@@ -1078,10 +1086,10 @@ document.querySelectorAll(pilih).forEach(el=>{
 document.querySelectorAll('.reveal').forEach(el=>{
   const saudara=[...el.parentElement.children].filter(x=>x.classList&&x.classList.contains('reveal'));
   const i=Math.max(0,saudara.indexOf(el));
-  if(!el.style.getPropertyValue('--rd'))el.style.setProperty('--rd',Math.min(i,5)*60+'ms')});
+  if(!el.style.getPropertyValue('--rd'))el.style.setProperty('--rd',Math.min(i,4)*40+'ms')});
 window.__smObserve(document);
 const kepala=document.querySelector('header');
-if(kepala){const cek=()=>kepala.classList.toggle('scrolled',scrollY>8);
+if(kepala){let antre=false;const cek=()=>{if(antre)return;antre=true;requestAnimationFrame(()=>{antre=false;kepala.classList.toggle('scrolled',scrollY>8)})};
   addEventListener('scroll',cek,{passive:true});cek()}
 })();
 </script>
