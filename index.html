@@ -19,7 +19,8 @@
 <script>/* motion-awal: tandai sebelum paint agar tidak berkedip */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <style>
 /* ===== Sistem desain Primovia — token tunggal publik+admin =====
-   Grid 12 kolom/1200px, spacing 4/8pt, skala tipe 1,25 (13-48px),
+   Grid 12 kolom/1200px, spacing mikro 4/8pt + makro golden ratio,
+   skala tipe akar-phi 1,272 per langkah (13-53px, dua langkah = phi),
    motion 150ms cubic-bezier(.2,0,0,1), tekan scale(.96), glass hanya aksen. */
 :root{
   color-scheme:light;
@@ -32,9 +33,11 @@
   --glass:rgba(10,31,51,.72); --glass-line:rgba(94,234,212,.35);
   --shadow:0 1px 2px rgba(10,31,51,.06),0 12px 32px rgba(10,31,51,.08);
   --shadow-lg:0 2px 4px rgba(10,31,51,.08),0 24px 48px rgba(10,31,51,.16);
-  --r-card:20px; --r-ctl:12px; --r-pill:999px;
+  --r-card:13px; --r-ctl:8px; --r-pill:999px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
-  --fs-13:13px; --fs-16:16px; --fs-20:20px; --fs-25:25px; --fs-32:32px; --fs-40:40px; --fs-48:48px;
+  --fs-13:13px; --fs-16:16px; --fs-20:20px; --fs-26:26px; --fs-33:33px; --fs-42:42px; --fs-53:53px;
+  --phi:1.618; --phi-inv:.618;
+  --g1:8px; --g2:13px; --g3:21px; --g4:34px; --g5:55px; --g6:89px;
   --ease:cubic-bezier(.2,0,0,1); --dur:150ms;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
@@ -51,14 +54,14 @@ html[data-theme="dark"]{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
-  font-size:var(--fs-16);line-height:1.6;-webkit-font-smoothing:antialiased;
+  font-size:var(--fs-16);line-height:1.618;-webkit-font-smoothing:antialiased;
   font-variant-numeric:tabular-nums}
-h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.272;margin:0}
 p{text-wrap:pretty}
 a{color:var(--teal-strong)}
 html[data-theme="dark"] a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:var(--s1)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s6)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--g3)}
 section[id],div[id]{scroll-margin-top:88px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;
   padding:var(--s3) var(--s4);z-index:60;border-radius:0 0 var(--r-ctl) 0}
@@ -68,7 +71,7 @@ header{position:sticky;top:0;z-index:40;background:var(--glass);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
   border-bottom:1px solid var(--glass-line);color:#fff}
 @supports not (backdrop-filter:blur(1px)){header{background:var(--navy)}}
-.bar{display:flex;align-items:center;gap:var(--s6);min-height:64px;padding-top:var(--s2);padding-bottom:var(--s2)}
+.bar{display:flex;align-items:center;gap:var(--s6);min-height:68px;padding-top:var(--s2);padding-bottom:var(--s2)}
 .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:#fff;margin-right:auto}
 .brand-name{font-size:var(--fs-20);font-weight:800;letter-spacing:-.02em}
 .brand-name span{color:var(--mint)}
@@ -93,7 +96,7 @@ nav a:active{transform:scale(.96)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
   background:var(--teal);color:var(--on-teal);border:1px solid transparent;
   font:inherit;font-weight:700;font-size:var(--fs-16);text-decoration:none;cursor:pointer;
-  min-height:48px;padding:var(--s3) var(--s6);border-radius:var(--r-pill);
+  min-height:48px;padding:var(--g2) var(--g3);border-radius:var(--r-pill);
   transition:background-color var(--dur) var(--ease),transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
 .btn:hover{background:var(--teal-strong)}
 html[data-theme="dark"] .btn:hover{background:var(--teal-strong)}
@@ -106,10 +109,10 @@ html[data-theme="dark"] .btn.ghost{color:var(--teal)}
 .btn.small{min-height:44px;padding:var(--s2) var(--s4);font-size:14px}
 .btn[disabled],button[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 [aria-busy="true"]{opacity:.7;pointer-events:none}
-label{display:block;font-weight:600;font-size:14px;margin:var(--s4) 0 var(--s2)}
+label{display:block;font-weight:600;font-size:14px;margin:var(--g3) 0 var(--s2)}
 input,select,textarea{width:100%;font:inherit;font-size:var(--fs-16);color:var(--ink);
   background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-ctl);
-  padding:var(--s3) var(--s4);min-height:48px;
+  padding:var(--g2) var(--s4);min-height:48px;
   transition:border-color var(--dur) var(--ease),background-color var(--dur) var(--ease)}
 input:hover,select:hover,textarea:hover{border-color:var(--teal)}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:1px;background:var(--surface)}
@@ -151,7 +154,7 @@ main.wrap{padding-bottom:var(--s8)}
 /* Hero ringkas: katalog yang jadi bintang, angka konkret di layar pertama */
 .hero{display:grid;grid-template-columns:7fr 5fr;gap:var(--s8);align-items:center;
   padding:var(--s12) 0 var(--s8)}
-.hero h1{font-size:clamp(32px,5vw,var(--fs-48));letter-spacing:-.03em;margin:var(--s4) 0}
+.hero h1{font-size:clamp(32px,5vw,var(--fs-53));letter-spacing:-.03em;margin:var(--s4) 0}
 .lead{font-size:var(--fs-20);color:var(--mut);max-width:55ch;margin:0}
 .hero-cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin:var(--s6) 0}
 .hero-cta .btn:first-child{background:var(--mint);color:var(--on-mint)}
@@ -181,7 +184,7 @@ html[data-theme="dark"] .hero-info svg{color:var(--teal)}
   padding:var(--s4);font-size:14px;margin:0 0 var(--s8)}
 .honest strong{color:inherit}
 section{padding:var(--s12) 0 0}
-section h2{font-size:clamp(25px,3.5vw,var(--fs-40));letter-spacing:-.02em}
+section h2{font-size:clamp(25px,3.5vw,var(--fs-42));letter-spacing:-.02em}
 .filters{display:inline-flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);
   border-radius:var(--r-pill);padding:2px;margin-bottom:var(--s6);flex-wrap:wrap}
 .filters button{background:transparent;border:0;font:inherit;font-weight:600;font-size:14px;
@@ -226,7 +229,7 @@ html[data-theme="dark"] .pick{color:var(--teal)}
 .stepper input{text-align:center}
 .summary{position:static;background:var(--navy);color:#F2EFE9;border-color:var(--glass-line)}
 .summary .mut{color:#C7C2B8}
-.sum-item{font-size:var(--fs-25);font-weight:800;letter-spacing:-.01em}
+.sum-item{font-size:var(--fs-26);font-weight:800;letter-spacing:-.01em}
 .sum-meta{color:var(--mint);font-weight:600;margin-bottom:var(--s4)}
 .rows>div{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) 0;
   border-bottom:1px solid rgba(255,255,255,.14)}
@@ -240,7 +243,7 @@ html[data-theme="dark"] .pick{color:var(--teal)}
   border-radius:50%;background:var(--mint)}
 .result:empty{display:none}
 .result{margin-top:var(--s4);background:var(--surface-2);border-radius:var(--r-ctl);padding:var(--s4)}
-.result .code{font-size:var(--fs-25);font-weight:800;letter-spacing:.04em;margin:var(--s2) 0}
+.result .code{font-size:var(--fs-26);font-weight:800;letter-spacing:.04em;margin:var(--s2) 0}
 .track-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start}
 .timeline{list-style:none;margin:var(--s4) 0 0;padding:0}
 .timeline li{position:relative;padding:0 0 var(--s4) var(--s8);color:var(--mut)}
@@ -430,7 +433,7 @@ html.motion .sticky-cta{animation:sm-rise var(--dur-slow) var(--ease) 350ms both
   --glass:rgba(17,17,20,.82); --glass-line:rgba(255,90,78,.45);
   --shadow:0 1px 2px rgba(0,0,0,.14),0 12px 32px rgba(0,0,0,.14);
   --shadow-lg:0 2px 4px rgba(0,0,0,.18),0 24px 48px rgba(0,0,0,.28);
-  --r-card:10px; --r-ctl:6px;
+  --r-card:13px; --r-ctl:8px;
 }
 html[data-theme="dark"]{
   --bg:#0B0B0D; --surface:#17171A; --surface-2:#222227;
@@ -538,6 +541,54 @@ html{scroll-padding-bottom:108px}
   .musik-lobi{transition:none}
   .musik-lobi:hover,.musik-lobi:active{transform:none}
   .musik-lobi[aria-pressed="true"] .ml-eq i{animation:none;height:11px}
+}
+</style>
+
+<style>
+/* ===== Skala golden ratio phi=1.618 — 2026-12-15 =====
+   Tipografi: 16px x akar-phi (1,272) per langkah -> 13/16/20/26/33/42/53,
+   dua langkah = phi persis, jadi hierarki tegas tanpa judul raksasa.
+   Spacing makro deret phi dari 8px: 8/13/21/34/55/89.
+   Layout dua kolom 1.618fr:1fr = 61,8% : 38,2%.
+   Foto 1.618:1. Radius kartu:kontrol 13:8 = 1,625 mendekati phi.
+   Sengaja TIDAK dipaksakan: spacing mikro badge/label/tabel (tetap 4/8pt),
+   target sentuh 44/48px, tinggi baris judul hero (1,13, poster rapat),
+   lebar kontainer 1200px, animasi/musik/equalizer, ruang aman footer. */
+.hero{grid-template-columns:1.618fr 1fr;gap:var(--g4);padding:var(--g5) 0 var(--g4)}
+.hero h1{font-size:clamp(33px,5.2vw,var(--fs-53));line-height:1.13}
+.lead{line-height:var(--phi)}
+.hero-cta{gap:var(--g2);margin:var(--g4) 0}
+.hero-stats{gap:var(--g2)}
+.hero-photo img{aspect-ratio:1.618/1}
+.eq{height:34px;margin-top:var(--g2)}
+section{padding:var(--g5) 0 0}
+section h2{font-size:clamp(26px,3.5vw,var(--fs-42))}
+.sub{max-width:62ch;margin:var(--g2) 0 var(--g4)}
+.grid{gap:var(--g3)}
+.card{padding:var(--g3);gap:var(--g2)}
+.card-photo img,.skeleton .sk-foto{aspect-ratio:1.618/1}
+.steps{gap:var(--g2);margin:var(--g4) 0 0}
+.steps li{padding:var(--g3)}
+.steps li::before{width:34px;height:34px}
+.rules-grid{gap:var(--g2);margin-top:var(--g4)}
+.rule{padding:var(--g3)}
+.booking-grid{grid-template-columns:1.618fr 1fr;gap:var(--g3)}
+.track-grid{grid-template-columns:1.618fr 1fr;gap:var(--g4)}
+.booking-grid .panel,.track-grid .panel{padding:var(--g4)}
+footer{margin-top:var(--g6);padding-top:var(--g5)}
+footer .cols{grid-template-columns:1.618fr 1fr;gap:var(--g5)}
+.chat-launcher{width:55px;height:55px}
+.chat-panel{width:min(382px,calc(100vw - 32px))}
+.btn,.pick,.sticky-cta,.musik-lobi{border-radius:var(--r-ctl)}
+@media (max-width:900px){
+  .hero,.booking-grid,.track-grid{grid-template-columns:1fr}
+  .hero{padding-top:var(--g4)}
+}
+@media (max-width:560px){
+  section{padding-top:var(--g4)}
+  .hero{padding:var(--g4) 0 var(--g3)}
+  .panel,.booking-grid .panel,.track-grid .panel{padding:var(--g3)}
+  footer .cols{grid-template-columns:1fr;gap:var(--g4)}
 }
 </style>
 </head>
