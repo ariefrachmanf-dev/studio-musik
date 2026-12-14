@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#F4F8F7">
 <meta name="robots" content="noindex,nofollow">
 <script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#071627':'#F4F8F7'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
-<title>Dashboard Admin StudioMusik | Demo Primovia</title>
-<meta name="description" content="Dashboard admin demo StudioMusik: kelola alat musik, member, studio, dan booking. Mode demo, data contoh tersimpan di browser, belum terhubung MySQL.">
+<title>Dashboard Admin StudioMusik | Primovia</title>
+<meta name="description" content="Dashboard admin StudioMusik: kelola alat musik, member, studio, booking, pembayaran, dan media audio/foto/video lewat API Spring dan MySQL.">
 
 
 
@@ -233,8 +233,8 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
 <div class="studio-fluid" aria-hidden="true"></div>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../" aria-label="StudioMusik admin, kembali ke demo"><span class="brand-name">Studio<span>Musik</span></span><small>Admin · Demo Primovia</small></a>
-    <nav aria-label="Navigasi admin"><a class="section-link perlu-login" href="#data">Data</a><a class="section-link perlu-login" href="#sectionTampilan">Tampilan</a><a class="section-link perlu-login" href="#koneksi">Koneksi</a>
+    <a class="brand" href="../" aria-label="StudioMusik admin, kembali ke website"><span class="brand-name">Studio<span>Musik</span></span><small>Admin · API Spring</small></a>
+    <nav aria-label="Navigasi admin"><a class="section-link perlu-login" href="#data">Data</a><a class="section-link perlu-login" href="#sectionMedia">Media</a><a class="section-link perlu-login" href="#sectionAkun">Akun</a><a class="section-link perlu-login" href="#koneksi">Koneksi</a>
       <a class="lihat-btn perlu-login" href="../">Lihat Website</a>
       <span class="role-badge perlu-login" id="roleBadge"></span>
       <button type="button" class="keluar-btn perlu-login" id="btnKeluar">Keluar</button>
@@ -247,7 +247,7 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
   <section class="login-card" aria-labelledby="judulLogin">
     <p class="eyebrow">StudioMusik</p>
     <h1 id="judulLogin">Masuk Admin / Kasir</h1>
-    <p class="sub">Halaman admin terkunci. Login dulu sebagai admin atau kasir untuk mengelola alat, member, studio, booking, dan tampilan website.</p>
+    <p class="sub">Halaman admin terkunci. Login dulu sebagai admin atau kasir untuk mengelola alat, member, studio, booking, dan media audio/foto/video.</p>
     <form id="formLogin" novalidate style="margin-top:24px">
       <div class="field"><label for="loginUser">Username</label><input id="loginUser" type="text" autocomplete="username" required></div>
       <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
@@ -255,11 +255,11 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
       <button type="submit" class="btn">Masuk</button>
     </form>
     <div class="akun-demo">
-      <strong>Akun demo</strong> (bukan password asli):<br>
+      <strong>Akun awal dari <code>database.sql</code></strong> (wajib ganti password saat login pertama):<br>
       Admin — <code>admin</code> / <code>admin123</code> (full)<br>
-      Kasir — <code>kasir</code> / <code>kasir123</code> (terbatas, tidak bisa hapus alat/member/studio)
+      Kasir — <code>kasir</code> / <code>kasir123</code> (terbatas, tidak bisa menghapus data)
     </div>
-    <p class="note">Login demo ini jalan di browser (sessionStorage). Login beneran server-side disiapkan di struktur PHP/XAMPP: tabel <code>pengguna</code> + <code>api/login.php</code> (session + hash password, login pertama wajib ganti password).</p>
+    <p class="note">Login diverifikasi API Spring (<code>POST /api/auth/login</code>): password tersimpan sebagai hash bcrypt di tabel <code>pengguna</code> MySQL, token sesi disimpan di sessionStorage browser ini. Bila muncul pesan API belum jalan, jalankan Spring Boot di <code>localhost:8080</code> dan MySQL XAMPP dulu.</p>
     <p class="note"><a href="../">← Kembali ke website StudioMusik</a></p>
   </section>
 </div>
@@ -269,20 +269,21 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
     <p class="eyebrow">Dashboard Admin</p>
     <h1 id="judulAdmin">Kelola studio dari satu tempat.</h1>
     <p class="sub">Alat musik, member, studio, dan booking — tambah, ubah, hapus, cari, dan atur status booking.</p>
-    <p class="demo-label"><strong>Mode demo:</strong> login &amp; data contoh jalan di browser kamu (sessionStorage + localStorage), <strong>belum terhubung MySQL</strong>. Booking dari halaman depan browser ini langsung masuk daftar booking di bawah. Versi XAMPP-nya disiapkan di folder <code>api/</code>.</p>
+    <p class="demo-label" style="background:var(--ok-soft);color:var(--ok)"><strong>Terhubung API Spring:</strong> login, katalog, booking, pembayaran, dan media tersimpan di MySQL lewat <code>localhost:8080/api</code>. Booking dari halaman publik langsung masuk daftar di bawah.</p>
+    <p class="demo-label" id="wajibGanti" hidden><strong>Password awal wajib diganti.</strong> Isi form <a href="#sectionAkun">Ganti Password</a> di bawah sebelum lanjut.</p>
     <div class="stats" id="stats" aria-label="Ringkasan statistik"></div>
   </section>
 
   <section id="data" aria-labelledby="judulData">
     <p class="eyebrow">Data</p>
     <h2 id="judulData">CRUD StudioMusik</h2>
-    <p class="sub" style="margin-bottom:24px">Pilih kategori, lalu kelola datanya. Perubahan langsung tersimpan di browser ini.</p>
+    <p class="sub" style="margin-bottom:24px">Pilih kategori, lalu kelola datanya. Perubahan tersimpan ke MySQL lewat API Spring.</p>
     <div class="tabs" id="tabs" role="group" aria-label="Kategori data"></div>
     <div class="toolbar">
       <div class="grow"><input type="search" id="cari" placeholder="Cari nama, kode, atau keterangan…" aria-label="Cari data"></div>
       <select id="filterStatus" aria-label="Filter status"></select>
       <button type="button" class="btn" id="btnTambah">+ Tambah</button>
-      <button type="button" class="btn ghost" id="btnReset">Reset data contoh</button>
+      <button type="button" class="btn ghost" id="btnReset">Muat ulang data</button>
     </div>
     <p class="scroll-hint">Di HP tiap baris tampil sebagai kartu berlabel — aksi booking tetap di barisnya.</p>
     <div class="table-wrap" role="region" aria-label="Tabel data" tabindex="0">
@@ -296,50 +297,60 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
   </section>
 
 
-  <section aria-labelledby="judulTampilan" id="sectionTampilan">
-    <p class="eyebrow">Tampilan &amp; Konten Website</p>
-    <h2 id="judulTampilan">Ngotak-atik tampilan StudioMusik.</h2>
-    <p class="sub">Ubah nama studio, tagline, teks hero, kontak, dan nama + harga katalog. Simpan, lalu buka website — perubahannya langsung kelihatan, termasuk hitung harga booking.</p>
-    <p class="demo-label"><strong>Mode demo:</strong> edit tampilan ini tersimpan di browser ini saja. Versi nyambung beneran untuk semua pengunjung lewat backend XAMPP/MySQL (folder <code>api/</code>) saat jalan di laptop/server.</p>
-    <form id="formTampilan" novalidate>
+  <section aria-labelledby="judulMedia" id="sectionMedia">
+    <p class="eyebrow">Media — Audio, Foto, Video</p>
+    <h2 id="judulMedia">Unggah dan kelola media.</h2>
+    <p class="sub">File diunggah ke API Spring (<code>POST /api/media</code>), metadata-nya tersimpan di tabel <code>media</code> MySQL. Media publik tampil di galeri halaman utama dan bisa diputar/dilihat di bawah.</p>
+    <form id="formMedia" class="panel" novalidate style="margin-bottom:24px">
+      <h3>Upload media baru</h3>
       <div class="tampil-grid">
-        <div><label for="tNama">Nama studio</label><input id="tNama" type="text" maxlength="60"></div>
-        <div><label for="tTagline">Tagline (label di hero)</label><input id="tTagline" type="text" maxlength="80"></div>
-        <div class="full"><label for="tHeroJudul">Judul hero</label><input id="tHeroJudul" type="text" maxlength="120"></div>
-        <div class="full"><label for="tHeroTeks">Teks hero</label><textarea id="tHeroTeks" rows="3" maxlength="320"></textarea></div>
-        <div><label for="tWa">Nomor WhatsApp</label><input id="tWa" type="tel" maxlength="20" placeholder="08xxxxxxxxxx…"></div>
-        <div><label for="tJam">Jam buka</label><input id="tJam" type="text" maxlength="40"></div>
-        <div class="full"><label for="tAlamat">Alamat</label><input id="tAlamat" type="text" maxlength="120"></div>
+        <div><label for="mediaFile">File (audio/foto/video) *</label><input id="mediaFile" type="file" accept="audio/*,image/*,video/*" required></div>
+        <div><label for="mediaJenis">Jenis</label>
+          <select id="mediaJenis"><option value="foto">Foto</option><option value="audio">Audio</option><option value="video">Video</option></select></div>
+        <div><label for="mediaJudul">Judul</label><input id="mediaJudul" type="text" maxlength="150" placeholder="mis. Studio A dari depan…"></div>
+        <div><label for="mediaDeskripsi">Deskripsi</label><input id="mediaDeskripsi" type="text" maxlength="300" placeholder="Keterangan singkat…"></div>
+        <div><label for="mediaStudio">Kaitkan ke studio</label><select id="mediaStudio"></select></div>
+        <div><label for="mediaAlat">Kaitkan ke alat</label><select id="mediaAlat"></select></div>
+        <div><label for="mediaBooking">Kaitkan ke booking (hasil rekaman)</label><select id="mediaBooking"></select></div>
+        <div><label for="mediaPublik">Tampil di galeri publik</label>
+          <input id="mediaPublik" type="checkbox" checked style="width:auto;min-height:auto"> <span class="hint">Centang = publik, kosong = privat</span></div>
       </div>
-      <h3 style="margin:32px 0 4px">Katalog — nama &amp; harga</h3>
-      <p class="sub" style="font-size:15px">Harga ini yang dipakai katalog, tabel harga, dan hitung booking di halaman utama.</p>
-      <div class="kat-rows" id="katRows"></div>
-      <div class="preview-mini" aria-label="Preview mini tampilan">
-        <span class="pm-badge" id="pmBadge">—</span>
-        <h3 id="pmJudul">—</h3>
-        <p id="pmTeks">—</p>
-        <p id="pmInfo" style="font-weight:600">—</p>
-      </div>
-      <div class="tampil-acts">
-        <button type="submit" class="btn">Simpan tampilan</button>
-        <a class="btn ghost" href="../" target="_blank" rel="noopener">Buka website ↗</a>
-        <button type="button" class="btn danger" id="btnResetTampilan">Reset ke bawaan</button>
-      </div>
-      <p class="note" id="tampilNote"></p>
+      <p class="err" id="mediaErr" role="alert"></p>
+      <button type="submit" class="btn" id="btnUploadMedia">Upload media</button>
+    </form>
+    <div class="toolbar">
+      <select id="filterMedia" aria-label="Filter jenis media">
+        <option value="">Semua jenis media</option><option value="audio">Audio</option>
+        <option value="foto">Foto</option><option value="video">Video</option>
+      </select>
+    </div>
+    <div id="mediaGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s6)"></div>
+  </section>
+
+  <section aria-labelledby="judulAkun" id="sectionAkun">
+    <p class="eyebrow">Akun</p>
+    <h2 id="judulAkun">Ganti password.</h2>
+    <p class="sub">Password baru dikirim ke API Spring dan disimpan sebagai hash bcrypt. Akun awal dari <code>database.sql</code> wajib mengganti password saat login pertama.</p>
+    <form id="formGantiPassword" class="panel" novalidate style="max-width:520px">
+      <div class="field"><label for="passLama">Password lama</label><input id="passLama" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="passBaru">Password baru (min. 8 karakter)</label><input id="passBaru" type="password" autocomplete="new-password" required></div>
+      <div class="field"><label for="passBaru2">Ulangi password baru</label><input id="passBaru2" type="password" autocomplete="new-password" required></div>
+      <p class="err" id="gantiErr" role="alert"></p>
+      <button type="submit" class="btn">Ganti password</button>
     </form>
   </section>
 
   <section id="koneksi" aria-labelledby="judulKoneksi">
     <p class="eyebrow">Koneksi Database</p>
-    <h2 id="judulKoneksi">Nanti nyambung ke XAMPP kamu.</h2>
-    <p class="sub">Struktur koneksinya sudah disiapkan: folder <code>api/</code> berisi koneksi PDO ke MySQL <code>db_studio_musik</code> dan endpoint CRUD dasar, plus file SQL untuk diimpor lewat phpMyAdmin. File PHP tidak jalan di GitHub Pages — itu normal. Jalankan di laptop lewat XAMPP (folder <code>htdocs</code>), panduannya ada di <code>api/README.md</code>.</p>
+    <h2 id="judulKoneksi">Nyambung ke Spring + MySQL XAMPP.</h2>
+    <p class="sub">Frontend ini disajikan Apache XAMPP, memanggil API Java Spring Boot di <code>http://localhost:8080/api</code> (konstanta <code>API_BASE</code> di atas skrip), dan Spring satu-satunya yang bicara ke MySQL <code>db_studio_musik</code> — kelola tabelnya lewat phpMyAdmin. Bila API mati, halaman menampilkan pesan &ldquo;API Spring belum jalan di localhost:8080&rdquo;.</p>
   </section>
 </main>
 
 <footer>
-  <p><strong>StudioMusik — dashboard admin demo</strong></p>
-  <p>Dibuat oleh Arief Rachman Fikri · Primovia. Data di halaman ini contoh dan hanya tersimpan di browser kamu.</p>
-  <p><a href="../">← Kembali ke demo StudioMusik</a></p>
+  <p><strong>StudioMusik — dashboard admin</strong></p>
+  <p>Dibuat oleh Arief Rachman Fikri · Primovia. Data tersimpan di MySQL lewat API Spring; harga katalog adalah harga contoh untuk ujian.</p>
+  <p><a href="../">← Kembali ke website StudioMusik</a></p>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlgJudul">
@@ -359,83 +370,86 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
 <script>
 (function(){
 "use strict";
-/* dashboard-admin-studiomusik-2026-12-14 */
-var KEY="studiomusik-admin-demo-v1";
+/* ===== StudioMusik admin — terhubung API Spring Boot =====
+   Ganti API_BASE bila Spring jalan di alamat/port lain. */
+var API_BASE="http://localhost:8080/api";
+var API_ORIGIN=API_BASE.replace(/\/api\/?$/,"");
+var PESAN_API_MATI="API Spring belum jalan di localhost:8080. Jalankan Spring Boot (mvn spring-boot:run) dan MySQL XAMPP, lalu coba lagi.";
+var SESI_KEY="studiomusik-sesi-api-v1";
+
+var $=function(id){return document.getElementById(id)};
 var rp=function(n){return "Rp"+Number(n||0).toLocaleString("id-ID")};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var toastTimer;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200)}
 
-var SEED={
- alat:[
-  {id:"a1",nama:"Gitar Akustik Yamaha F310",kategori:"Gitar",harga:50000,stok:3,kondisi:"Baik"},
-  {id:"a2",nama:"Gitar Elektrik Ibanez GRX40",kategori:"Gitar",harga:75000,stok:2,kondisi:"Baik"},
-  {id:"a3",nama:"Bass Elektrik Cort Action",kategori:"Bass",harga:75000,stok:1,kondisi:"Baik"},
-  {id:"a4",nama:"Keyboard 61 Tuts",kategori:"Keyboard",harga:75000,stok:2,kondisi:"Baik"},
-  {id:"a5",nama:"Drum Elektrik Alesis Nitro",kategori:"Drum",harga:100000,stok:1,kondisi:"Perlu servis"},
-  {id:"a6",nama:"Mikrofon Kondenser",kategori:"Audio",harga:40000,stok:4,kondisi:"Baik"}
- ],
- member:[
-  {id:"m1",nama:"Raka Pratama",telepon:"0812-3456-7890",email:"raka@contoh.id",status:"Aktif",bergabung:"2026-09-12"},
-  {id:"m2",nama:"Sari Wulandari",telepon:"0813-9876-5432",email:"sari@contoh.id",status:"Aktif",bergabung:"2026-10-03"},
-  {id:"m3",nama:"Budi Santoso",telepon:"0857-1122-3344",email:"budi@contoh.id",status:"Aktif",bergabung:"2026-11-18"},
-  {id:"m4",nama:"Dewi Lestari",telepon:"0821-5566-7788",email:"dewi@contoh.id",status:"Nonaktif",bergabung:"2026-08-25"}
- ],
- studio:[
-  {id:"s1",nama:"Studio A — Band Lengkap",kapasitas:6,harga:60000,fasilitas:"Drum akustik, 2 ampli gitar, 1 ampli bass, mixer",status:"Tersedia"},
-  {id:"s2",nama:"Studio B — Akustik & Vokal",kapasitas:3,harga:40000,fasilitas:"Piano akustik, mic kondenser, peredam suara",status:"Tersedia"},
-  {id:"s3",nama:"Studio C — Rekaman",kapasitas:4,harga:90000,fasilitas:"Audio interface, monitor speaker, booth vokal",status:"Maintenance"}
- ],
- booking:[
-  {id:"b1",kode:"BK-20261214-AA01",member:"Raka Pratama",hp:"081234567890",kodeMember:"MBR-001",item:"Studio A — Band Lengkap",itemId:"studio-a",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-15",jam:"19:00",durasi:2,unit:"jam",total:120000,dp:60000,pembayaran:"DP",metode:"Transfer",status:"Terkonfirmasi",dibuat:"2026-12-14T01:00:00.000Z"},
-  {id:"b2",kode:"BK-20261214-BB02",member:"Sari Wulandari",hp:"081398765432",kodeMember:"",item:"Gitar Akustik",itemId:"gitar-akustik",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-16",jam:"",durasi:1,unit:"hari",total:50000,dp:25000,pembayaran:"Belum Bayar",metode:"",status:"Menunggu Konfirmasi",dibuat:new Date().toISOString()},
-  {id:"b3",kode:"BK-20261213-CC03",member:"Budi Santoso",hp:"085711223344",kodeMember:"MBR-003",item:"Studio B — Akustik & Vokal",itemId:"studio-b",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-14",jam:"16:00",durasi:2,unit:"jam",total:80000,dp:40000,pembayaran:"Lunas",metode:"QRIS",status:"Selesai",dibuat:"2026-12-13T02:00:00.000Z"},
-  {id:"b4",kode:"BK-20261214-DD04",member:"Dewi Lestari",hp:"082155667788",kodeMember:"",item:"Keyboard 61 Tuts",itemId:"keyboard",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-17",jam:"",durasi:1,unit:"hari",total:75000,dp:37500,pembayaran:"Belum Bayar",metode:"",status:"Menunggu Konfirmasi",dibuat:new Date().toISOString()},
-  {id:"b5",kode:"BK-20261212-EE05",member:"Raka Pratama",hp:"081234567890",kodeMember:"MBR-001",item:"Studio A — Band Lengkap",itemId:"studio-a",alatTambahan:"",alatTambahanId:"",tanggal:"2026-12-12",jam:"20:00",durasi:3,unit:"jam",total:180000,dp:90000,pembayaran:"Lunas",metode:"Tunai",status:"Selesai",dibuat:"2026-12-12T01:00:00.000Z"}
- ]};
+/* Sesi login: token dari POST /auth/login, disimpan di sessionStorage */
+var sesi=null;
+try{sesi=JSON.parse(sessionStorage.getItem(SESI_KEY))||null}catch(e){sesi=null}
+if(sesi&&!sesi.token)sesi=null;
+function simpanSesi(){
+ try{
+  if(sesi)sessionStorage.setItem(SESI_KEY,JSON.stringify(sesi));
+  else sessionStorage.removeItem(SESI_KEY);
+ }catch(e){}
+}
+function urlMedia(m){
+ var u=m&&m.urlFile?String(m.urlFile):"";
+ if(!u&&m&&m.id!=null)u="/api/media/"+m.id+"/file";
+ if(/^https?:\/\//.test(u))return u;
+ if(u.charAt(0)==="/")return API_ORIGIN+u;
+ return API_BASE+"/"+u;
+}
+function api(path,opts){
+ opts=opts||{};
+ var init={method:opts.method||"GET",headers:{}};
+ if(sesi&&sesi.token)init.headers["Authorization"]="Bearer "+sesi.token;
+ if(opts.formData){init.body=opts.formData}
+ else if(opts.body!==undefined){init.headers["Content-Type"]="application/json";init.body=JSON.stringify(opts.body)}
+ return fetch(API_BASE+path,init).then(function(res){
+  return res.text().then(function(teks){
+   var data=null; try{data=teks?JSON.parse(teks):null}catch(e){}
+   if(res.status===401&&sesi){
+    sesi=null;simpanSesi();terapkanSesi();
+    throw new Error("Sesi berakhir atau token tidak berlaku. Login lagi ya.");
+   }
+   if(!res.ok)throw new Error((data&&data.pesan)||("API menjawab "+res.status));
+   return data;
+  });
+ },function(){var e=new Error(PESAN_API_MATI);e.apiMati=true;throw e});
+}
 
+/* Data dari API */
+var db={alat:[],member:[],studio:[],booking:[],media:[]};
 var CONFIG={
- alat:{label:"Alat Musik",statusField:"kondisi",statusOptions:["Baik","Perlu servis","Rusak"],
-  cols:[["nama","Nama alat"],["kategori","Kategori"],["harga","Harga / hari","rp"],["stok","Stok"],["kondisi","Kondisi","pill"]],
-  fields:[["nama","Nama alat","text",1],["kategori","Kategori","text",1],["harga","Harga per hari (Rp)","number",1],["stok","Stok","number",1],["kondisi","Kondisi","select",["Baik","Perlu servis","Rusak"]]]},
- member:{label:"Member",statusField:"status",statusOptions:["Aktif","Nonaktif"],
-  cols:[["nama","Nama"],["telepon","Telepon"],["email","Email"],["bergabung","Bergabung","tgl"],["status","Status","pill"]],
-  fields:[["nama","Nama member","text",1],["telepon","Nomor telepon","tel",1],["email","Email","email",0],["bergabung","Tanggal bergabung","date",1],["status","Status","select",["Aktif","Nonaktif"]]]},
- studio:{label:"Studio",statusField:"status",statusOptions:["Tersedia","Maintenance"],
-  cols:[["nama","Nama studio"],["kapasitas","Kapasitas"],["harga","Harga / jam","rp"],["fasilitas","Fasilitas"],["status","Status","pill"]],
-  fields:[["nama","Nama studio","text",1],["kapasitas","Kapasitas (orang)","number",1],["harga","Harga per jam (Rp)","number",1],["fasilitas","Fasilitas","text",0],["status","Status","select",["Tersedia","Maintenance"]]]},
- booking:{label:"Booking",statusField:"status",statusOptions:["Menunggu Konfirmasi","Terkonfirmasi","Selesai","Ditolak","Kedaluwarsa","Batal"],
-  cols:[["kode","Kode"],["member","Nama"],["hp","No. HP"],["item","Studio / alat"],["tanggal","Tanggal","tgl"],["jam","Jam"],["durasi","Durasi"],["total","Total","rp"],["pembayaran","Pembayaran","pill"],["status","Status","statusSelect"]],
-  fields:[["kode","Kode booking","text",1],["member","Nama pemesan","text",1],["hp","No. HP","tel",1],["kodeMember","Kode member (opsional)","text",0],["item","Studio / alat","text",1],["tanggal","Tanggal","date",1],["jam","Jam mulai","time",0],["durasi","Durasi (jam/hari)","number",1],["total","Total (Rp)","number",1],["dp","DP (Rp)","number",0],["pembayaran","Pembayaran","select",["Belum Bayar","DP","Lunas"]],["metode","Metode bayar","select",["","Tunai","Transfer","QRIS"]],["status","Status","select",["Menunggu Konfirmasi","Terkonfirmasi","Selesai","Ditolak","Kedaluwarsa","Batal"]]]}
+ alat:{label:"Alat Musik",endpoint:"/alat",statusField:"kondisi",statusOptions:["Baik","Perlu servis","Rusak"],
+  cols:[["nama","Nama alat"],["kategori","Kategori"],["hargaPerHari","Harga / hari","rp"],["stok","Stok"],["kondisi","Kondisi","pill"]],
+  fields:[["kode","Kode alat (unik)","text",1],["nama","Nama alat","text",1],["kategori","Kategori","text",1],["hargaPerHari","Harga per hari (Rp)","number",1],["stok","Stok","number",1],["kondisi","Kondisi","select",["Baik","Perlu servis","Rusak"]],["deskripsi","Deskripsi","text",0]]},
+ member:{label:"Member",endpoint:"/member",statusField:"status",statusOptions:["Aktif","Nonaktif"],
+  cols:[["kodeMember","Kode"],["nama","Nama"],["telepon","Telepon"],["email","Email"],["bergabung","Bergabung","tgl"],["status","Status","pill"]],
+  fields:[["kodeMember","Kode member (unik)","text",1],["nama","Nama member","text",1],["telepon","Nomor telepon","tel",1],["email","Email","email",0],["bergabung","Tanggal bergabung","date",0],["status","Status","select",["Aktif","Nonaktif"]]]},
+ studio:{label:"Studio",endpoint:"/studio",statusField:"status",statusOptions:["Tersedia","Maintenance","Nonaktif"],
+  cols:[["nama","Nama studio"],["kapasitas","Kapasitas"],["hargaPerJam","Harga / jam","rp"],["fasilitas","Fasilitas"],["status","Status","pill"]],
+  fields:[["kode","Kode studio (unik)","text",1],["nama","Nama studio","text",1],["kapasitas","Kapasitas (orang)","number",1],["hargaPerJam","Harga per jam (Rp)","number",1],["fasilitas","Fasilitas","text",0],["status","Status","select",["Tersedia","Maintenance","Nonaktif"]]]},
+ booking:{label:"Booking",endpoint:"/booking",statusField:"status",statusOptions:["Menunggu Konfirmasi","Terkonfirmasi","Selesai","Ditolak","Kedaluwarsa","Batal"],
+  cols:[["kode","Kode"],["namaPemesan","Nama"],["telepon","No. HP"],["item","Studio / alat"],["tanggal","Tanggal","tgl"],["jamMulai","Jam"],["durasi","Durasi"],["total","Total","rp"],["statusPembayaran","Pembayaran","pill"],["status","Status","statusSelect"]],
+  fields:[["tanggal","Tanggal","date",1],["jamMulai","Jam mulai (studio)","time",0],["durasi","Durasi (jam/hari)","number",1]]}
 };
 var ORDER=["alat","member","studio","booking"];
 var aktif="booking";
-var BOOKING_KEY="studiomusik-booking-v1";
-var db;
-try{db=JSON.parse(localStorage.getItem(KEY))||null}catch(e){db=null}
-if(!db||!db.alat){db=JSON.parse(JSON.stringify(SEED))}
-(function(){
- var tersimpan=null; try{tersimpan=JSON.parse(localStorage.getItem(BOOKING_KEY))}catch(e){}
- if(Array.isArray(tersimpan)&&tersimpan.length)db.booking=tersimpan;
- var kini=Date.now();
- db.booking.forEach(function(b){
-  if(b.status==="Menunggu")b.status="Menunggu Konfirmasi";
-  if(b.status==="Disetujui")b.status="Terkonfirmasi";
-  if(!b.pembayaran)b.pembayaran=b.status==="Terkonfirmasi"||b.status==="Selesai"?"DP":"Belum Bayar";
-  if(b.status==="Menunggu Konfirmasi"&&b.dibuat&&(kini-new Date(b.dibuat).getTime()>24*3600*1000))b.status="Kedaluwarsa";
- });
-})();
-function simpan(){try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem(BOOKING_KEY,JSON.stringify(db.booking))}catch(e){}}
-simpan();
 
-var $=function(id){return document.getElementById(id)};
-var toastTimer;
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 function pillClass(v){
  if(["Baik","Aktif","Tersedia","Terkonfirmasi","Selesai","Lunas","DP"].indexOf(v)>-1)return"pill ok";
  if(["Perlu servis","Maintenance","Menunggu Konfirmasi","Belum Bayar"].indexOf(v)>-1)return"pill warn";
  if(["Rusak","Nonaktif","Batal","Ditolak","Kedaluwarsa"].indexOf(v)>-1)return"pill bad";
  return"pill";
 }
-function fmtTgl(s){if(!s)return"-";var d=new Date(s+"T00:00:00");return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}
+function fmtTgl(s){if(!s)return"-";var d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?esc(s):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}
+function itemBooking(b){return b.studioNama||b.alatNama||b.item||"-"}
+function bolehHapus(){
+ if(!sesi)return false;
+ return sesi.peran==="admin";
+}
 
 function renderStats(){
  var pendapatan=db.booking.filter(function(b){return b.status==="Terkonfirmasi"||b.status==="Selesai"}).reduce(function(a,b){return a+Number(b.total||0)},0);
@@ -445,7 +459,8 @@ function renderStats(){
   ["Member",db.member.length,db.member.filter(function(m){return m.status==="Aktif"}).length+" aktif"],
   ["Studio",db.studio.length,db.studio.filter(function(s){return s.status==="Tersedia"}).length+" tersedia"],
   ["Booking",db.booking.length,menunggu+" menunggu konfirmasi"],
-  ["Pendapatan contoh",rp(pendapatan),"dari booking terkonfirmasi + selesai"]
+  ["Media",db.media.length,"audio, foto, dan video"],
+  ["Pendapatan",rp(pendapatan),"dari booking terkonfirmasi + selesai"]
  ];
  $("stats").innerHTML=cards.map(function(c){return'<div class="stat"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div>'}).join("");
 }
@@ -455,8 +470,11 @@ function renderTabs(){
   b.addEventListener("click",function(){aktif=b.dataset.tab;$("cari").value="";renderAll()});
  });
  var cfg=CONFIG[aktif];
- $("filterStatus").innerHTML='<option value="">Semua '+esc(cfg.statusField)+'</option>'+cfg.statusOptions.map(function(o){return'<option>'+esc(o)+'</option>'}).join("");
+ var fLama=$("filterStatus").value;
+ $("filterStatus").innerHTML='<option value="">Semua '+esc(cfg.statusField)+'</option>'+cfg.statusOptions.map(function(o){return'<option'+(o===fLama?" selected":"")+'>'+esc(o)+'</option>'}).join("");
  $("btnTambah").textContent="+ Tambah "+cfg.label;
+ $("btnTambah").disabled=aktif==="booking";
+ $("btnTambah").title=aktif==="booking"?"Booking dibuat pelanggan dari halaman publik":"";
 }
 function renderTable(){
  var cfg=CONFIG[aktif];
@@ -464,78 +482,157 @@ function renderTable(){
  var f=$("filterStatus").value;
  var rows=db[aktif].filter(function(r){
   if(f&&r[cfg.statusField]!==f)return false;
-  if(!q)return true;
+  if(!q||aktif==="booking"||aktif==="member")return true; /* booking & member dicari di server */
   return cfg.cols.some(function(c){return String(r[c[0]]||"").toLowerCase().indexOf(q)>-1});
  });
  $("thead").innerHTML="<tr>"+cfg.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+"<th>Aksi</th></tr>";
  $("tbody").innerHTML=rows.map(function(r){
   var tds=cfg.cols.map(function(c){
-   var v=r[c[0]];
+   var v=c[0]==="item"?itemBooking(r):r[c[0]];
+   if(c[0]==="jamMulai")v=v?String(v).slice(0,5).replace(":", "."):"-";
    if(c[2]==="rp")return"<td>"+rp(v)+"</td>";
    if(c[2]==="tgl")return"<td>"+fmtTgl(v)+"</td>";
-   if(c[2]==="pill")return'<td><span class="'+pillClass(v)+'">'+esc(v)+"</span></td>";
+   if(c[2]==="pill")return'<td><span class="'+pillClass(v)+'">'+esc(v||"-")+"</span></td>";
    if(c[2]==="statusSelect"){
     return'<td><select data-status="'+esc(r.id)+'" aria-label="Ubah status booking '+esc(r.kode)+'">'+cfg.statusOptions.map(function(o){return'<option'+(o===v?" selected":"")+'>'+esc(o)+"</option>"}).join("")+"</select></td>";
    }
    return"<td>"+esc(v==null||v===""?"-":v)+"</td>";
   }).join("");
-  var bolehHapus=!(sesi&&sesi.role==="kasir"&&["alat","member","studio"].indexOf(aktif)>-1);
   var aksi='<button type="button" class="btn ghost small" data-ubah="'+esc(r.id)+'">Ubah</button>';
-  if(aktif==="booking"&&r.status==="Menunggu Konfirmasi"){
-   if(r.pembayaran==="Belum Bayar")aksi+='<button type="button" class="btn small" data-dp="'+esc(r.id)+'">Catat DP</button>';
-   aksi+='<button type="button" class="btn small" data-konfirmasi="'+esc(r.id)+'">Konfirmasi</button>'
-        +'<button type="button" class="btn danger small" data-tolak="'+esc(r.id)+'">Tolak</button>';
+  if(aktif==="booking"){
+   aksi+='<button type="button" class="btn ghost small" data-riwayat="'+esc(r.id)+'">Riwayat bayar</button>';
+   var dpWajib=Number(r.dpWajib!=null?r.dpWajib:Math.round((r.total||0)/2));
+   var dpTerbayar=Number(r.dpTerbayar||0);
+   if(r.status==="Menunggu Konfirmasi"&&dpTerbayar<dpWajib)
+    aksi+='<button type="button" class="btn small" data-dp="'+esc(r.id)+'">Catat DP</button>';
+   else if((r.status==="Terkonfirmasi"||r.status==="Menunggu Konfirmasi")&&r.statusPembayaran!=="Lunas"&&dpTerbayar<Number(r.total||0))
+    aksi+='<button type="button" class="btn small" data-lunas="'+esc(r.id)+'">Catat Pelunasan</button>';
+   if(r.status==="Menunggu Konfirmasi")
+    aksi+='<button type="button" class="btn small" data-konfirmasi="'+esc(r.id)+'">Konfirmasi</button>'
+         +'<button type="button" class="btn danger small" data-tolak="'+esc(r.id)+'">Tolak</button>';
   }
-  if(bolehHapus)aksi+='<button type="button" class="btn danger small" data-hapus="'+esc(r.id)+'">Hapus</button>';
+  if(bolehHapus())aksi+='<button type="button" class="btn danger small" data-hapus="'+esc(r.id)+'">Hapus</button>';
   return"<tr>"+tds+'<td><div class="acts">'+aksi+'</div></td></tr>';
  }).join("");
  $("empty").hidden=rows.length>0;
- $("jumlahBaris").textContent="Menampilkan "+rows.length+" dari "+db[aktif].length+" "+cfg.label.toLowerCase()+".";
+ $("jumlahBaris").textContent="Menampilkan "+rows.length+" dari "+db[aktif].length+" "+cfg.label.toLowerCase()+" (data dari API Spring / MySQL).";
  Array.prototype.forEach.call($("tbody").querySelectorAll("[data-ubah]"),function(b){b.addEventListener("click",function(){bukaForm(b.dataset.ubah)})});
  Array.prototype.forEach.call($("tbody").querySelectorAll("[data-hapus]"),function(b){b.addEventListener("click",function(){hapus(b.dataset.hapus)})});
- Array.prototype.forEach.call($("tbody").querySelectorAll("[data-status]"),function(s){s.addEventListener("change",function(){
-  var r=db.booking.find(function(x){return x.id===s.dataset.status});
-  if(!r)return;
-  if(s.value==="Terkonfirmasi"&&r.pembayaran==="Belum Bayar"){
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-status]"),function(s){s.addEventListener("change",function(){ubahStatus(s.dataset.status,s.value)})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-dp]"),function(b){b.addEventListener("click",function(){catatPembayaran(b.dataset.dp,"DP")})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-lunas]"),function(b){b.addEventListener("click",function(){catatPembayaran(b.dataset.lunas,"Pelunasan")})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-konfirmasi]"),function(b){b.addEventListener("click",function(){ubahStatus(b.dataset.konfirmasi,"Terkonfirmasi")})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-tolak]"),function(b){b.addEventListener("click",function(){tolakBooking(b.dataset.tolak)})});
+ Array.prototype.forEach.call($("tbody").querySelectorAll("[data-riwayat]"),function(b){b.addEventListener("click",function(){riwayatPembayaran(b.dataset.riwayat)})});
+}
+function renderAll(){renderStats();renderTabs();renderTable();renderMedia();isiPilihanMedia()}
+
+/* ===== Muat data dari API ===== */
+function muatBooking(){
+ var q=[];
+ var f=aktif==="booking"?$("filterStatus").value:"";
+ var cari=aktif==="booking"?$("cari").value.trim():"";
+ if(f)q.push("status="+encodeURIComponent(f));
+ if(cari)q.push("cari="+encodeURIComponent(cari));
+ return api("/booking"+(q.length?"?"+q.join("&"):"")).then(function(d){db.booking=d||[]});
+}
+function muatMember(){
+ var cari=aktif==="member"?$("cari").value.trim():"";
+ return api("/member"+(cari?"?cari="+encodeURIComponent(cari):"")).then(function(d){db.member=d||[]});
+}
+function muatMedia(){
+ var jenis=$("filterMedia")?$("filterMedia").value:"";
+ return api("/media"+(jenis?"?jenis="+encodeURIComponent(jenis):"")).then(function(d){db.media=d||[]});
+}
+function muatSemua(){
+ if(!sesi)return Promise.resolve();
+ return Promise.all([
+  api("/studio").then(function(d){db.studio=d||[]}),
+  api("/alat").then(function(d){db.alat=d||[]}),
+  muatMember(),muatBooking(),muatMedia()
+ ]).then(function(){renderAll()}).catch(function(e){
+  toast(e.message||PESAN_API_MATI);
+  renderAll();
+ });
+}
+var cariTimer;
+function jadwalMuatUlang(){
+ clearTimeout(cariTimer);
+ cariTimer=setTimeout(function(){
+  var p=aktif==="booking"?muatBooking():aktif==="member"?muatMember():Promise.resolve();
+  p.then(renderAll).catch(function(e){toast(e.message)});
+ },300);
+}
+$("cari").addEventListener("input",function(){renderTable();jadwalMuatUlang()});
+$("filterStatus").addEventListener("change",function(){renderTable();jadwalMuatUlang()});
+$("btnReset").addEventListener("click",function(){muatSemua();toast("Memuat ulang data dari API…")});
+
+/* ===== Aksi booking ===== */
+function cariBooking(id){return db.booking.find(function(x){return String(x.id)===String(id)})}
+function catatPembayaran(id,jenis){
+ var r=cariBooking(id);if(!r)return;
+ var dpWajib=Number(r.dpWajib!=null?r.dpWajib:Math.round((r.total||0)/2));
+ var sisa=jenis==="DP"?Math.max(0,dpWajib-Number(r.dpTerbayar||0)):Math.max(0,Number(r.total||0)-Number(r.dpTerbayar||0));
+ var jumlah=prompt("Catat "+jenis+" untuk "+r.kode+" ("+r.namaPemesan+").\nJumlah (Rp), sisa "+jenis+" "+rp(sisa)+":",String(sisa));
+ if(jumlah===null)return;
+ jumlah=Number(String(jumlah).replace(/[^\d]/g,""));
+ if(!(jumlah>0)){toast("Jumlah harus di atas 0.");return}
+ var metode=prompt("Metode bayar: Tunai / Transfer / QRIS","Transfer");
+ if(metode===null)return;
+ var cocok={"tunai":"Tunai","transfer":"Transfer","qris":"QRIS"}[metode.trim().toLowerCase()];
+ if(!cocok){toast("Metode harus Tunai, Transfer, atau QRIS.");return}
+ api("/booking/"+encodeURIComponent(id)+"/pembayaran",{method:"POST",body:{jenis:jenis,jumlah:jumlah,metode:cocok}})
+ .then(function(){toast(jenis+" "+r.kode+" dicatat via "+cocok+".");return muatBooking()})
+ .then(renderAll)
+ .catch(function(e){toast(e.message)});
+}
+function ubahStatus(id,status){
+ var r=cariBooking(id);
+ if(status==="Terkonfirmasi"&&r){
+  var dpWajib=Number(r.dpWajib!=null?r.dpWajib:Math.round((r.total||0)/2));
+  if(Number(r.dpTerbayar||0)<dpWajib&&r.statusPembayaran==="Belum Bayar"){
    toast("DP wajib dicatat dulu sebelum booking "+r.kode+" dikonfirmasi.");renderTable();return;
   }
-  r.status=s.value;simpan();renderStats();renderTable();toast("Status booking "+r.kode+" jadi "+s.value+".");
- })});
- Array.prototype.forEach.call($("tbody").querySelectorAll("[data-dp]"),function(b){b.addEventListener("click",function(){catatDP(b.dataset.dp)})});
- Array.prototype.forEach.call($("tbody").querySelectorAll("[data-konfirmasi]"),function(b){b.addEventListener("click",function(){konfirmasiBooking(b.dataset.konfirmasi)})});
- Array.prototype.forEach.call($("tbody").querySelectorAll("[data-tolak]"),function(b){b.addEventListener("click",function(){tolakBooking(b.dataset.tolak)})});
-}
-function cariBooking(id){return db.booking.find(function(x){return x.id===id})}
-function catatDP(id){
- var r=cariBooking(id);if(!r)return;
- var metode=prompt("Catat DP "+rp(r.dp||Math.round(r.total/2))+" untuk "+r.kode+".\nMetode bayar: Tunai / Transfer / QRIS","Transfer");
- if(metode===null)return;
- metode=metode.trim().toLowerCase();
- var cocok={"tunai":"Tunai","transfer":"Transfer","qris":"QRIS"}[metode];
- if(!cocok){toast("Metode harus Tunai, Transfer, atau QRIS.");return}
- r.pembayaran="DP";r.metode=cocok;if(!r.dp)r.dp=Math.round(r.total/2);
- simpan();renderAll();toast("DP "+r.kode+" dicatat via "+cocok+". Sekarang bisa dikonfirmasi.");
-}
-function konfirmasiBooking(id){
- var r=cariBooking(id);if(!r)return;
- if(r.pembayaran==="Belum Bayar"){toast("DP wajib dicatat dulu sebelum booking "+r.kode+" dikonfirmasi.");return}
- r.status="Terkonfirmasi";simpan();renderAll();toast("Booking "+r.kode+" terkonfirmasi, slot tetap terkunci.");
+ }
+ api("/booking/"+encodeURIComponent(id)+"/status",{method:"PATCH",body:{status:status}})
+ .then(function(){toast("Status booking "+(r?r.kode:id)+" jadi "+status+".");return muatBooking()})
+ .then(renderAll)
+ .catch(function(e){toast(e.message);renderTable()});
 }
 function tolakBooking(id){
  var r=cariBooking(id);if(!r)return;
- if(!confirm("Tolak booking "+r.kode+" atas nama "+r.member+"? Slot akan terbebas."))return;
- r.status="Ditolak";simpan();renderAll();toast("Booking "+r.kode+" ditolak, slot terbebas.");
+ if(!confirm("Tolak booking "+r.kode+" atas nama "+r.namaPemesan+"? Slot akan terbebas."))return;
+ ubahStatus(id,"Ditolak");
 }
-function renderAll(){renderStats();renderTabs();renderTable()}
+function riwayatPembayaran(id){
+ var r=cariBooking(id);
+ api("/booking/"+encodeURIComponent(id)+"/pembayaran").then(function(daftar){
+  editId=null;
+  $("dlgJudul").textContent="Riwayat pembayaran "+(r?r.kode:id);
+  $("dlgFields").innerHTML=(daftar&&daftar.length)
+   ?"<ul>"+daftar.map(function(p){
+      return "<li><strong>"+esc(p.jenis||"Pembayaran")+"</strong> "+rp(p.jumlah)+" via "+esc(p.metode||"-")
+       +(p.dibuatPada||p.tanggal?" · "+esc(new Date(p.dibuatPada||p.tanggal).toLocaleString("id-ID")):"")+"</li>";
+     }).join("")+"</ul>"
+   :'<p class="hint">Belum ada pembayaran tercatat untuk booking ini.</p>';
+  $("dlgSimpan").style.display="none";
+  var dlg=$("dlg");
+  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+ }).catch(function(e){toast(e.message)});
+}
 
+/* ===== CRUD katalog/member + ubah jadwal booking (dialog) ===== */
 var editId=null;
 function bukaForm(id){
  var cfg=CONFIG[aktif];
  editId=id||null;
- var data=id?db[aktif].find(function(r){return r.id===id}):{};
- $("dlgJudul").textContent=(id?"Ubah ":"Tambah ")+cfg.label;
+ $("dlgSimpan").style.display="";
+ var data=id?db[aktif].find(function(r){return String(r.id)===String(id)}):{};
+ $("dlgJudul").textContent=(id?"Ubah ":"Tambah ")+cfg.label+(aktif==="booking"&&data?" "+data.kode:"");
  $("dlgFields").innerHTML=cfg.fields.map(function(f){
   var v=data[f[0]]==null?"":data[f[0]];
+  if(f[0]==="jamMulai"&&v)v=String(v).slice(0,5);
+  if(f[2]==="date"&&v)v=String(v).slice(0,10);
   var input;
   if(f[2]==="select"){
    input='<select name="'+f[0]+'">'+f[3].map(function(o){return'<option'+(o===v?" selected":"")+'>'+esc(o)+"</option>"}).join("")+"</select>";
@@ -548,7 +645,7 @@ function bukaForm(id){
  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
  var first=$("dlgFields").querySelector("input,select");if(first)first.focus();
 }
-function tutupForm(){var dlg=$("dlg");if(dlg.open)dlg.close();editId=null}
+function tutupForm(){var dlg=$("dlg");if(dlg.open)dlg.close();editId=null;$("dlgSimpan").style.display=""}
 $("dlgBatal").addEventListener("click",tutupForm);
 $("dlgForm").addEventListener("submit",function(e){
  e.preventDefault();
@@ -558,173 +655,220 @@ $("dlgForm").addEventListener("submit",function(e){
  for(var i=0;i<cfg.fields.length;i++){
   var f=cfg.fields[i],v=String(fd.get(f[0])||"").trim();
   if(f[3]&&!v){toast(f[1]+" wajib diisi.");return}
-  obj[f[0]]=f[2]==="number"?Number(v||0):v;
+  if(v==="")continue;
+  obj[f[0]]=f[2]==="number"?Number(v):v;
  }
- if(editId){
-  var r=db[aktif].find(function(x){return x.id===editId});
-  if(r)Object.assign(r,obj);
-  toast(cfg.label+" diperbarui.");
- }else{
-  obj.id=aktif[0]+Date.now().toString(36);
-  db[aktif].unshift(obj);
-  toast(cfg.label+" ditambahkan.");
- }
- simpan();tutupForm();renderAll();
+ var janji=editId
+  ?api(cfg.endpoint+"/"+encodeURIComponent(editId),{method:"PUT",body:obj})
+  :api(cfg.endpoint,{method:"POST",body:obj});
+ janji.then(function(){
+  toast(cfg.label+(editId?" diperbarui.":" ditambahkan."));
+  tutupForm();
+  return muatSemua();
+ }).catch(function(e2){toast(e2.message)});
 });
 function hapus(id){
- if(sesi&&sesi.role==="kasir"&&["alat","member","studio"].indexOf(aktif)>-1){toast("Kasir tidak bisa menghapus data ini. Minta admin ya.");return}
+ if(!bolehHapus()){toast("Hanya admin yang bisa menghapus data. Minta admin ya.");return}
  var cfg=CONFIG[aktif];
- var r=db[aktif].find(function(x){return x.id===id});
+ var r=db[aktif].find(function(x){return String(x.id)===String(id)});
  if(!r)return;
  var nama=r.nama||r.kode||"data ini";
- if(!confirm("Hapus "+cfg.label.toLowerCase()+" \""+nama+"\"?"))return;
- db[aktif]=db[aktif].filter(function(x){return x.id!==id});
- simpan();renderAll();toast(cfg.label+" dihapus.");
+ if(!confirm("Hapus "+cfg.label.toLowerCase()+" \""+nama+"\" dari database?"))return;
+ api(cfg.endpoint+"/"+encodeURIComponent(id),{method:"DELETE"})
+ .then(function(){toast(cfg.label+" dihapus.");return muatSemua()})
+ .catch(function(e){toast(e.message)});
 }
-$("btnTambah").addEventListener("click",function(){bukaForm(null)});
-$("btnReset").addEventListener("click",function(){
- if(!confirm("Reset semua data ke contoh awal? Perubahan kamu di browser ini akan hilang."))return;
- db=JSON.parse(JSON.stringify(SEED));simpan();renderAll();toast("Data contoh direset.");
-});
-$("cari").addEventListener("input",renderTable);
-$("filterStatus").addEventListener("change",renderTable);
+$("btnTambah").addEventListener("click",function(){if(aktif!=="booking")bukaForm(null)});
 
-/* login-admin-kasir-2026-12-14 — demo di browser, server-side di api/login.php */
-var AKUN={admin:{password:"admin123",role:"admin",nama:"Admin"},kasir:{password:"kasir123",role:"kasir",nama:"Kasir"}};
-var SESI_KEY="studiomusik-session-v1";
-var sesi=null;
-try{sesi=JSON.parse(sessionStorage.getItem(SESI_KEY))||null}catch(e){sesi=null}
-if(sesi&&!AKUN[sesi.user])sesi=null;
+/* ===== Panel Media: upload, daftar, putar/lihat, ubah, hapus ===== */
+function fmtUkuran(n){
+ n=Number(n||0);
+ if(n>=1048576)return (n/1048576).toFixed(1).replace(".", ",")+" MB";
+ if(n>=1024)return Math.round(n/1024)+" KB";
+ return n+" B";
+}
+function isiPilihanMedia(){
+ var isi=function(id,daftar,label){
+  var el=$(id);if(!el)return;
+  var lama=el.value;
+  el.innerHTML='<option value="">— tidak dikaitkan —</option>'+daftar.map(function(x){
+   return '<option value="'+esc(x.id)+'">'+esc(label(x))+"</option>";
+  }).join("");
+  if(lama)el.value=lama;
+ };
+ isi("mediaStudio",db.studio,function(s){return s.nama});
+ isi("mediaAlat",db.alat,function(a){return a.nama});
+ isi("mediaBooking",db.booking,function(b){return b.kode+" · "+b.namaPemesan});
+}
+function pratinjauMedia(m){
+ var url=esc(urlMedia(m)),judul=esc(m.judul||"Media");
+ if(m.jenis==="foto")return '<img src="'+url+'" alt="'+judul+'" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-ctl)">';
+ if(m.jenis==="audio")return '<audio controls preload="none" src="'+url+'" style="width:100%"></audio>';
+ if(m.jenis==="video")return '<video controls preload="metadata" src="'+url+'" style="width:100%;border-radius:var(--r-ctl)"></video>';
+ return '<a href="'+url+'" target="_blank" rel="noopener">Buka file</a>';
+}
+function renderMedia(){
+ var grid=$("mediaGrid");if(!grid)return;
+ grid.innerHTML=db.media.length?db.media.map(function(m){
+  var kaitan=m.studioId!=null?"Studio #"+m.studioId:m.alatId!=null?"Alat #"+m.alatId:m.bookingId!=null?"Booking #"+m.bookingId:"Tanpa kaitan";
+  return '<article class="card" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s4);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:var(--s3)">'
+   +'<div><span class="badge">'+esc(m.jenis||"media")+'</span> <span class="pill '+(m.publik?"ok":"warn")+'">'+(m.publik?"Publik":"Privat")+"</span></div>"
+   +"<h3>"+esc(m.judul||"Tanpa judul")+"</h3>"
+   +(m.deskripsi?'<p class="hint">'+esc(m.deskripsi)+"</p>":"")
+   +pratinjauMedia(m)
+   +'<p class="hint">'+esc(m.mimeType||"")+(m.ukuranByte?" · "+fmtUkuran(m.ukuranByte):"")+(m.durasiDetik?" · "+m.durasiDetik+" detik":"")+" · "+esc(kaitan)+"</p>"
+   +'<div class="acts"><button type="button" class="btn ghost small" data-media-ubah="'+esc(m.id)+'">Ubah judul</button>'
+   +'<button type="button" class="btn ghost small" data-media-publik="'+esc(m.id)+'">'+(m.publik?"Jadikan privat":"Jadikan publik")+"</button>"
+   +(bolehHapus()?'<button type="button" class="btn danger small" data-media-hapus="'+esc(m.id)+'">Hapus</button>':"")
+   +"</div></article>";
+ }).join(""):'<p class="hint">Belum ada media. Unggah foto ruangan, contoh audio, atau video lewat form di atas.</p>';
+ Array.prototype.forEach.call(grid.querySelectorAll("[data-media-ubah]"),function(b){
+  b.addEventListener("click",function(){ubahMedia(b.dataset.mediaUbah)});
+ });
+ Array.prototype.forEach.call(grid.querySelectorAll("[data-media-publik]"),function(b){
+  b.addEventListener("click",function(){togglePublikMedia(b.dataset.mediaPublik)});
+ });
+ Array.prototype.forEach.call(grid.querySelectorAll("[data-media-hapus]"),function(b){
+  b.addEventListener("click",function(){hapusMedia(b.dataset.mediaHapus)});
+ });
+}
+function cariMedia(id){return db.media.find(function(x){return String(x.id)===String(id)})}
+function kirimUbahMedia(m,perubahan){
+ var body={judul:m.judul,deskripsi:m.deskripsi||"",studioId:m.studioId,alatId:m.alatId,bookingId:m.bookingId,publik:!!m.publik};
+ Object.assign(body,perubahan);
+ return api("/media/"+encodeURIComponent(m.id),{method:"PUT",body:body})
+  .then(function(){return muatMedia()}).then(renderAll);
+}
+function ubahMedia(id){
+ var m=cariMedia(id);if(!m)return;
+ var judul=prompt("Judul media:",m.judul||"");
+ if(judul===null||!judul.trim())return;
+ kirimUbahMedia(m,{judul:judul.trim()})
+  .then(function(){toast("Media diperbarui.")})
+  .catch(function(e){toast(e.message)});
+}
+function togglePublikMedia(id){
+ var m=cariMedia(id);if(!m)return;
+ kirimUbahMedia(m,{publik:!m.publik})
+  .then(function(){toast("Media sekarang "+(!m.publik?"publik.":"privat."))})
+  .catch(function(e){toast(e.message)});
+}
+function hapusMedia(id){
+ var m=cariMedia(id);if(!m)return;
+ if(!confirm("Hapus media \""+(m.judul||id)+"\"? File fisiknya ikut terhapus dari server."))return;
+ api("/media/"+encodeURIComponent(id),{method:"DELETE"})
+ .then(function(){toast("Media dihapus.");return muatMedia()})
+ .then(renderAll)
+ .catch(function(e){toast(e.message)});
+}
+$("mediaFile").addEventListener("change",function(){
+ var f=this.files&&this.files[0];
+ if(!f)return;
+ if(f.type.indexOf("audio/")===0)$("mediaJenis").value="audio";
+ else if(f.type.indexOf("image/")===0)$("mediaJenis").value="foto";
+ else if(f.type.indexOf("video/")===0)$("mediaJenis").value="video";
+ if(!$("mediaJudul").value)$("mediaJudul").value=f.name.replace(/\.[^.]+$/,"");
+});
+$("filterMedia").addEventListener("change",function(){
+ muatMedia().then(renderAll).catch(function(e){toast(e.message)});
+});
+$("formMedia").addEventListener("submit",function(e){
+ e.preventDefault();
+ var file=$("mediaFile").files&&$("mediaFile").files[0];
+ if(!file){$("mediaErr").textContent="Pilih file audio, foto, atau video dulu ya.";return}
+ var fd=new FormData();
+ fd.append("file",file);
+ fd.append("jenis",$("mediaJenis").value);
+ fd.append("judul",$("mediaJudul").value.trim()||file.name);
+ if($("mediaDeskripsi").value.trim())fd.append("deskripsi",$("mediaDeskripsi").value.trim());
+ if($("mediaStudio").value)fd.append("studioId",$("mediaStudio").value);
+ if($("mediaAlat").value)fd.append("alatId",$("mediaAlat").value);
+ if($("mediaBooking").value)fd.append("bookingId",$("mediaBooking").value);
+ fd.append("publik",$("mediaPublik").checked?"true":"false");
+ var btn=$("btnUploadMedia");
+ btn.disabled=true;$("mediaErr").textContent="";
+ api("/media",{method:"POST",formData:fd})
+ .then(function(){
+  toast("Media terunggah ke server.");
+  $("formMedia").reset();$("mediaPublik").checked=true;
+  return muatMedia();
+ }).then(renderAll)
+ .catch(function(e2){$("mediaErr").textContent=e2.message})
+ .then(function(){btn.disabled=false});
+});
+
+/* ===== Login, sesi, ganti password ===== */
 function terapkanSesi(){
  var masuk=!!sesi;
  document.body.classList.toggle("terkunci",!masuk);
  $("loginWrap").style.display=masuk?"none":"";
  if(masuk){
-  $("roleBadge").textContent=sesi.nama+" · "+sesi.user;
-  var sec=$("sectionTampilan"); if(sec)sec.style.display=sesi.role==="admin"?"":"none";
-  renderAll();
+  $("roleBadge").textContent=(sesi.namaLengkap||sesi.username)+" · "+sesi.peran;
+  var peringatan=$("wajibGanti");
+  if(peringatan)peringatan.hidden=!sesi.wajibGantiPassword;
+  muatSemua();
  }else{
   setTimeout(function(){$("loginUser").focus()},50);
  }
 }
 $("formLogin").addEventListener("submit",function(e){
  e.preventDefault();
- var u=$("loginUser").value.trim().toLowerCase(),pw=$("loginPass").value;
- var akun=AKUN[u];
- if(!akun||akun.password!==pw){$("loginErr").textContent="Username atau password salah. Cek akun demo di bawah form ya.";return}
- sesi={user:u,role:akun.role,nama:akun.nama};
- try{sessionStorage.setItem(SESI_KEY,JSON.stringify(sesi))}catch(err){}
- $("loginErr").textContent="";$("loginPass").value="";
- terapkanSesi();
- toast("Selamat datang, "+akun.nama+".");
+ var u=$("loginUser").value.trim(),pw=$("loginPass").value;
+ if(!u||!pw){$("loginErr").textContent="Username dan password wajib diisi.";return}
+ var btn=e.target.querySelector("button[type=submit]");
+ btn.disabled=true;
+ api("/auth/login",{method:"POST",body:{username:u,password:pw}})
+ .then(function(d){
+  sesi={token:d.token,username:d.username||u,namaLengkap:d.namaLengkap||d.username||u,
+        peran:d.peran||"kasir",wajibGantiPassword:!!d.wajibGantiPassword};
+  simpanSesi();
+  $("loginErr").textContent="";$("loginPass").value="";
+  terapkanSesi();
+  toast("Selamat datang, "+sesi.namaLengkap+".");
+  if(sesi.wajibGantiPassword){
+   toast("Password awal wajib diganti — isi form Ganti Password di bawah.");
+   var el=$("sectionAkun");if(el)el.scrollIntoView({behavior:"smooth"});
+  }
+ }).catch(function(e2){
+  $("loginErr").textContent=e2.apiMati?PESAN_API_MATI:(e2.message||"Username atau password salah.");
+ }).then(function(){btn.disabled=false});
 });
 $("btnKeluar").addEventListener("click",function(){
- sesi=null;
- try{sessionStorage.removeItem(SESI_KEY)}catch(e){}
+ sesi=null;simpanSesi();
+ db={alat:[],member:[],studio:[],booking:[],media:[]};
  terapkanSesi();
  toast("Sudah keluar. Sampai jumpa.");
 });
-terapkanSesi();
+$("formGantiPassword").addEventListener("submit",function(e){
+ e.preventDefault();
+ var lama=$("passLama").value,baru=$("passBaru").value,ulang=$("passBaru2").value;
+ if(baru.length<8){$("gantiErr").textContent="Password baru minimal 8 karakter.";return}
+ if(baru!==ulang){$("gantiErr").textContent="Password baru dan ulangannya tidak sama.";return}
+ api("/auth/ganti-password",{method:"POST",body:{passwordLama:lama,passwordBaru:baru}})
+ .then(function(){
+  if(sesi){sesi.wajibGantiPassword=false;simpanSesi()}
+  $("gantiErr").textContent="";
+  e.target.reset();
+  var peringatan=$("wajibGanti");if(peringatan)peringatan.hidden=true;
+  toast("Password berhasil diganti.");
+ }).catch(function(e2){$("gantiErr").textContent=e2.message});
+});
 
-/* Tema siang/malam, preferensi sama dengan halaman demo */
+/* Tema siang/malam, preferensi sama dengan halaman publik */
 var btns=Array.prototype.slice.call(document.querySelectorAll("[data-theme-choice]"));
 var meta=document.querySelector('meta[name="theme-color"]');
 function syncTema(){btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeChoice===document.documentElement.dataset.theme))})}
 btns.forEach(function(b){b.addEventListener("click",function(){
  var t=b.dataset.themeChoice;document.documentElement.dataset.theme=t;
- if(meta)meta.content=t==="dark"?"#071126":"#FFF7EA";
+ if(meta)meta.content=t==="dark"?"#071627":"#F4F8F7";
  try{localStorage.setItem("arief-theme",t)}catch(e){}
  syncTema();
 })});
 syncTema();
+terapkanSesi();
 })();
 </script>
-<!-- dashboard-admin-studiomusik-2026-12-14 -->
-<script>
-(function(){
-"use strict";
-/* admin-tampilan-nyambung-2026-12-14 — key bersama dengan halaman utama */
-var KEY="studiomusik-tampilan-v1";
-var KATALOG=[
- {id:"studio-a",nama:"Studio A — Band Lengkap",harga:60000,unit:"jam"},
- {id:"studio-b",nama:"Studio B — Akustik & Vokal",harga:40000,unit:"jam"},
- {id:"gitar-akustik",nama:"Gitar Akustik",harga:50000,unit:"hari"},
- {id:"keyboard",nama:"Keyboard 61 Tuts",harga:75000,unit:"hari"},
- {id:"drum-elektrik",nama:"Drum Elektrik",harga:100000,unit:"hari"},
- {id:"bass",nama:"Bass Elektrik",harga:60000,unit:"hari"}
-];
-var BAWAAN={namaStudio:"StudioMusik",tagline:"Demo proyek ujian · data contoh",
- heroJudul:"Rental studio & alat musik, tanpa ribet.",
- heroTeks:"StudioMusik menyatukan katalog ruangan, alat musik, booking, dan member dalam satu sistem. Pilih, lihat harga jelas di depan, dapat kode booking.",
- wa:"0812-3456-7890",alamat:"Depok, Jawa Barat (contoh)",jamBuka:"09.00–21.00 WIB",katalog:{}};
-KATALOG.forEach(function(k){BAWAAN.katalog[k.id]={nama:k.nama,harga:k.harga}});
-var $=function(id){return document.getElementById(id)};
-var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var rp=function(n){return "Rp"+Number(n||0).toLocaleString("id-ID")};
-function muat(){
- var o=null; try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- var d=JSON.parse(JSON.stringify(BAWAAN));
- if(o&&typeof o==="object"){
-  ["namaStudio","tagline","heroJudul","heroTeks","wa","alamat","jamBuka"].forEach(function(k){if(typeof o[k]==="string"&&o[k].trim())d[k]=o[k]});
-  if(o.katalog)KATALOG.forEach(function(k){var v=o.katalog[k.id];if(!v)return;
-   if(typeof v.nama==="string"&&v.nama.trim())d.katalog[k.id].nama=v.nama;
-   var h=Number(v.harga); if(isFinite(h)&&h>0)d.katalog[k.id].harga=Math.round(h);});
- }
- return d;
-}
-function isiForm(d){
- $("tNama").value=d.namaStudio;$("tTagline").value=d.tagline;
- $("tHeroJudul").value=d.heroJudul;$("tHeroTeks").value=d.heroTeks;
- $("tWa").value=d.wa;$("tAlamat").value=d.alamat;$("tJam").value=d.jamBuka;
- $("katRows").innerHTML=KATALOG.map(function(k){
-  var v=d.katalog[k.id];
-  return '<div class="kat-row"><div><label for="kat-nama-'+k.id+'">Nama — '+esc(k.nama)+'</label>'
-   +'<input id="kat-nama-'+k.id+'" data-kat-nama="'+k.id+'" type="text" maxlength="80" value="'+esc(v.nama)+'"></div>'
-   +'<div><label for="kat-harga-'+k.id+'">Harga / '+k.unit+' (Rp)</label>'
-   +'<input id="kat-harga-'+k.id+'" data-kat-harga="'+k.id+'" type="number" min="1" step="500" value="'+v.harga+'"></div></div>';
- }).join("");
- preview();
-}
-function bacaForm(){
- var d={namaStudio:$("tNama").value.trim(),tagline:$("tTagline").value.trim(),
-  heroJudul:$("tHeroJudul").value.trim(),heroTeks:$("tHeroTeks").value.trim(),
-  wa:$("tWa").value.trim(),alamat:$("tAlamat").value.trim(),jamBuka:$("tJam").value.trim(),katalog:{}};
- KATALOG.forEach(function(k){
-  var n=document.querySelector('[data-kat-nama="'+k.id+'"]');
-  var h=document.querySelector('[data-kat-harga="'+k.id+'"]');
-  d.katalog[k.id]={nama:n?n.value.trim():"",harga:h?Number(h.value):0};
- });
- return d;
-}
-function preview(){
- var d=bacaForm();
- $("pmBadge").textContent=d.tagline||"—";
- $("pmJudul").textContent=d.heroJudul||"—";
- $("pmTeks").textContent=d.heroTeks||"—";
- var a=d.katalog["studio-a"];
- $("pmInfo").textContent=(d.namaStudio||"Studio")+" · "+(d.alamat||"")+" · "+(d.jamBuka||"")+" · WA "+(d.wa||"")+(a?" · "+a.nama+" "+rp(a.harga)+"/jam":"");
-}
-$("formTampilan").addEventListener("input",preview);
-$("formTampilan").addEventListener("submit",function(e){
- e.preventDefault();
- var d=bacaForm();
- if(!d.namaStudio||!d.heroJudul){$("tampilNote").textContent="Nama studio dan judul hero wajib diisi ya.";return}
- for(var i=0;i<KATALOG.length;i++){var k=KATALOG[i],v=d.katalog[k.id];
-  if(!v.nama||!(v.harga>0)){$("tampilNote").textContent="Katalog "+k.nama+": nama dan harga (di atas 0) wajib diisi.";return}}
- try{localStorage.setItem(KEY,JSON.stringify(d))}catch(err){$("tampilNote").textContent="Gagal menyimpan di browser ini.";return}
- $("tampilNote").textContent="Tersimpan ✓ Sekarang klik “Buka website” — tampilan dan harga booking sudah mengikuti editanmu (di browser ini).";
- var t=$("toast"); if(t){t.textContent="Tampilan StudioMusik tersimpan.";t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
-});
-$("btnResetTampilan").addEventListener("click",function(){
- if(!confirm("Reset tampilan website ke bawaan? Editan tampilan di browser ini akan hilang."))return;
- try{localStorage.removeItem(KEY)}catch(e){}
- isiForm(JSON.parse(JSON.stringify(BAWAAN)));
- $("tampilNote").textContent="Sudah direset ke bawaan. Buka website untuk melihatnya.";
-});
-isiForm(muat());
-})();
-</script>
-<!-- admin-tampilan-nyambung-2026-12-14 --><!-- login-booking-nyambung-2026-12-14 --><script>
+<!-- frontend-api-spring-2026-12-14 --><script>
 /* Presentasi saja: label kolom untuk tampilan kartu tabel di HP. Tidak mengubah data/logika. */
 (function(){var tb=document.getElementById('tbody'),th=document.getElementById('thead');
 function label(){var heads=[].map.call(th.querySelectorAll('th'),function(x){return x.textContent.trim()});

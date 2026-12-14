@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F4F8F7">
 <script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#071627':'#F4F8F7'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
-<title>Demo Website Booking Studio Musik | Primovia</title>
-<meta name="description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan.">
+<title>StudioMusik — Booking Studio & Rental Alat Musik</title>
+<meta name="description" content="Website booking studio dan rental alat musik StudioMusik: katalog dari API Spring, hitung harga, kode booking, galeri media, dan lacak status. Data tersimpan di MySQL.">
 
-<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://ariefrachmanf-dev.github.io/studio-musik/"><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Primovia"><meta property="og:title" content="Demo Website Booking Studio Musik | Primovia"><meta property="og:description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan."><meta property="og:url" content="https://ariefrachmanf-dev.github.io/studio-musik/"><meta property="og:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peralatan rekaman studio musik pada demo website booking Primovia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Demo Website Booking Studio Musik | Primovia"><meta name="twitter:description" content="Demo website booking studio dan rental alat musik oleh Primovia: katalog, hitung harga, kode booking, dan lacak status. Data contoh, tidak tersimpan."><meta name="twitter:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta name="twitter:image:alt" content="Peralatan rekaman studio musik pada demo website booking Primovia"><link rel="icon" href="favicon.svg" sizes="any"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.svg"><link rel="manifest" href="site.webmanifest"><!-- favicon-primovia-2026-12-14 --><!-- seo-award-2026-12-14 -->
+<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://ariefrachmanf-dev.github.io/studio-musik/"><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Primovia"><meta property="og:title" content="StudioMusik — Booking Studio & Rental Alat Musik"><meta property="og:description" content="Website booking studio dan rental alat musik StudioMusik: katalog dari API Spring, hitung harga, kode booking, galeri media, dan lacak status. Data tersimpan di MySQL."><meta property="og:url" content="https://ariefrachmanf-dev.github.io/studio-musik/"><meta property="og:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peralatan rekaman studio musik pada website booking StudioMusik Primovia"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="StudioMusik — Booking Studio & Rental Alat Musik"><meta name="twitter:description" content="Website booking studio dan rental alat musik StudioMusik: katalog dari API Spring, hitung harga, kode booking, galeri media, dan lacak status. Data tersimpan di MySQL."><meta name="twitter:image" content="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80"><meta name="twitter:image:alt" content="Peralatan rekaman studio musik pada website booking StudioMusik Primovia"><link rel="icon" href="favicon.svg" sizes="any"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.svg"><link rel="manifest" href="site.webmanifest"><!-- favicon-primovia-2026-12-14 --><!-- seo-award-2026-12-14 -->
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Demo Website Booking Studio Musik | Primovia","url":"https://ariefrachmanf-dev.github.io/studio-musik/","inLanguage":"id-ID","about":"Demo booking studio dan rental alat musik, data contoh"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah booking di halaman ini sungguhan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Ini demo statis, booking hanya simulasi di browser dan tidak tersimpan."}},{"@type":"Question","name":"Kenapa harus DP 50%?","acceptedAnswer":{"@type":"Answer","text":"Supaya jadwal yang dikunci tidak kosong karena pembatalan mendadak. Sisa dibayar di tempat saat hari-H."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"StudioMusik — Booking Studio & Rental Alat Musik","url":"https://ariefrachmanf-dev.github.io/studio-musik/","inLanguage":"id-ID","about":"Booking studio dan rental alat musik, data tersimpan di MySQL lewat API Spring"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah booking di halaman ini sungguhan?","acceptedAnswer":{"@type":"Answer","text":"Booking tersimpan di MySQL lewat API Spring Boot dan masuk daftar admin untuk diverifikasi DP-nya."}},{"@type":"Question","name":"Kenapa harus DP 50%?","acceptedAnswer":{"@type":"Answer","text":"Supaya jadwal yang dikunci tidak kosong karena pembatalan mendadak. Sisa dibayar di tempat saat hari-H."}}]}]}</script>
 
 
 
@@ -322,8 +322,8 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
 <a class="skip" href="#katalog">Lewati ke katalog</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="./" aria-label="StudioMusik, demo Primovia, ke halaman utama StudioMusik"><!-- tanpa-link-portofolio-2026-12-14 --><span class="brand-name" id="brandName">Studio<span>Musik</span></span><small>Demo Primovia</small></a>
-    <nav aria-label="Navigasi demo"><a class="section-link" href="#katalog">Katalog</a><a class="section-link" href="#booking">Booking</a><a class="section-link" href="#lacak">Lacak</a><a class="section-link" href="#harga">Harga</a><a class="section-link" href="#faq">FAQ</a>
+    <a class="brand" href="./" aria-label="StudioMusik, ke halaman utama StudioMusik"><!-- tanpa-link-portofolio-2026-12-14 --><span class="brand-name" id="brandName">Studio<span>Musik</span></span><small>Primovia · API Spring</small></a>
+    <nav aria-label="Navigasi StudioMusik"><a class="section-link" href="#katalog">Katalog</a><a class="section-link" href="#galeri">Galeri</a><a class="section-link" href="#booking">Booking</a><a class="section-link" href="#lacak">Lacak</a><a class="section-link" href="#harga">Harga</a><a class="section-link" href="#faq">FAQ</a>
       <a class="admin-btn" href="admin/" aria-label="Masuk ke dashboard admin atau kasir StudioMusik">Masuk Admin/Kasir</a>
       <!-- mode-siang-malam-semua-2026-12-14 --><div class="theme-toggle" role="group" aria-label="Pilih tema tampilan"><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Mode siang" title="Mode siang"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Mode malam" title="Mode malam"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.6 14.8A8.8 8.8 0 1 1 9.2 3.4a7.2 7.2 0 0 0 11.4 11.4Z"/></svg></button></div>
     </nav>
@@ -334,7 +334,7 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
   <!-- HERO -->
   <div class="hero">
     <div>
-      <span class="badge" id="heroBadge">Demo proyek ujian · data contoh</span>
+      <span class="badge" id="heroBadge">Proyek ujian · API Spring + MySQL</span>
       <h1 id="heroTitle">Rental studio &amp; alat musik, tanpa ribet.</h1>
       <p class="lead" id="heroLead">StudioMusik menyatukan katalog ruangan, alat musik, booking, dan member dalam satu sistem. Pilih, lihat harga jelas di depan, dapat kode booking.</p>
       <div class="hero-cta">
@@ -342,7 +342,7 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
         <a class="btn ghost" href="#katalog">Lihat katalog</a>
       </div>
       <div class="hero-stats" aria-label="Ringkasan harga dan aturan">
-        <div><b>Mulai Rp40.000</b><span>per jam, contoh</span></div>
+        <div><b>Mulai Rp40.000</b><span>per jam</span></div>
         <div><b>DP 50%</b><span>mengunci jadwal</span></div>
         <div><b>6 pilihan</b><span>ruangan &amp; alat</span></div>
       </div>
@@ -356,19 +356,28 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
       <div class="eq" aria-hidden="true"><i style="height:38%"></i><i style="height:62%;animation-delay:.15s"></i><i style="height:88%;animation-delay:.3s"></i><i style="height:55%;animation-delay:.45s"></i><i style="height:100%;animation-delay:.6s"></i><i style="height:70%;animation-delay:.75s"></i><i style="height:92%;animation-delay:.9s"></i><i style="height:48%;animation-delay:1.05s"></i><i style="height:76%;animation-delay:1.2s"></i><i style="height:40%;animation-delay:1.35s"></i></div>
     </figure>
   </div>
-  <p class="honest"><strong>Jujur dulu:</strong> ini demo statis dari proyek ujian praktikum Arief (Manajemen Studio Musik). Semua harga dan data di halaman ini contoh. Booking demo ini tersimpan di browser yang sama (localStorage) dan langsung masuk daftar booking dashboard admin di browser itu — <strong>belum tersimpan</strong> ke database MySQL.</p>
+  <p class="honest" id="apiBanner" role="status"><strong>Menghubungkan ke API Spring</strong> di <code>localhost:8080</code>… katalog contoh ditampilkan sementara.</p>
 
   <!-- KATALOG -->
   <section id="katalog" aria-labelledby="katalogTitle">
     <p class="eyebrow">Katalog</p>
     <h2 id="katalogTitle">Ruangan &amp; alat, harga tertulis.</h2>
-    <p class="sub">Tidak ada harga kejutan. Setiap kartu menunjukkan fasilitas, ketersediaan contoh, dan harga per jam atau per hari.</p>
+    <p class="sub">Tidak ada harga kejutan. Setiap kartu menunjukkan fasilitas, ketersediaan, dan harga per jam atau per hari dari katalog server.</p>
     <div class="filters" role="group" aria-label="Filter katalog">
       <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
       <button type="button" data-filter="studio" aria-pressed="false">Ruangan studio</button>
       <button type="button" data-filter="alat" aria-pressed="false">Alat musik</button>
     </div>
     <div class="grid" id="catalogGrid"></div>
+  </section>
+
+
+  <!-- GALERI MEDIA -->
+  <section id="galeri" aria-labelledby="galeriTitle">
+    <p class="eyebrow">Galeri</p>
+    <h2 id="galeriTitle">Foto ruangan, contoh audio, dan video.</h2>
+    <p class="sub">Media publik yang diunggah admin lewat dashboard — file-nya disajikan API Spring dari endpoint media.</p>
+    <div class="grid" id="galeriGrid"><p class="hint">Memuat galeri dari API…</p></div>
   </section>
 
   <!-- BOOKING -->
@@ -379,7 +388,7 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
     <div class="booking-grid">
       <form class="panel" id="bookingForm" novalidate aria-describedby="formErr">
         <h3>Form booking</h3>
-        <p class="hint">Tanda * wajib diisi. Tamu bisa booking tanpa login; kode member opsional. Booking masuk status Menunggu Konfirmasi dan mengunci slot.</p>
+        <p class="hint">Tanda * wajib diisi. Tamu bisa booking tanpa login. Member terdeteksi otomatis dari nomor HP (diskon 10%). Booking masuk status Menunggu Konfirmasi dan mengunci slot di server.</p>
 
         <label for="item">Pilihan ruangan / alat *</label>
         <select id="item" required></select>
@@ -392,10 +401,18 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
           <div id="jamWrap">
             <label for="jam">Jam mulai</label>
             <select id="jam">
-              <option>09.00</option><option>10.00</option><option>11.00</option>
-              <option>13.00</option><option selected>15.00</option><option>16.00</option>
-              <option>19.00</option><option>20.00</option>
+              <option value="09:00">09.00</option>
+              <option value="10:00">10.00</option>
+              <option value="11:00">11.00</option>
+              <option value="13:00">13.00</option>
+              <option value="14:00">14.00</option>
+              <option value="15:00" selected>15.00</option>
+              <option value="16:00">16.00</option>
+              <option value="17:00">17.00</option>
+              <option value="19:00">19.00</option>
+              <option value="20:00">20.00</option>
             </select>
+            <p class="hint" id="jamInfo" aria-live="polite"></p>
           </div>
         </div>
 
@@ -417,19 +434,7 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
           </div>
         </div>
 
-        <div class="two">
-          <div>
-            <label for="status">Status</label>
-            <select id="status">
-              <option value="tamu">Tamu</option>
-              <option value="member">Member (diskon contoh 10%)</option>
-            </select>
-          </div>
-          <div>
-            <label for="kodeMember">Kode member (opsional)</label>
-            <input id="kodeMember" type="text" placeholder="mis. MBR-001…" autocomplete="off">
-          </div>
-        </div>
+        <p class="hint" id="memberInfo" aria-live="polite">Isi nomor HP untuk mengecek status member (diskon 10% bila terdaftar).</p>
 
         <label for="alatTambahan">Alat tambahan (harga flat, opsional)</label>
         <select id="alatTambahan"></select>
@@ -449,13 +454,14 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
           <div><span class="dp">DP dibayar sekarang (50%)</span><span class="dp" id="sumDp">—</span></div>
           <div><span class="mut">Sisa dibayar di tempat</span><span id="sumRest">—</span></div>
         </div>
-        <button class="btn" type="submit" form="bookingForm">Buat booking</button>
+        <button class="btn" type="submit" form="bookingForm" id="btnBooking">Buat booking</button>
+        <p class="hint" id="apiNote" role="alert" style="color:var(--mint)"></p>
         <ul class="rules-mini">
           <li>Slot langsung terkunci saat booking dibuat (anti double booking).</li>
           <li>DP wajib dicatat admin/kasir sebelum booking dikonfirmasi.</li>
           <li>Booking pending kedaluwarsa dalam 24 jam.</li>
           <li>Satu nomor HP hanya boleh punya 1 booking pending.</li>
-          <li>Demo: booking tersimpan di browser ini dan tampil di dashboard admin.</li>
+          <li>Booking tersimpan di MySQL lewat API Spring dan tampil di dashboard admin.</li>
         </ul>
       </aside>
     </div>
@@ -465,13 +471,15 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
   <section id="lacak" aria-labelledby="lacakTitle">
     <p class="eyebrow">Lacak booking</p>
     <h2 id="lacakTitle">Sudah booking? Cek statusnya.</h2>
-    <p class="sub">Masukkan kode booking yang kamu terima di atas. Di sistem aslinya, kode ini dipakai pelanggan untuk melihat status tanpa perlu login.</p>
+    <p class="sub">Masukkan kode booking dan nomor HP yang dipakai saat booking. Keduanya harus cocok — tanpa perlu login.</p>
     <div class="track-grid">
       <div class="panel">
         <h3>Cek kode booking</h3>
-        <p class="hint">Contoh format: BK-20261214-AB12</p>
+        <p class="hint">Kode dari hasil booking di atas, contoh format: SM-240107</p>
         <label for="kode">Kode booking</label>
-        <input id="kode" type="text" placeholder="BK-20261214-AB12…" autocomplete="off" style="text-transform:uppercase">
+        <input id="kode" type="text" placeholder="SM-240107…" autocomplete="off" style="text-transform:uppercase">
+        <label for="kodeHp">No. HP saat booking</label>
+        <input id="kodeHp" type="tel" placeholder="08xxxxxxxxxx…" autocomplete="tel" inputmode="tel">
         <p class="err" id="trackErr" role="alert"></p>
         <button class="btn" type="button" id="trackBtn" style="margin-top:6px">Lacak</button>
       </div>
@@ -487,7 +495,7 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
   <section id="harga" aria-labelledby="hargaTitle">
     <p class="eyebrow">Harga &amp; aturan</p>
     <h2 id="hargaTitle">Semua tertulis, sebelum kamu booking.</h2>
-    <p class="sub">Harga contoh untuk demo. Aturan di bawah mengikuti logika sistem aslinya.</p>
+    <p class="sub">Harga mengikuti katalog di server. Aturan di bawah dijalankan API Spring, bukan hanya tampilan.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Item</th><th scope="col">Jenis</th><th scope="col" class="num">Harga</th><th scope="col" class="num">DP 50%</th></tr></thead>
@@ -499,8 +507,8 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
       <div class="rule"><h3>Pending maksimal 24 jam</h3><p>Booking yang belum DP dalam 24 jam otomatis kedaluwarsa, supaya slot bisa dipakai orang lain.</p></div>
       <div class="rule"><h3>1 pending per nomor HP</h3><p>Satu nomor hanya boleh punya satu booking pending — mencegah slot ditahan tanpa kepastian.</p></div>
       <div class="rule"><h3>Member dapat badge &amp; diskon</h3><p>Member terdaftar tampil dengan badge khusus dan harga member. Tamu tetap bisa booking tanpa akun.</p></div>
-      <div class="rule"><h3>Reschedule</h3><p>Contoh aturan demo: pindah jadwal gratis maksimal 1×, paling lambat 6 jam sebelum jam mulai.</p></div>
-      <div class="rule"><h3>Tanggung jawab alat</h3><p>Contoh aturan demo: kerusakan alat sewa menjadi tanggung jawab penyewa sesuai kesepakatan di tempat.</p></div>
+      <div class="rule"><h3>Reschedule</h3><p>Contoh aturan: pindah jadwal gratis maksimal 1×, paling lambat 6 jam sebelum jam mulai.</p></div>
+      <div class="rule"><h3>Tanggung jawab alat</h3><p>Contoh aturan: kerusakan alat sewa menjadi tanggung jawab penyewa sesuai kesepakatan di tempat.</p></div>
     </div>
   </section>
 
@@ -508,12 +516,12 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
   <section id="faq" aria-labelledby="faqTitle">
     <p class="eyebrow">FAQ</p>
     <h2 id="faqTitle">Pertanyaan yang sering muncul.</h2>
-    <p class="sub">Jawaban singkat soal demo, DP, member, dan cara melacak booking.</p>
-    <details><summary>Apakah booking di halaman ini sungguhan?</summary><p>Ini demo dari proyek ujian praktikum Arief. Booking tersimpan di browser yang sama dan masuk daftar admin di browser itu, tapi belum tersimpan ke database MySQL dan tidak ada pembayaran sungguhan.</p></details>
+    <p class="sub">Jawaban singkat soal booking, DP, member, dan cara melacak booking.</p>
+    <details><summary>Apakah booking di halaman ini sungguhan?</summary><p>Ini proyek ujian praktikum Arief. Booking tersimpan di database MySQL lewat API Spring Boot dan masuk daftar admin untuk diverifikasi DP-nya. Harga di katalog adalah harga contoh untuk ujian.</p></details>
     <details><summary>Kenapa harus DP 50%?</summary><p>Supaya jadwal yang sudah dikunci tidak kosong karena pembatalan mendadak. Sisa 50% dibayar di tempat saat hari-H.</p></details>
-    <details><summary>Apa bedanya Tamu dan Member?</summary><p>Tamu bisa booking langsung tanpa akun. Member terdaftar mendapat badge khusus, riwayat booking yang rapi, dan diskon member (di demo ini contohnya 10%).</p></details>
-    <details><summary>Bagaimana cara melacak booking?</summary><p>Setelah booking dibuat, kamu menerima kode seperti BK-20261214-AB12. Masukkan kode itu di bagian Lacak booking untuk melihat statusnya — tanpa perlu login.</p></details>
-    <details><summary>Sistem aslinya dibangun pakai apa?</summary><p>Versi desktop-nya Java Swing + Hibernate + Spring, dan versi web-nya Spring Boot + Thymeleaf dengan katalog publik, booking tamu, konfirmasi DP, dan lacak booking. Halaman ini hanya demo tampilannya.</p></details>
+    <details><summary>Apa bedanya Tamu dan Member?</summary><p>Tamu bisa booking langsung tanpa akun. Member terdaftar terdeteksi otomatis dari nomor HP dan mendapat diskon 10% yang dihitung server.</p></details>
+    <details><summary>Bagaimana cara melacak booking?</summary><p>Setelah booking dibuat, kamu menerima kode booking. Masukkan kode itu plus nomor HP di bagian Lacak booking untuk melihat statusnya — tanpa perlu login.</p></details>
+    <details><summary>Sistem ini dibangun pakai apa?</summary><p>Frontend HTML/CSS/JS disajikan Apache XAMPP, API-nya Java Spring Boot di port 8080, dan datanya MySQL yang dikelola lewat phpMyAdmin. File audio, foto, dan video diunggah admin dan disajikan endpoint media Spring.</p></details>
     <details><summary>Bisa dibuatkan sistem seperti ini untuk usaha saya?</summary><p>Bisa dibicarakan. Sistem booking seperti ini bisa dibuat untuk usaha kamu, lengkap dengan katalog, hitung harga, dan dashboard admin.</p></details>
   </section>
 </main>
@@ -521,248 +529,399 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
 <footer>
   <div class="wrap cols">
     <div>
-      <p><strong style="color:var(--ink)"><span id="footName">StudioMusik</span> — demo proyek ujian</strong></p>
-      <p>Dibuat oleh Arief Rachman Fikri. Harga, ketersediaan, dan data di halaman ini contoh; booking demo tersimpan di browser ini.</p>
+      <p><strong style="color:var(--ink)"><span id="footName">StudioMusik</span> — proyek ujian</strong></p>
+      <p>Dibuat oleh Arief Rachman Fikri. Katalog, booking, dan media tersimpan di MySQL lewat API Spring; harga katalog adalah harga contoh untuk ujian.</p>
       <p><a href="admin/">Masuk Admin/Kasir</a></p>
     </div>
-    <p>Sistem desain Primovia: navy dan teal-mint, katalog dan harga di depan, satu tombol booking yang selalu terlihat. Demo ini tidak berafiliasi dengan perusahaan mana pun.</p>
+    <p>Sistem desain Primovia: navy dan teal-mint, katalog dan harga di depan, satu tombol booking yang selalu terlihat. Proyek ini tidak berafiliasi dengan perusahaan mana pun.</p>
   </div>
 </footer>
 
 <script>
 (function(){
 "use strict";
-var ITEMS=[
- {id:"studio-a",img:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80",alt:"Ruangan latihan musik dengan gitar, keyboard, dan peralatan band",type:"studio",name:"Studio A — Band Lengkap",desc:"Ruangan latihan band lengkap, siap pakai tanpa bawa alat sendiri.",price:60000,unit:"jam",specs:["Kapasitas 6 orang","Drum akustik","2 ampli gitar + 1 bass","Mixer & monitor"],icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>'},
- {id:"studio-b",img:"https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80",alt:"Mikrofon kondenser di studio vokal",type:"studio",name:"Studio B — Akustik & Vokal",desc:"Ruangan lebih kecil dan tenang untuk akustik, vokal, dan rekaman ringan.",price:40000,unit:"jam",specs:["Kapasitas 3 orang","Piano akustik","Mic kondenser","Peredam suara"],icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>'},
- {id:"gitar-akustik",img:"https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=900&q=80",alt:"Memainkan gitar akustik dari dekat",type:"alat",name:"Gitar Akustik",desc:"Untuk latihan, manggung akustik, dan rekaman ringan.",price:50000,unit:"hari",specs:["Senar baru","Tas softcase","Capo termasuk"],icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="16" r="5"/><path d="M11.5 12.5 20 4M17 3l4 4"/></svg>'},
- {id:"keyboard",img:"https://images.unsplash.com/photo-1552422535-c45813c61732?auto=format&fit=crop&w=900&q=80",alt:"Tangan memainkan tuts keyboard piano",type:"alat",name:"Keyboard 61 Tuts",desc:"Cocok untuk aransemen, latihan, dan pengiring acara.",price:75000,unit:"hari",specs:["61 tuts","Stand termasuk","Adaptor & kabel"],icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 6v7M12 6v7M17 6v7"/></svg>'},
- {id:"drum-elektrik",img:"https://images.unsplash.com/photo-1543443258-92b04ad5ec6b?auto=format&fit=crop&w=900&q=80",alt:"Set drum lengkap siap latihan",type:"alat",name:"Drum Elektrik",desc:"Latihan drum kapan saja tanpa mengganggu tetangga.",price:100000,unit:"hari",specs:["Headphone termasuk","Stick termasuk","Volume bisa diatur"],icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/></svg>'},
- {id:"bass",img:"https://images.unsplash.com/photo-1519508234439-4f23643125c1?auto=format&fit=crop&w=900&q=80",alt:"Deretan gitar dan bass elektrik",type:"alat",name:"Bass Elektrik",desc:"Untuk band dan sesi studio, bunyi tebal dan stabil.",price:60000,unit:"hari",specs:["4 senar","Tas softcase","Kabel jack termasuk"],icon:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="16" r="5"/><path d="M11.5 12.5 20 4M17 3l4 4M6 14h.01M10 18h.01"/></svg>'}
-];
-/* login-booking-nyambung-2026-12-14: booking bersama halaman depan <-> admin */
-var BOOKING_KEY="studiomusik-booking-v1";
-function muatBooking(){
-  var arr=[]; try{arr=JSON.parse(localStorage.getItem(BOOKING_KEY))||[]}catch(e){arr=[]}
-  if(!Array.isArray(arr))arr=[];
-  var berubah=false, kini=Date.now();
-  arr.forEach(function(b){
-    if(b.status==="Menunggu")b.status="Menunggu Konfirmasi";
-    if(b.status==="Disetujui")b.status="Terkonfirmasi";
-    if(b.status==="Menunggu Konfirmasi"&&b.dibuat&&(kini-new Date(b.dibuat).getTime()>24*3600*1000)){b.status="Kedaluwarsa";berubah=true}
-  });
-  if(berubah)simpanBooking(arr);
-  return arr;
-}
-function simpanBooking(arr){try{localStorage.setItem(BOOKING_KEY,JSON.stringify(arr))}catch(e){}}
-function menit(jam){if(!jam)return null;var p=String(jam).replace(".",":").split(":");return (+p[0])*60+(+p[1]||0)}
-function rentang(b){
-  var mulai=new Date(b.tanggal+"T00:00:00").getTime();
-  if(b.unit==="hari")return[mulai,mulai+(+b.durasi||1)*24*3600*1000];
-  var m=menit(b.jam)||0; return[mulai+m*60000,mulai+(m+(+b.durasi||1)*60)*60000];
-}
-function bentrok(arr,itemId,tanggal,jam,durasi,unit){
-  var calon={tanggal:tanggal,jam:jam,durasi:durasi,unit:unit}, r=rentang(calon);
-  return arr.some(function(b){
-    if(["Menunggu Konfirmasi","Terkonfirmasi"].indexOf(b.status)<0)return false;
-    if(b.itemId!==itemId&&b.alatTambahanId!==itemId)return false;
-    var rb=rentang(b); return r[0]<rb[1]&&rb[0]<r[1];
-  });
-}
+/* ===== StudioMusik publik — terhubung API Spring Boot =====
+   Ganti API_BASE bila Spring jalan di alamat/port lain. */
+var API_BASE="http://localhost:8080/api";
+var API_ORIGIN=API_BASE.replace(/\/api\/?$/,"");
+var PESAN_API_MATI="API Spring belum jalan di localhost:8080 — katalog contoh di bawah hanya tampilan, booking dinonaktifkan. Jalankan Spring Boot (mvn spring-boot:run) dan MySQL XAMPP, lalu muat ulang halaman ini.";
+
 var $=function(id){return document.getElementById(id)};
-var rp=function(n){return "Rp"+n.toLocaleString("id-ID")};
-var byId=function(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return ITEMS[0]};
-/* admin-tampilan-nyambung-2026-12-14: override dari dashboard admin (key bersama) */
-var TAMPILAN_KEY="studiomusik-tampilan-v1";
-(function(){
-  var o=null; try{o=JSON.parse(localStorage.getItem(TAMPILAN_KEY))}catch(e){}
-  if(!o||typeof o!=="object")return;
-  var bersih=function(v){return typeof v==="string"?v.replace(/[<>"']/g,"").trim():""};
-  var set=function(id,v){var el=$(id);var t=bersih(v);if(el&&t)el.textContent=t};
-  set("brandName",o.namaStudio); set("footName",o.namaStudio); set("chatName",o.namaStudio);
-  set("heroBadge",o.tagline); set("heroTitle",o.heroJudul); set("heroLead",o.heroTeks);
-  set("infoAlamat",o.alamat); set("infoJam",o.jamBuka);
-  var wa=bersih(o.wa), waEl=$("infoWa");
-  if(wa&&waEl){waEl.textContent=wa;var d=wa.replace(/\D/g,"");if(d.indexOf("0")===0)d="62"+d.slice(1);if(d)waEl.href="https://wa.me/"+d}
-  if(o.katalog&&typeof o.katalog==="object"){
-    ITEMS.forEach(function(it){var k=o.katalog[it.id];if(!k)return;
-      var n=bersih(k.nama); if(n)it.name=n;
-      var h=Number(k.harga); if(isFinite(h)&&h>0)it.price=Math.round(h);});
-  }
-  if(bersih(o.namaStudio))document.title=bersih(o.namaStudio)+" — Demo Booking Studio Musik | Primovia";
-})();
-window.__smItems=ITEMS; window.__smRp=rp;
+var rp=function(n){return "Rp"+Number(n||0).toLocaleString("id-ID")};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 
+/* Katalog contoh statis: hanya fallback tampilan bila API mati.
+   Harga sama dengan seed database.sql. */
+var ICON={
+ studio:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>',
+ alat:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="16" r="5"/><path d="M11.5 12.5 20 4M17 3l4 4"/></svg>'
+};
+var FOTO_CONTOH={
+ "studio-a":"https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80",
+ "studio-b":"https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80",
+ "gitar-akustik":"https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=900&q=80",
+ "keyboard":"https://images.unsplash.com/photo-1552422535-c45813c61732?auto=format&fit=crop&w=900&q=80",
+ "drum-elektrik":"https://images.unsplash.com/photo-1543443258-92b04ad5ec6b?auto=format&fit=crop&w=900&q=80",
+ "bass":"https://images.unsplash.com/photo-1519508234439-4f23643125c1?auto=format&fit=crop&w=900&q=80"
+};
+var ITEMS=[
+ {key:"contoh:studio-a",apiId:null,type:"studio",kode:"studio-a",name:"Studio A — Band Lengkap",desc:"Ruangan latihan band lengkap, siap pakai tanpa bawa alat sendiri.",price:60000,unit:"jam",specs:["Kapasitas 6 orang","Drum akustik","2 ampli gitar + 1 bass","Mixer & monitor"],img:FOTO_CONTOH["studio-a"],alt:"Ruangan latihan musik dengan gitar, keyboard, dan peralatan band",statusLabel:"Tersedia (contoh)"},
+ {key:"contoh:studio-b",apiId:null,type:"studio",kode:"studio-b",name:"Studio B — Akustik & Vokal",desc:"Ruangan lebih kecil dan tenang untuk akustik, vokal, dan rekaman ringan.",price:40000,unit:"jam",specs:["Kapasitas 3 orang","Piano akustik","Mic kondenser","Peredam suara"],img:FOTO_CONTOH["studio-b"],alt:"Mikrofon kondenser di studio vokal",statusLabel:"Tersedia (contoh)"},
+ {key:"contoh:gitar-akustik",apiId:null,type:"alat",kode:"gitar-akustik",name:"Gitar Akustik",desc:"Untuk latihan, manggung akustik, dan rekaman ringan.",price:50000,unit:"hari",specs:["Senar baru","Tas softcase","Capo termasuk"],img:FOTO_CONTOH["gitar-akustik"],alt:"Memainkan gitar akustik dari dekat",statusLabel:"Tersedia (contoh)"},
+ {key:"contoh:keyboard",apiId:null,type:"alat",kode:"keyboard",name:"Keyboard 61 Tuts",desc:"Cocok untuk aransemen, latihan, dan pengiring acara.",price:75000,unit:"hari",specs:["61 tuts","Stand termasuk","Adaptor & kabel"],img:FOTO_CONTOH["keyboard"],alt:"Tangan memainkan tuts keyboard piano",statusLabel:"Tersedia (contoh)"},
+ {key:"contoh:drum-elektrik",apiId:null,type:"alat",kode:"drum-elektrik",name:"Drum Elektrik",desc:"Latihan drum kapan saja tanpa mengganggu tetangga.",price:100000,unit:"hari",specs:["Headphone termasuk","Stick termasuk","Volume bisa diatur"],img:FOTO_CONTOH["drum-elektrik"],alt:"Set drum lengkap siap latihan",statusLabel:"Tersedia (contoh)"},
+ {key:"contoh:bass",apiId:null,type:"alat",kode:"bass",name:"Bass Elektrik",desc:"Untuk band dan sesi studio, bunyi tebal dan stabil.",price:60000,unit:"hari",specs:["4 senar","Tas softcase","Kabel jack termasuk"],img:FOTO_CONTOH["bass"],alt:"Deretan gitar dan bass elektrik",statusLabel:"Tersedia (contoh)"}
+];
+var apiHidup=false;
+var jamTerisi=[];
+var memberTerdeteksi=false;
+var filterAktif="semua";
 
-
-/* Katalog */
-function renderCatalog(filter){
-  $("catalogGrid").innerHTML=ITEMS.filter(function(it){return filter==="semua"||it.type===filter}).map(function(it){
-    return '<article class="card"><figure class="card-photo"><img src="'+it.img+'" alt="'+it.alt+'" loading="lazy" decoding="async" width="900" height="562" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80\'"><span class="icon" aria-hidden="true">'+it.icon+'</span></figure>'
-      +'<h3>'+it.name+'</h3><p class="desc">'+it.desc+'</p>'
-      +'<ul class="specs">'+it.specs.map(function(s){return "<li>"+s+"</li>"}).join("")+'</ul>'
-      +'<div class="foot"><span class="price">'+rp(it.price)+' <small>/ '+it.unit+'</small></span>'
-      +'<span class="avail">Tersedia (contoh)</span></div>'
-      +'<button type="button" class="pick" data-pick="'+it.id+'">Pilih &amp; booking</button></article>';
-  }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(btn){
-    btn.addEventListener("click",function(){
-      $("item").value=btn.getAttribute("data-pick");
-      syncUnit();updateSummary();
-      document.getElementById("booking").scrollIntoView({behavior:"smooth"});
-      $("tanggal").focus({preventScroll:true});
-    });
+function byKey(key){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].key===key)return ITEMS[i];return ITEMS[0]}
+function urlMedia(m){
+ var u=m&&m.urlFile?String(m.urlFile):"";
+ if(!u&&m&&m.id!=null)u="/api/media/"+m.id+"/file";
+ if(/^https?:\/\//.test(u))return u;
+ if(u.charAt(0)==="/")return API_ORIGIN+u;
+ return API_BASE+"/"+u;
+}
+function api(path,opts){
+ opts=opts||{};
+ var init={method:opts.method||"GET",headers:{}};
+ if(opts.body!==undefined){init.headers["Content-Type"]="application/json";init.body=JSON.stringify(opts.body)}
+ return fetch(API_BASE+path,init).then(function(res){
+  return res.text().then(function(teks){
+   var data=null; try{data=teks?JSON.parse(teks):null}catch(e){}
+   if(!res.ok)throw new Error((data&&data.pesan)||("API menjawab "+res.status));
+   return data;
   });
+ },function(){var e=new Error(PESAN_API_MATI);e.apiMati=true;throw e});
+}
+function setBanner(teks,ok){
+ var b=$("apiBanner"); if(!b)return;
+ b.innerHTML=teks;
+ b.style.background=ok?"var(--ok-soft)":"var(--amber-soft)";
+ b.style.color=ok?"var(--ok)":"var(--amber)";
+}
+function setBookingAktif(aktif){
+ var btn=$("btnBooking");
+ if(btn){btn.disabled=!aktif;btn.title=aktif?"":PESAN_API_MATI}
+ var note=$("apiNote");
+ if(note)note.textContent=aktif?"":"Booking dinonaktifkan: API Spring belum jalan di localhost:8080.";
+}
+
+/* ===== Render katalog, tabel harga, pilihan form ===== */
+function renderCatalog(){
+ $("catalogGrid").innerHTML=ITEMS.filter(function(it){return filterAktif==="semua"||it.type===filterAktif}).map(function(it){
+  return '<article class="card"><figure class="card-photo"><img src="'+esc(it.img)+'" alt="'+esc(it.alt)+'" loading="lazy" decoding="async" width="900" height="562" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80\'"><span class="icon" aria-hidden="true">'+ICON[it.type]+'</span></figure>'
+   +'<h3>'+esc(it.name)+'</h3><p class="desc">'+esc(it.desc)+'</p>'
+   +'<ul class="specs">'+it.specs.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ul>'
+   +'<div class="foot"><span class="price">'+rp(it.price)+' <small>/ '+it.unit+'</small></span>'
+   +'<span class="avail">'+esc(it.statusLabel)+'</span></div>'
+   +'<button type="button" class="pick" data-pick="'+esc(it.key)+'">Pilih &amp; booking</button></article>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"),function(btn){
+  btn.addEventListener("click",function(){
+   $("item").value=btn.getAttribute("data-pick");
+   syncUnit();updateSummary();cekKetersediaan();
+   document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+   $("tanggal").focus({preventScroll:true});
+  });
+ });
 }
 Array.prototype.forEach.call(document.querySelectorAll(".filters button"),function(btn){
-  btn.addEventListener("click",function(){
-    Array.prototype.forEach.call(document.querySelectorAll(".filters button"),function(b){b.setAttribute("aria-pressed","false")});
-    btn.setAttribute("aria-pressed","true");
-    renderCatalog(btn.getAttribute("data-filter"));
-  });
+ btn.addEventListener("click",function(){
+  Array.prototype.forEach.call(document.querySelectorAll(".filters button"),function(b){b.setAttribute("aria-pressed","false")});
+  btn.setAttribute("aria-pressed","true");
+  filterAktif=btn.getAttribute("data-filter");
+  renderCatalog();
+ });
 });
-renderCatalog("semua");
+function renderHargaDanPilihan(){
+ $("priceTable").innerHTML=ITEMS.map(function(it){
+  return "<tr><td><strong>"+esc(it.name)+"</strong></td><td>"+(it.type==="studio"?"Ruangan studio":"Alat musik")+"</td>"
+   +'<td class="num">'+rp(it.price)+" / "+it.unit+'</td><td class="num">'+rp(Math.round(it.price/2))+"</td></tr>";
+ }).join("");
+ var pilihanLama=$("item").value, tambahanLama=$("alatTambahan").value;
+ $("item").innerHTML=ITEMS.map(function(it){
+  return '<option value="'+esc(it.key)+'">'+esc(it.name)+" — "+rp(it.price)+" / "+it.unit+"</option>";
+ }).join("");
+ if(pilihanLama&&ITEMS.some(function(it){return it.key===pilihanLama}))$("item").value=pilihanLama;
+ $("alatTambahan").innerHTML='<option value="">Tanpa alat tambahan</option>'+ITEMS.filter(function(it){return it.type==="alat"&&it.apiId!=null}).map(function(it){
+  return '<option value="'+esc(it.key)+'">'+esc(it.name)+" — "+rp(it.price)+" flat</option>";
+ }).join("");
+ if(tambahanLama)$("alatTambahan").value=tambahanLama;
+ window.__smItems=ITEMS.map(function(it){return{id:it.kode,name:it.name,price:it.price}});
+ window.__smRp=rp;
+}
+function renderSemua(){renderCatalog();renderHargaDanPilihan();syncUnit();updateSummary()}
 
-/* Tabel harga */
-$("priceTable").innerHTML=ITEMS.map(function(it){
-  return "<tr><td><strong>"+it.name+"</strong></td><td>"+(it.type==="studio"?"Ruangan studio":"Alat musik")+"</td>"
-    +'<td class="num">'+rp(it.price)+" / "+it.unit+'</td><td class="num">'+rp(it.price/2)+"</td></tr>";
-}).join("");
+/* ===== Muat katalog + foto kartu dari API ===== */
+function petakanStudio(s,foto){
+ return {key:"studio:"+s.id,apiId:s.id,type:"studio",kode:s.kode||"",name:s.nama||"Studio",
+  desc:s.fasilitas||"Ruangan studio siap pakai.",price:Number(s.hargaPerJam||0),unit:"jam",
+  specs:["Kapasitas "+(s.kapasitas||"-")+" orang"].concat(s.fasilitas?String(s.fasilitas).split(",").map(function(x){return x.trim()}).filter(Boolean):[]),
+  img:(foto&&foto["studio:"+s.id])||FOTO_CONTOH[s.kode]||FOTO_CONTOH["studio-a"],
+  alt:"Foto "+(s.nama||"studio"),statusLabel:s.status||"Tersedia"};
+}
+function petakanAlat(a,foto){
+ return {key:"alat:"+a.id,apiId:a.id,type:"alat",kode:a.kode||"",name:a.nama||"Alat musik",
+  desc:a.deskripsi||"Alat musik siap sewa.",price:Number(a.hargaPerHari||0),unit:"hari",
+  specs:[a.kategori||"Alat musik","Stok "+(a.stok==null?"-":a.stok),a.kondisi||""].filter(Boolean),
+  img:(foto&&foto["alat:"+a.id])||FOTO_CONTOH[a.kode]||FOTO_CONTOH["gitar-akustik"],
+  alt:"Foto "+(a.nama||"alat musik"),statusLabel:(a.stok>0?"Tersedia":"Stok habis")+(a.kondisi?" · "+a.kondisi:"")};
+}
+function muatKatalog(){
+ return Promise.all([api("/studio"),api("/alat"),api("/media?jenis=foto").catch(function(){return[]})])
+ .then(function(hasil){
+  var foto={};
+  (hasil[2]||[]).forEach(function(m){
+   if(m.studioId!=null&&!foto["studio:"+m.studioId])foto["studio:"+m.studioId]=urlMedia(m);
+   if(m.alatId!=null&&!foto["alat:"+m.alatId])foto["alat:"+m.alatId]=urlMedia(m);
+  });
+  var baru=(hasil[0]||[]).map(function(s){return petakanStudio(s,foto)})
+    .concat((hasil[1]||[]).map(function(a){return petakanAlat(a,foto)}));
+  if(!baru.length)throw new Error("Katalog dari API kosong.");
+  ITEMS=baru;apiHidup=true;
+  setBanner("<strong>Terhubung ke API Spring:</strong> katalog, booking, dan galeri di halaman ini tersimpan di MySQL lewat API di <code>localhost:8080</code>. Harga contoh di bawah mengikuti data katalog server.",true);
+  setBookingAktif(true);
+  renderSemua();cekKetersediaan();muatGaleri();
+ }).catch(function(e){
+  apiHidup=false;
+  setBanner("<strong>"+esc(PESAN_API_MATI)+"</strong>",false);
+  setBookingAktif(false);
+  renderSemua();
+  $("galeriGrid").innerHTML='<p class="hint">'+esc(PESAN_API_MATI)+'</p>';
+ });
+}
 
-/* Form booking */
-$("item").innerHTML=ITEMS.map(function(it){
-  return '<option value="'+it.id+'">'+it.name+" — "+rp(it.price)+" / "+it.unit+"</option>";
-}).join("");
-$("alatTambahan").innerHTML='<option value="">Tanpa alat tambahan</option>'+ITEMS.filter(function(it){return it.type==="alat"}).map(function(it){
-  return '<option value="'+it.id+'">'+it.name+" — "+rp(it.price)+" flat</option>";
-}).join("");
+/* ===== Galeri media publik ===== */
+function kartuMedia(m){
+ var url=esc(urlMedia(m)),judul=esc(m.judul||"Media StudioMusik");
+ var isi="";
+ if(m.jenis==="foto")isi='<img src="'+url+'" alt="'+judul+'" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-ctl)">';
+ else if(m.jenis==="audio")isi='<audio controls preload="none" src="'+url+'" style="width:100%"></audio>';
+ else if(m.jenis==="video")isi='<video controls preload="metadata" src="'+url+'" style="width:100%;border-radius:var(--r-ctl)"></video>';
+ else isi='<a href="'+url+'" target="_blank" rel="noopener">Buka file</a>';
+ return '<article class="card"><span class="badge">'+esc(m.jenis||"media")+'</span><h3>'+judul+'</h3>'
+  +(m.deskripsi?'<p class="desc">'+esc(m.deskripsi)+'</p>':"")+isi+"</article>";
+}
+function muatGaleri(){
+ return api("/media").then(function(daftar){
+  var publik=(daftar||[]).filter(function(m){return m.publik!==false});
+  $("galeriGrid").innerHTML=publik.length?publik.map(kartuMedia).join("")
+   :'<p class="hint">Belum ada media publik. Admin bisa mengunggah foto ruangan, contoh audio, atau video lewat dashboard admin.</p>';
+ }).catch(function(){
+  $("galeriGrid").innerHTML='<p class="hint">Galeri belum bisa dimuat dari API.</p>';
+ });
+}
+
+/* ===== Form booking ===== */
 var today=new Date(),iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
 $("tanggal").min=iso;$("tanggal").value=iso;
 
 function syncUnit(){
-  var it=byId($("item").value);
-  $("durasiLabel").textContent="Durasi ("+it.unit+") *";
-  $("jamWrap").style.display=it.type==="studio"?"":"none";
-  $("durasi").max=it.type==="studio"?12:30;
-  $("alatTambahan").disabled=it.type!=="studio";
-  if(it.type!=="studio")$("alatTambahan").value="";
-  if(+$("durasi").value>+$("durasi").max)$("durasi").value=$("durasi").max;
+ var it=byKey($("item").value);
+ $("durasiLabel").textContent="Durasi ("+it.unit+") *";
+ $("jamWrap").style.display=it.type==="studio"?"":"none";
+ $("durasi").max=it.type==="studio"?12:30;
+ $("alatTambahan").disabled=it.type!=="studio"||!apiHidup;
+ if(it.type!=="studio")$("alatTambahan").value="";
+ if(+$("durasi").value>+$("durasi").max)$("durasi").value=$("durasi").max;
 }
 function calc(){
-  var it=byId($("item").value);
-  var qty=Math.max(1,parseInt($("durasi").value,10)||1);
-  var extra=it.type==="studio"&&$("alatTambahan").value?byId($("alatTambahan").value):null;
-  var subtotal=it.price*qty+(extra?extra.price:0);
-  var discount=$("status").value==="member"?Math.round(subtotal*0.10):0;
-  var total=subtotal-discount;
-  var dp=Math.round(total*0.5);
-  return {it:it,extra:extra,qty:qty,subtotal:subtotal,discount:discount,total:total,dp:dp,rest:total-dp};
+ var it=byKey($("item").value);
+ var qty=Math.max(1,parseInt($("durasi").value,10)||1);
+ var extra=it.type==="studio"&&$("alatTambahan").value?byKey($("alatTambahan").value):null;
+ var subtotal=it.price*qty+(extra?extra.price:0);
+ var discount=memberTerdeteksi?Math.round(subtotal*0.10):0;
+ var total=subtotal-discount;
+ var dp=Math.round(total*0.5);
+ return {it:it,extra:extra,qty:qty,subtotal:subtotal,discount:discount,total:total,dp:dp,rest:total-dp};
 }
 function fmtDate(v){
-  if(!v)return "tanggal belum dipilih";
-  return new Date(v+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ if(!v)return "tanggal belum dipilih";
+ return new Date(v+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 }
 function updateSummary(){
-  var c=calc();
-  $("sumItem").textContent=c.it.name;
-  $("sumMeta").textContent=fmtDate($("tanggal").value)+(c.it.type==="studio"?" · mulai "+$("jam").value:"")+" · "+($("status").value==="member"?"Member":"Tamu");
-  $("sumCalc").textContent=rp(c.it.price)+" × "+c.qty+" "+c.it.unit;
-  $("sumExtraRow").hidden=!c.extra;
-  if(c.extra){$("sumExtraLabel").textContent="Alat tambahan: "+c.extra.name+" (flat)";$("sumExtra").textContent=rp(c.extra.price)}
-  $("sumSubtotal").textContent=rp(c.subtotal);
-  $("sumDiscountRow").hidden=c.discount===0;
-  $("sumDiscount").textContent="−"+rp(c.discount);
-  $("sumTotal").textContent=rp(c.total);
-  $("sumDp").textContent=rp(c.dp);
-  $("sumRest").textContent=rp(c.rest);
+ var c=calc();
+ $("sumItem").textContent=c.it.name;
+ $("sumMeta").textContent=fmtDate($("tanggal").value)+(c.it.type==="studio"?" · mulai "+$("jam").value.replace(":", "."):"")+" · "+(memberTerdeteksi?"Member (diskon 10%)":"Tamu");
+ $("sumCalc").textContent=rp(c.it.price)+" × "+c.qty+" "+c.it.unit;
+ $("sumExtraRow").hidden=!c.extra;
+ if(c.extra){$("sumExtraLabel").textContent="Alat tambahan: "+c.extra.name+" (flat)";$("sumExtra").textContent=rp(c.extra.price)}
+ $("sumSubtotal").textContent=rp(c.subtotal);
+ $("sumDiscountRow").hidden=c.discount===0;
+ $("sumDiscount").textContent="−"+rp(c.discount);
+ $("sumTotal").textContent=rp(c.total);
+ $("sumDp").textContent=rp(c.dp);
+ $("sumRest").textContent=rp(c.rest);
 }
-["item","tanggal","jam","durasi","status","alatTambahan"].forEach(function(id){
-  $(id).addEventListener("input",function(){if(id==="item")syncUnit();updateSummary()});
-  $(id).addEventListener("change",function(){if(id==="item")syncUnit();updateSummary()});
+["item","tanggal","jam","durasi","alatTambahan"].forEach(function(id){
+ $(id).addEventListener("input",function(){if(id==="item")syncUnit();updateSummary()});
+ $(id).addEventListener("change",function(){
+  if(id==="item")syncUnit();
+  updateSummary();
+  if(id==="item"||id==="tanggal")cekKetersediaan();
+ });
 });
 $("minus").addEventListener("click",function(){$("durasi").value=Math.max(1,(parseInt($("durasi").value,10)||1)-1);updateSummary()});
 $("plus").addEventListener("click",function(){$("durasi").value=Math.min(+$("durasi").max,(parseInt($("durasi").value,10)||1)+1);updateSummary()});
-syncUnit();updateSummary();
+
+/* Cek ketersediaan jam studio */
+var cekToken=0;
+function terapkanJamTerisi(){
+ var mulai=parseInt($("jam").value,10),durasi=Math.max(1,parseInt($("durasi").value,10)||1);
+ Array.prototype.forEach.call($("jam").options,function(op){
+  op.disabled=jamTerisi.indexOf(op.value)>-1;
+  op.textContent=op.value.replace(":", ".")+(op.disabled?" (terisi)":"");
+ });
+ if($("jam").selectedOptions[0]&&$("jam").selectedOptions[0].disabled){
+  var bebas=Array.prototype.filter.call($("jam").options,function(op){return !op.disabled})[0];
+  if(bebas)$("jam").value=bebas.value;
+ }
+ var info=$("jamInfo");
+ if(info)info.textContent=jamTerisi.length
+  ?"Jam terisi pada tanggal ini: "+jamTerisi.map(function(j){return j.replace(":", ".")}).join(", ")+"."
+  :"Belum ada jam terisi pada tanggal ini.";
+ updateSummary();
+}
+function cekKetersediaan(){
+ var it=byKey($("item").value),tgl=$("tanggal").value;
+ if(!apiHidup||it.type!=="studio"||it.apiId==null||!tgl){jamTerisi=[];terapkanJamTerisi();return}
+ var token=++cekToken;
+ api("/booking/ketersediaan?studioId="+encodeURIComponent(it.apiId)+"&tanggal="+encodeURIComponent(tgl))
+ .then(function(d){
+  if(token!==cekToken)return;
+  jamTerisi=(d&&d.jamTerisi)||[];
+  terapkanJamTerisi();
+ }).catch(function(){if(token===cekToken){jamTerisi=[];terapkanJamTerisi()}});
+}
+$("durasi").addEventListener("change",terapkanJamTerisi);
+
+/* Cek member dari nomor HP (diskon dihitung server) */
+var cekMemberToken=0;
+function cekMember(){
+ var hp=$("hp").value.replace(/[\s-]/g,"");
+ var info=$("memberInfo");
+ if(!apiHidup||!/^(\+62|0)8\d{7,12}$/.test(hp)){
+  memberTerdeteksi=false;
+  if(info)info.textContent=apiHidup?"Isi nomor HP untuk mengecek status member (diskon 10% bila terdaftar).":"";
+  updateSummary();return;
+ }
+ var token=++cekMemberToken;
+ api("/member/cek?telepon="+encodeURIComponent(hp)).then(function(d){
+  if(token!==cekMemberToken)return;
+  memberTerdeteksi=!!(d&&d.member);
+  if(info)info.textContent=memberTerdeteksi
+   ?"Nomor ini terdaftar sebagai member"+(d.namaSamaran?" ("+d.namaSamaran+")":"")+" — diskon 10% diterapkan server."
+   :"Nomor ini belum terdaftar sebagai member — booking sebagai tamu.";
+  updateSummary();
+ }).catch(function(){if(token===cekMemberToken){memberTerdeteksi=false;updateSummary()}});
+}
+$("hp").addEventListener("change",cekMember);
+$("hp").addEventListener("blur",cekMember);
 
 $("bookingForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var nama=$("nama").value.trim(),hp=$("hp").value.replace(/[\s-]/g,""),tgl=$("tanggal").value;
-  var kodeMember=$("kodeMember").value.trim().toUpperCase();
-  var c=calc();
-  var jam=c.it.type==="studio"?$("jam").value.replace(".",":"):null;
-  var arr=muatBooking();
-  var err="";
-  if(!nama)err="Nama wajib diisi ya.";
-  else if(!/^(\+62|0)8\d{7,12}$/.test(hp))err="No. HP belum valid — contoh: 081234567890.";
-  else if(!tgl)err="Tanggal wajib dipilih.";
-  else if(tgl<iso)err="Tanggal tidak bisa di masa lalu.";
-  else if(arr.some(function(b){return b.hp===hp&&b.status==="Menunggu Konfirmasi"}))
-    err="Nomor ini masih punya booking Menunggu Konfirmasi. Selesaikan dulu ya — aturan 1 pending per nomor HP.";
-  else if(bentrok(arr,c.it.id,tgl,jam,c.qty,c.it.unit))
-    err=c.it.name+" sudah terkunci di jadwal itu (double booking dicegah). Pilih jam/tanggal lain ya.";
-  else if(c.extra&&bentrok(arr,c.extra.id,tgl,jam,1,"hari"))
-    err="Alat tambahan "+c.extra.name+" sudah terkunci di tanggal itu. Pilih alat lain atau tanpa tambahan.";
-  $("formErr").textContent=err;
-  if(err)return;
-  var d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
-  var acak=function(){var t="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<4;i++)o+=t[Math.floor(Math.random()*t.length)];return o};
-  var code="BK-"+stamp+"-"+acak();
-  while(arr.some(function(b){return b.kode===code}))code="BK-"+stamp+"-"+acak();
-  var booking={id:"b"+Date.now().toString(36),kode:code,member:nama,hp:hp,kodeMember:kodeMember,
-    item:c.it.name+(c.extra?" + "+c.extra.name:""),itemId:c.it.id,
-    alatTambahan:c.extra?c.extra.name:"",alatTambahanId:c.extra?c.extra.id:"",
-    tanggal:tgl,jam:jam||"",durasi:c.qty,unit:c.it.unit,total:c.total,dp:c.dp,
-    pembayaran:"Belum Bayar",metode:"",status:"Menunggu Konfirmasi",dibuat:new Date().toISOString()};
-  arr.unshift(booking);simpanBooking(arr);
+ e.preventDefault();
+ var nama=$("nama").value.trim(),hp=$("hp").value.replace(/[\s-]/g,""),tgl=$("tanggal").value;
+ var c=calc();
+ var err="";
+ if(!apiHidup)err=PESAN_API_MATI;
+ else if(!nama)err="Nama wajib diisi ya.";
+ else if(!/^(\+62|0)8\d{7,12}$/.test(hp))err="No. HP belum valid — contoh: 081234567890.";
+ else if(!tgl)err="Tanggal wajib dipilih.";
+ else if(tgl<iso)err="Tanggal tidak bisa di masa lalu.";
+ else if(c.it.type==="studio"){
+  var mulai=parseInt($("jam").value,10);
+  for(var i=0;i<c.qty;i++){
+   var jamCek=String(mulai+i).padStart(2,"0")+":00";
+   if(jamTerisi.indexOf(jamCek)>-1){err="Jam "+jamCek.replace(":", ".")+" sudah terisi. Pilih jam atau durasi lain ya.";break}
+  }
+ }
+ $("formErr").textContent=err;
+ if(err)return;
+ var body={namaPemesan:nama,telepon:hp,tanggal:tgl,durasi:c.qty,alatTambahanIds:[]};
+ if(c.it.type==="studio"){body.studioId=c.it.apiId;body.jamMulai=$("jam").value}
+ else body.alatId=c.it.apiId;
+ if(c.extra&&c.extra.apiId!=null)body.alatTambahanIds=[c.extra.apiId];
+ var btn=$("btnBooking");
+ btn.disabled=true;btn.setAttribute("aria-busy","true");
+ api("/booking",{method:"POST",body:body}).then(function(b){
+  var total=b.total!=null?b.total:c.total;
+  var dp=b.dpWajib!=null?b.dpWajib:c.dp;
   var r=$("result");
-  r.innerHTML='<p><span class="status-pill">Menunggu Konfirmasi — slot terkunci</span></p>'
-    +'<p>Kode booking kamu:</p><p class="code">'+code+"</p>"
-    +"<p>"+booking.item+" · "+c.qty+" "+c.it.unit+" · "+fmtDate(tgl)+(jam?" · mulai "+jam.replace(":", "."):"")+"</p>"
-    +"<p>Total <strong>"+rp(c.total)+"</strong> — DP yang perlu dibayar: <strong>"+rp(c.dp)+"</strong>, sisa "+rp(c.rest)+" di tempat.</p>"
-    +"<p>Booking ini sudah masuk daftar admin. Admin/kasir mencatat DP dulu, baru booking dikonfirmasi. Pending kedaluwarsa dalam 24 jam. Simpan kode ini untuk melacak.</p>";
+  r.innerHTML='<p><span class="status-pill">'+esc(b.status||"Menunggu Konfirmasi")+' — slot terkunci</span></p>'
+   +'<p>Kode booking kamu:</p><p class="code">'+esc(b.kode||"-")+"</p>"
+   +"<p>"+esc(c.it.name)+(c.extra?" + "+esc(c.extra.name):"")+" · "+c.qty+" "+c.it.unit+" · "+fmtDate(tgl)+(c.it.type==="studio"?" · mulai "+$("jam").value.replace(":", "."):"")+"</p>"
+   +"<p>Total <strong>"+rp(total)+"</strong> — DP yang perlu dibayar: <strong>"+rp(dp)+"</strong>, sisa "+rp(total-dp)+" di tempat.</p>"
+   +(b.kedaluwarsaPada?"<p>Booking pending kedaluwarsa pada "+esc(new Date(b.kedaluwarsaPada).toLocaleString("id-ID"))+" bila DP belum dicatat.</p>":"")
+   +"<p>Booking tersimpan di MySQL lewat API Spring dan sudah masuk daftar admin. Admin/kasir mencatat DP dulu, baru booking dikonfirmasi. Simpan kode + nomor HP ini untuk melacak.</p>";
   r.classList.add("show");
-  $("kode").value=code;
+  $("kode").value=b.kode||"";
+  $("kodeHp").value=hp;
+  cekKetersediaan();
   r.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }).catch(function(e2){
+  $("formErr").textContent=e2.message||"Booking gagal dibuat. Coba lagi ya.";
+ }).then(function(){
+  btn.removeAttribute("aria-busy");
+  setBookingAktif(apiHidup);
+ });
 });
 
-/* Lacak booking */
+/* ===== Lacak booking ===== */
 function track(){
-  var code=$("kode").value.trim().toUpperCase();
-  $("trackErr").textContent="";
-  if(!code){$("trackErr").textContent="Masukkan kode booking dulu ya.";return}
-  var b=null,arr=muatBooking();
-  for(var i=0;i<arr.length;i++)if(arr[i].kode===code)b=arr[i];
-  if(!b){
-    $("trackTitle").textContent="Kode tidak ditemukan";
-    $("trackHint").textContent="Kode "+code+" tidak ada di data demo browser ini. Buat booking dulu di atas, lalu lacak pakai kode yang kamu terima.";
-    $("trackBody").innerHTML="";
-    return;
-  }
-  $("trackTitle").textContent="Booking "+b.kode+" — "+b.status;
-  $("trackHint").textContent=b.item+" · "+b.durasi+" "+(b.unit||"jam")+" · "+fmtDate(b.tanggal)+(b.jam?" · mulai "+String(b.jam).replace(":", "."):"")+" · atas nama "+b.member+(b.kodeMember?" (Member "+b.kodeMember+")":" (Tamu)");
+ var code=$("kode").value.trim().toUpperCase();
+ var hp=$("kodeHp").value.replace(/[\s-]/g,"");
+ $("trackErr").textContent="";
+ if(!code){$("trackErr").textContent="Masukkan kode booking dulu ya.";return}
+ if(!hp){$("trackErr").textContent="Masukkan nomor HP yang dipakai saat booking ya.";return}
+ if(!apiHidup){$("trackErr").textContent=PESAN_API_MATI;return}
+ var btn=$("trackBtn");btn.disabled=true;
+ api("/booking/lacak?kode="+encodeURIComponent(code)+"&telepon="+encodeURIComponent(hp))
+ .then(function(b){
+  var item=b.studioNama||b.alatNama||b.item||"-";
+  var nama=b.namaPemesan||b.member||"-";
+  var dp=b.dpWajib!=null?b.dpWajib:Math.round((b.total||0)/2);
   var langkah={
-    "Menunggu Konfirmasi":"<strong>Menunggu Konfirmasi</strong> — slot terkunci. DP "+rp(b.dp||Math.round(b.total/2))+" perlu dicatat admin/kasir sebelum dikonfirmasi. Pending kedaluwarsa 24 jam sejak dibuat.",
-    "Terkonfirmasi":"<strong>Terkonfirmasi</strong> — DP sudah dicatat"+(b.metode?" via "+b.metode:"")+". Sisa dibayar di tempat.",
-    "Selesai":"<strong>Selesai</strong> — selamat bermusik!",
-    "Ditolak":"<strong>Ditolak</strong> admin/kasir — slot sudah terbebas, silakan booking jadwal lain.",
-    "Kedaluwarsa":"<strong>Kedaluwarsa</strong> — pending lewat 24 jam tanpa DP, slot sudah terbebas.",
-    "Batal":"<strong>Batal</strong> — slot sudah terbebas."
+   "Menunggu Konfirmasi":"<strong>Menunggu Konfirmasi</strong> — slot terkunci. DP "+rp(dp)+" perlu dicatat admin/kasir sebelum dikonfirmasi."+(b.kedaluwarsaPada?" Kedaluwarsa "+esc(new Date(b.kedaluwarsaPada).toLocaleString("id-ID"))+" bila belum DP.":""),
+   "Terkonfirmasi":"<strong>Terkonfirmasi</strong> — DP sudah dicatat. Sisa dibayar di tempat.",
+   "Selesai":"<strong>Selesai</strong> — selamat bermusik!",
+   "Ditolak":"<strong>Ditolak</strong> admin/kasir — slot sudah terbebas, silakan booking jadwal lain.",
+   "Kedaluwarsa":"<strong>Kedaluwarsa</strong> — pending lewat 24 jam tanpa DP, slot sudah terbebas.",
+   "Batal":"<strong>Batal</strong> — slot sudah terbebas."
   };
+  $("trackTitle").textContent="Booking "+(b.kode||code)+" — "+(b.status||"-");
+  $("trackHint").textContent=item+" · "+(b.durasi||"-")+" "+(b.studioNama?"jam":"hari")+" · "+fmtDate(b.tanggal)+(b.jamMulai?" · mulai "+String(b.jamMulai).slice(0,5).replace(":", "."):"")+" · atas nama "+nama;
   $("trackBody").innerHTML='<ol class="timeline">'
-    +'<li class="done"><strong>Booking dibuat</strong>'+(b.dibuat?" — "+new Date(b.dibuat).toLocaleString("id-ID"):"")+"</li>"
-    +'<li class="now">'+(langkah[b.status]||("<strong>"+b.status+"</strong>"))+"</li>"
-    +"<li>Pembayaran: <strong>"+(b.pembayaran||"Belum Bayar")+"</strong>"+(b.metode?" ("+b.metode+")":"")+" · Total "+rp(b.total)+"</li></ol>"
-    +'<p style="color:var(--mut);font-size:14px">Status ini dari data demo di browser yang sama dengan dashboard admin.</p>';
+   +'<li class="done"><strong>Booking dibuat</strong> dan tersimpan di MySQL lewat API Spring.</li>'
+   +'<li class="now">'+(langkah[b.status]||("<strong>"+esc(b.status||"-")+"</strong>"))+"</li>"
+   +"<li>Pembayaran: <strong>"+esc(b.statusPembayaran||"Belum Bayar")+"</strong>"
+   +(b.dpTerbayar!=null?" · DP terbayar "+rp(b.dpTerbayar):"")
+   +" · Total "+rp(b.total||0)+"</li></ol>";
+ }).catch(function(e){
+  $("trackTitle").textContent="Booking tidak ditemukan";
+  $("trackHint").textContent=e.message||"Kode dan nomor HP tidak cocok dengan data booking.";
+  $("trackBody").innerHTML="";
+ }).then(function(){btn.disabled=false});
 }
 $("trackBtn").addEventListener("click",track);
-$("kode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();track()}});
+["kode","kodeHp"].forEach(function(id){
+ $(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();track()}});
+});
+
+/* Mulai: tampilkan katalog contoh dulu, lalu ganti data API bila hidup */
+renderSemua();
+setBookingAktif(false);
+muatKatalog();
 })();
 </script>
 <script>/* mode-siang-malam-semua-2026-12-14 */(()=>{const b=[...document.querySelectorAll('[data-theme-choice]')],m=document.querySelector('meta[name="theme-color"]');const sync=()=>b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeChoice===document.documentElement.dataset.theme)));b.forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.themeChoice;document.documentElement.dataset.theme=t;if(m)m.content=t==='dark'?'#071627':'#F4F8F7';try{localStorage.setItem('arief-theme',t)}catch(e){}sync()}));sync()})();</script>
 <a class="sticky-cta" href="#booking">Booking sekarang · DP 50%</a>
-<button class="chat-launcher" id="chatOpen" type="button" aria-label="Buka live chat demo StudioMusik" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
-<section class="chat-panel" id="chatPanel" aria-label="Live chat demo StudioMusik">
- <div class="chat-head"><b><span id="chatName">StudioMusik</span><small>Asisten otomatis · demo, bukan admin</small></b>
+<button class="chat-launcher" id="chatOpen" type="button" aria-label="Buka live chat StudioMusik" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></button>
+<section class="chat-panel" id="chatPanel" aria-label="Live chat StudioMusik">
+ <div class="chat-head"><b><span id="chatName">StudioMusik</span><small>Asisten otomatis · bukan admin</small></b>
  <button type="button" id="chatReset" aria-label="Ulangi chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg></button>
  <button type="button" id="chatClose" aria-label="Tutup chat">×</button></div>
  <div class="chat-msgs" id="chatMsgs" role="log" aria-live="polite"></div>
@@ -775,9 +934,9 @@ $("kode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDe
  <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Tulis pertanyaan…" aria-label="Tulis pertanyaan" enterkeyhint="send" autocomplete="off"><button type="submit" aria-label="Kirim pesan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></svg></button></form>
 </section>
 <script>(()=>{const p=document.getElementById('chatPanel'),o=document.getElementById('chatOpen'),m=document.getElementById('chatMsgs'),f=document.getElementById('chatForm'),i=document.getElementById('chatInput');
-const ans=q=>{q=q.toLowerCase();if(q.includes('harga')){const it=window.__smItems||[];const a=it.find(x=>x.id==='studio-a'),b=it.find(x=>x.id==='studio-b');const rp=window.__smRp||(n=>'Rp'+n);return (a?a.name+' '+rp(a.price)+'/jam':'')+(b?', '+b.name+' '+rp(b.price)+'/jam':'')+'. Semua harga tertulis di katalog.'}if(q.includes('booking'))return 'Pilih ruangan atau alat di katalog, isi form booking, harga langsung terhitung, lalu kamu dapat kode booking dan bookingmu masuk daftar admin.';if(q.includes('dp'))return 'DP 50% untuk mengunci jadwal, sisanya dibayar di tempat saat hari-H.';if(q.includes('member'))return 'Member dapat badge khusus, riwayat booking rapi, dan diskon contoh 10%.';return 'Ini demo otomatis. Coba tanya harga, cara booking, DP, atau member ya.'};
+const ans=q=>{q=q.toLowerCase();if(q.includes('harga')){const it=window.__smItems||[];const a=it.find(x=>x.id==='studio-a'),b=it.find(x=>x.id==='studio-b');const rp=window.__smRp||(n=>'Rp'+n);return (a?a.name+' '+rp(a.price)+'/jam':'')+(b?', '+b.name+' '+rp(b.price)+'/jam':'')+'. Semua harga tertulis di katalog.'}if(q.includes('booking'))return 'Pilih ruangan atau alat di katalog, isi form booking, harga langsung terhitung, lalu kamu dapat kode booking. Booking tersimpan di MySQL lewat API Spring dan masuk daftar admin.';if(q.includes('dp'))return 'DP 50% untuk mengunci jadwal, sisanya dibayar di tempat saat hari-H.';if(q.includes('member'))return 'Member terdeteksi otomatis dari nomor HP dan dapat diskon 10% yang dihitung server.';return 'Aku asisten otomatis. Coba tanya harga, cara booking, DP, atau member ya.'};
 const add=(txt,me)=>{const d=document.createElement('div');d.className='bubble'+(me?' me':'');d.textContent=txt;m.appendChild(d);m.scrollTop=m.scrollHeight};
-const greet=()=>{m.innerHTML='';add('Halo, aku asisten otomatis demo StudioMusik. Mau tanya harga, booking, atau DP?')};greet();
+const greet=()=>{m.innerHTML='';add('Halo, aku asisten otomatis StudioMusik. Mau tanya harga, booking, atau DP?')};greet();
 const toggle=v=>{p.classList.toggle('open',v);o.setAttribute('aria-expanded',v);if(v)i.focus()};
 o.onclick=()=>toggle(!p.classList.contains('open'));
 document.getElementById('chatClose').onclick=()=>{toggle(false);o.focus()};
