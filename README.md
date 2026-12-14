@@ -1,8 +1,8 @@
 # StudioMusik — Website Booking Studio & Rental Alat Musik
 
 Paket mandiri StudioMusik: website publik + dashboard admin dalam satu kesatuan.
-Paket ini **tidak berisi file portofolio** — satu-satunya kaitan ke portofolio
-hanya link keluar "← Kembali ke portofolio" di header/footer.
+Paket ini **tidak berisi file portofolio** dan tidak ada link balik ke
+portofolio di dalamnya — paket ini berdiri sendiri, siap dikumpul ke kampus.
 
 ## Struktur
 
