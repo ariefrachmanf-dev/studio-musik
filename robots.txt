@@ -1,4 +1,6 @@
+# DENTUM by Primovia — demo proyek ujian
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: https://ariefrachmanf-dev.github.io/studio-musik/sitemap.xml

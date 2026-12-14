@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#E8E6E1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
 <script>(()=>{try{const s=localStorage.getItem('arief-theme');const t=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0B0B0D':'#E8E6E1'}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 <title>Dashboard Admin DENTUM | Sewa Studio & Alat Musik by Primovia</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2248%22%20fill%3D%22%230B0B0D%22%2F%3E%3Cpolygon%20points%3D%22104%2C52%2028%2C128%20104%2C204%20104%2C172%2062%2C128%20104%2C84%22%20fill%3D%22%23F2EFE9%22%2F%3E%3Cpolygon%20points%3D%22152%2C52%20228%2C128%20152%2C204%20152%2C172%20194%2C128%20152%2C84%22%20fill%3D%22%23F2EFE9%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2234%22%20fill%3D%22none%22%20stroke%3D%22%23D90429%22%20stroke-width%3D%2216%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2215%22%20fill%3D%22%23D90429%22%2F%3E%3C%2Fsvg%3E">
@@ -151,7 +151,7 @@ main.wrap{padding-bottom:var(--s8)}
 section{padding:var(--s8) 0 0}
 section h1{font-size:clamp(26px,3vw,var(--fs-33));letter-spacing:-.02em}
 section h2{font-size:var(--fs-26);letter-spacing:-.01em}
-.demo-label{background:var(--amber-soft);color:var(--amber);border-radius:var(--r-ctl);
+.status-label{background:var(--amber-soft);color:var(--amber);border-radius:var(--r-ctl);
   padding:var(--s3) var(--s4);font-size:14px}
 body.terkunci main,body.terkunci footer,body.terkunci .perlu-login{display:none}
 .login-wrap{display:none;justify-content:center;padding:var(--s12) var(--s4)}
@@ -162,7 +162,7 @@ body.terkunci .login-wrap{display:flex}
 .login-card .btn{width:100%;margin-top:var(--s4)}
 .field label{margin-top:var(--s4)}
 .login-err{color:var(--bad);font-weight:600;min-height:1.4em}
-.akun-demo{border:1px dashed var(--amber);background:var(--amber-soft);color:var(--amber);
+.akun-awal{border:1px dashed var(--amber);background:var(--amber-soft);color:var(--amber);
   border-radius:var(--r-ctl);padding:var(--s4);margin-top:var(--s6);font-size:14px}
 .note{color:var(--mut);font-size:var(--fs-13)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s4);margin-top:var(--s6)}
@@ -436,10 +436,8 @@ section{padding:var(--g4) 0 0}
       <p class="login-err" id="loginErr" role="alert"></p>
       <button type="submit" class="btn">Masuk</button>
     </form>
-    <div class="akun-demo">
-      <strong>Akun awal dari <code>database.sql</code></strong> (wajib ganti password saat login pertama):<br>
-      Admin — <code>admin</code> / <code>admin123</code> (full)<br>
-      Kasir — <code>kasir</code> / <code>kasir123</code> (terbatas, tidak bisa menghapus data)
+    <div class="akun-awal">
+      <strong>Akun admin dan kasir DENTUM.</strong> Gunakan akun yang diberikan pemilik usaha, dan ganti password awal saat login pertama.
     </div>
     <p class="note">Login diverifikasi API Spring (<code>POST /api/auth/login</code>): password tersimpan sebagai hash bcrypt di tabel <code>pengguna</code> MySQL, token sesi disimpan di sessionStorage browser ini. Bila muncul pesan API belum jalan, jalankan Spring Boot di <code>localhost:8080</code> dan MySQL XAMPP dulu.</p>
     <p class="note"><a href="../">← Kembali ke website DENTUM</a></p>
@@ -451,8 +449,8 @@ section{padding:var(--g4) 0 0}
     <p class="eyebrow">Dashboard Admin</p>
     <h1 id="judulAdmin">Satu tempat. Semua terkendali.</h1>
     <p class="sub">Alat musik, member, studio, booking. Tambah, ubah, hapus, cari, atur status. Semua tercatat di MySQL.</p>
-    <p class="demo-label" style="background:var(--ok-soft);color:var(--ok)"><strong>Terhubung API Spring:</strong> login, katalog, booking, pembayaran, dan media tersimpan di MySQL lewat <code>localhost:8080/api</code>. Booking dari halaman publik langsung masuk daftar di bawah.</p>
-    <p class="demo-label" id="wajibGanti" hidden><strong>Password awal wajib diganti.</strong> Isi form <a href="#sectionAkun">Ganti Password</a> di bawah sebelum lanjut.</p>
+    <p class="status-label" style="background:var(--ok-soft);color:var(--ok)"><strong>Terhubung API Spring:</strong> login, katalog, booking, pembayaran, dan media tersimpan di MySQL lewat <code>localhost:8080/api</code>. Booking dari halaman publik langsung masuk daftar di bawah.</p>
+    <p class="status-label" id="wajibGanti" hidden><strong>Password awal wajib diganti.</strong> Isi form <a href="#sectionAkun">Ganti Password</a> di bawah sebelum lanjut.</p>
     <div class="stats" id="stats" aria-label="Ringkasan statistik" aria-busy="true"><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div></div>
   </section>
 
@@ -512,7 +510,7 @@ section{padding:var(--g4) 0 0}
   <section aria-labelledby="judulAkun" id="sectionAkun">
     <p class="eyebrow">Akun</p>
     <h2 id="judulAkun">Ganti password.</h2>
-    <p class="sub">Password baru dikirim ke API Spring dan disimpan sebagai hash bcrypt. Akun awal dari <code>database.sql</code> wajib mengganti password saat login pertama.</p>
+    <p class="sub">Password baru dikirim ke API Spring dan disimpan sebagai hash bcrypt. Akun awal wajib mengganti password saat login pertama.</p>
     <form id="formGantiPassword" class="panel" novalidate style="max-width:520px">
       <div class="field"><label for="passLama">Password lama</label><input id="passLama" type="password" autocomplete="current-password" required></div>
       <div class="field"><label for="passBaru">Password baru (min. 8 karakter)</label><input id="passBaru" type="password" autocomplete="new-password" required></div>
@@ -531,7 +529,7 @@ section{padding:var(--g4) 0 0}
 
 <footer>
   <p><strong>DENTUM — dashboard admin</strong></p>
-  <p>Dibuat oleh Arief Rachman Fikri · Primovia. Data tersimpan di MySQL lewat API Spring. Harga katalog adalah harga contoh untuk ujian.</p>
+  <p>DENTUM — Sewa Studio &amp; Alat Musik by Primovia. Harga katalog mengikuti data layanan DENTUM.</p>
   <p><a href="../">← Kembali ke website DENTUM</a></p>
 </footer>
 
@@ -907,7 +905,7 @@ function renderMedia(){
    +'<button type="button" class="btn ghost small" data-media-publik="'+esc(m.id)+'">'+(m.publik?"Jadikan privat":"Jadikan publik")+"</button>"
    +(bolehHapus()?'<button type="button" class="btn danger small" data-media-hapus="'+esc(m.id)+'">Hapus</button>':"")
    +"</div></article>";
- }).join(""):'<p class="hint">Belum ada media. Unggah foto ruangan, contoh audio, atau video lewat form di atas.</p>';
+ }).join(""):'<p class="hint">Belum ada media. Unggah foto ruangan, sampel audio, atau video lewat form di atas.</p>';
  Array.prototype.forEach.call(grid.querySelectorAll("[data-media-ubah]"),function(b){
   b.addEventListener("click",function(){ubahMedia(b.dataset.mediaUbah)});
  });
