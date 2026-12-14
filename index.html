@@ -315,6 +315,89 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
   .chat-launcher{bottom:84px;right:var(--s4)}
   .chat-panel{right:var(--s4);bottom:152px}
 }
+
+/* ===== Animasi StudioMusik 2026-12-15 =====
+   Hidup tapi berkelas: transform/opacity saja (GPU), 120-300ms,
+   easing tunggal cubic-bezier(.2,0,0,1), tanpa scroll-jacking/intro.
+   Reveal hanya aktif bila JS menandai html.motion; tanpa JS konten tetap tampil. */
+:root{--ease:cubic-bezier(.2,0,0,1);--dur:150ms;--dur-med:220ms;--dur-slow:300ms}
+@keyframes sm-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sm-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sm-row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sm-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes sm-swap{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+html.motion .reveal{opacity:0;transform:translateY(14px);
+  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
+  transition-delay:var(--rd,0ms)}
+html.motion .reveal.in{opacity:1;transform:translateY(0)}
+.badge,.avail,.status-pill,.pill{transition:background-color var(--dur-med) var(--ease),color var(--dur-med) var(--ease)}
+.theme-toggle button svg{transition:transform var(--dur-med) var(--ease)}
+.theme-toggle button[aria-pressed="true"] svg{transform:rotate(18deg) scale(1.08)}
+.skeleton{pointer-events:none}
+.skeleton .sk{display:block;border-radius:var(--r-ctl);background:var(--surface-2);
+  animation:sm-pulse 1.1s var(--ease) infinite alternate}
+.skeleton .sk-foto{aspect-ratio:16/10;margin-bottom:var(--s3)}
+.skeleton .sk-judul{height:22px;width:62%;margin-bottom:var(--s2)}
+.skeleton .sk-teks{height:14px;width:88%;margin-bottom:var(--s2)}
+.skeleton .sk-teks.pendek{width:54%}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html.motion .reveal{opacity:1;transform:none}
+}
+
+/* Hero: entrance bertahap sekali, judul -> CTA -> angka -> foto */
+html.motion .hero>div>*{animation:sm-rise var(--dur-slow) var(--ease) both}
+html.motion .hero>div>*:nth-child(2){animation-delay:60ms}
+html.motion .hero>div>*:nth-child(3){animation-delay:120ms}
+html.motion .hero>div>*:nth-child(4){animation-delay:180ms}
+html.motion .hero>div>*:nth-child(5){animation-delay:240ms}
+html.motion .hero>div>*:nth-child(6){animation-delay:300ms}
+html.motion .hero-photo{animation:sm-rise var(--dur-slow) var(--ease) 140ms both}
+html.motion .hero-photo figcaption{animation:sm-pop var(--dur-med) var(--ease) 320ms both}
+.hero-stats div{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease)}
+@media (hover:hover) and (pointer:fine){.hero-stats div:hover{transform:translateY(-3px);box-shadow:var(--shadow)}}
+header{transition:box-shadow var(--dur-med) var(--ease)}
+header.scrolled{box-shadow:0 10px 30px rgba(10,31,51,.22)}
+/* Kartu katalog/galeri */
+.card{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease),opacity var(--dur-slow) var(--ease)}
+.card-photo{overflow:hidden;border-radius:var(--r-ctl)}
+.card-photo img{transition:transform var(--dur-slow) var(--ease)}
+.card-photo .icon{transition:transform var(--dur-med) var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-photo img{transform:scale(1.04)}
+  .card:hover .card-photo .icon{transform:translateY(-2px)}
+}
+.pick{transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+/* Ringkasan harga: angka berhitung (JS), label berganti halus */
+#sumTotal,#sumDp,#sumRest,#sumSubtotal,#sumExtra,#sumDiscount{display:inline-block}
+.sum-swap{animation:sm-swap var(--dur-med) var(--ease)}
+.summary{transition:box-shadow var(--dur-med) var(--ease)}
+/* Hasil booking, lacak, FAQ */
+.result.show{animation:sm-pop var(--dur-med) var(--ease)}
+.timeline li{transition:color var(--dur-med) var(--ease)}
+.timeline li.now::before{animation:sm-pulse 1.6s var(--ease) infinite}
+details p{animation:sm-rise var(--dur-med) var(--ease)}
+summary{transition:color var(--dur) var(--ease)}
+summary:hover{color:var(--teal-strong)}
+html[data-theme="dark"] summary:hover{color:var(--teal)}
+tbody tr{transition:background-color var(--dur) var(--ease)}
+tbody tr.row-in{animation:sm-row var(--dur-med) var(--ease) both;animation-delay:var(--rd,0ms)}
+tbody tr:hover{background:var(--surface-2)}
+/* Live chat + CTA HP */
+.chat-launcher{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease)}
+@media (hover:hover) and (pointer:fine){.chat-launcher:hover{transform:translateY(-3px)}}
+.chat-panel.open{animation:sm-pop 180ms var(--ease);transform-origin:bottom right}
+.bubble{animation:sm-rise 180ms var(--ease)}
+html.motion .sticky-cta{animation:sm-rise var(--dur-slow) var(--ease) 350ms both}
+#apiBanner{transition:background-color var(--dur-med) var(--ease),color var(--dur-med) var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  html.motion .hero>div>*,html.motion .hero-photo,html.motion .hero-photo figcaption,
+  html.motion .sticky-cta,.chat-panel.open,.bubble,.result.show{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -377,7 +460,7 @@ html[data-theme="dark"] .chat-quick button{color:var(--teal)}
     <p class="eyebrow">Galeri</p>
     <h2 id="galeriTitle">Foto ruangan, contoh audio, dan video.</h2>
     <p class="sub">Media publik yang diunggah admin lewat dashboard — file-nya disajikan API Spring dari endpoint media.</p>
-    <div class="grid" id="galeriGrid"><p class="hint">Memuat galeri dari API…</p></div>
+    <div class="grid" id="galeriGrid" aria-busy="true"><article class="card skeleton" aria-hidden="true"><span class="sk sk-foto"></span><span class="sk sk-judul"></span><span class="sk sk-teks"></span><span class="sk sk-teks pendek"></span></article><article class="card skeleton" aria-hidden="true"><span class="sk sk-foto"></span><span class="sk sk-judul"></span><span class="sk sk-teks"></span><span class="sk sk-teks pendek"></span></article><article class="card skeleton" aria-hidden="true"><span class="sk sk-foto"></span><span class="sk sk-judul"></span><span class="sk sk-teks"></span><span class="sk sk-teks pendek"></span></article></div>
   </section>
 
   <!-- BOOKING -->
@@ -612,8 +695,8 @@ function setBookingAktif(aktif){
 
 /* ===== Render katalog, tabel harga, pilihan form ===== */
 function renderCatalog(){
- $("catalogGrid").innerHTML=ITEMS.filter(function(it){return filterAktif==="semua"||it.type===filterAktif}).map(function(it){
-  return '<article class="card"><figure class="card-photo"><img src="'+esc(it.img)+'" alt="'+esc(it.alt)+'" loading="lazy" decoding="async" width="900" height="562" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80\'"><span class="icon" aria-hidden="true">'+ICON[it.type]+'</span></figure>'
+ $("catalogGrid").innerHTML=ITEMS.filter(function(it){return filterAktif==="semua"||it.type===filterAktif}).map(function(it,idx){
+  return '<article class="card reveal" style="--rd:'+Math.min(idx,5)*60+'ms"><figure class="card-photo"><img src="'+esc(it.img)+'" alt="'+esc(it.alt)+'" loading="lazy" decoding="async" width="900" height="562" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80\'"><span class="icon" aria-hidden="true">'+ICON[it.type]+'</span></figure>'
    +'<h3>'+esc(it.name)+'</h3><p class="desc">'+esc(it.desc)+'</p>'
    +'<ul class="specs">'+it.specs.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ul>'
    +'<div class="foot"><span class="price">'+rp(it.price)+' <small>/ '+it.unit+'</small></span>'
@@ -628,6 +711,7 @@ function renderCatalog(){
    $("tanggal").focus({preventScroll:true});
   });
  });
+ if(window.__smObserve)window.__smObserve($("catalogGrid"));
 }
 Array.prototype.forEach.call(document.querySelectorAll(".filters button"),function(btn){
  btn.addEventListener("click",function(){
@@ -638,8 +722,8 @@ Array.prototype.forEach.call(document.querySelectorAll(".filters button"),functi
  });
 });
 function renderHargaDanPilihan(){
- $("priceTable").innerHTML=ITEMS.map(function(it){
-  return "<tr><td><strong>"+esc(it.name)+"</strong></td><td>"+(it.type==="studio"?"Ruangan studio":"Alat musik")+"</td>"
+ $("priceTable").innerHTML=ITEMS.map(function(it,idx){
+  return '<tr class="row-in" style="--rd:'+Math.min(idx,5)*40+'ms">'+'<td><strong>'+esc(it.name)+'</strong></td><td>'+(it.type==="studio"?"Ruangan studio":"Alat musik")+'</td>'
    +'<td class="num">'+rp(it.price)+" / "+it.unit+'</td><td class="num">'+rp(Math.round(it.price/2))+"</td></tr>";
  }).join("");
  var pilihanLama=$("item").value, tambahanLama=$("alatTambahan").value;
@@ -703,15 +787,18 @@ function kartuMedia(m){
  else if(m.jenis==="audio")isi='<audio controls preload="none" src="'+url+'" style="width:100%"></audio>';
  else if(m.jenis==="video")isi='<video controls preload="metadata" src="'+url+'" style="width:100%;border-radius:var(--r-ctl)"></video>';
  else isi='<a href="'+url+'" target="_blank" rel="noopener">Buka file</a>';
- return '<article class="card"><span class="badge">'+esc(m.jenis||"media")+'</span><h3>'+judul+'</h3>'
+ return '<article class="card reveal"><span class="badge">'+esc(m.jenis||"media")+'</span><h3>'+judul+'</h3>'
   +(m.deskripsi?'<p class="desc">'+esc(m.deskripsi)+'</p>':"")+isi+"</article>";
 }
 function muatGaleri(){
  return api("/media").then(function(daftar){
   var publik=(daftar||[]).filter(function(m){return m.publik!==false});
+  $("galeriGrid").removeAttribute("aria-busy");
   $("galeriGrid").innerHTML=publik.length?publik.map(kartuMedia).join("")
    :'<p class="hint">Belum ada media publik. Admin bisa mengunggah foto ruangan, contoh audio, atau video lewat dashboard admin.</p>';
+  if(window.__smObserve)window.__smObserve($("galeriGrid"));
  }).catch(function(){
+  $("galeriGrid").removeAttribute("aria-busy");
   $("galeriGrid").innerHTML='<p class="hint">Galeri belum bisa dimuat dari API.</p>';
  });
 }
@@ -743,19 +830,44 @@ function fmtDate(v){
  if(!v)return "tanggal belum dipilih";
  return new Date(v+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 }
+
+/* Angka ringkasan berhitung 240ms; reduced-motion = langsung final */
+var __sumPrev={},__sumToken={};
+function animRp(id,nilai,prefix){
+ var el=$(id);if(!el)return;
+ var dari=__sumPrev[id],ke=Number(nilai||0);
+ __sumPrev[id]=ke;
+ var token=(__sumToken[id]=(__sumToken[id]||0)+1);
+ if(dari==null||dari===ke||matchMedia("(prefers-reduced-motion: reduce)").matches){
+  el.textContent=(prefix||"")+rp(ke);return}
+ var mulai=null;
+ function langkah(ts){
+  if(__sumToken[id]!==token)return;
+  if(mulai==null)mulai=ts;
+  var p=Math.min(1,(ts-mulai)/240),e=1-Math.pow(1-p,3);
+  el.textContent=(prefix||"")+rp(Math.round(dari+(ke-dari)*e));
+  if(p<1)requestAnimationFrame(langkah);
+ }
+ requestAnimationFrame(langkah);
+}
+function swapTeks(id,teks){
+ var el=$(id);if(!el||el.textContent===teks)return;
+ el.textContent=teks;
+ el.classList.remove("sum-swap");void el.offsetWidth;el.classList.add("sum-swap");
+}
 function updateSummary(){
  var c=calc();
- $("sumItem").textContent=c.it.name;
+ swapTeks("sumItem",c.it.name);
  $("sumMeta").textContent=fmtDate($("tanggal").value)+(c.it.type==="studio"?" · mulai "+$("jam").value.replace(":", "."):"")+" · "+(memberTerdeteksi?"Member (diskon 10%)":"Tamu");
  $("sumCalc").textContent=rp(c.it.price)+" × "+c.qty+" "+c.it.unit;
  $("sumExtraRow").hidden=!c.extra;
- if(c.extra){$("sumExtraLabel").textContent="Alat tambahan: "+c.extra.name+" (flat)";$("sumExtra").textContent=rp(c.extra.price)}
- $("sumSubtotal").textContent=rp(c.subtotal);
+ if(c.extra){$("sumExtraLabel").textContent="Alat tambahan: "+c.extra.name+" (flat)";animRp("sumExtra",c.extra.price)}
+ animRp("sumSubtotal",c.subtotal);
  $("sumDiscountRow").hidden=c.discount===0;
- $("sumDiscount").textContent="−"+rp(c.discount);
- $("sumTotal").textContent=rp(c.total);
- $("sumDp").textContent=rp(c.dp);
- $("sumRest").textContent=rp(c.rest);
+ animRp("sumDiscount",c.discount,"−");
+ animRp("sumTotal",c.total);
+ animRp("sumDp",c.dp);
+ animRp("sumRest",c.rest);
 }
 ["item","tanggal","jam","durasi","alatTambahan"].forEach(function(id){
  $(id).addEventListener("input",function(){if(id==="item")syncUnit();updateSummary()});
@@ -946,5 +1058,32 @@ const ask=q=>{if(!q.trim())return;add(q,true);setTimeout(()=>add(ans(q)),250)};
 p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
 f.onsubmit=e=>{e.preventDefault();ask(i.value);i.value=''};
 const sync=()=>document.body.classList.toggle('fluid-paused',document.hidden);document.addEventListener('visibilitychange',sync);sync();})();</script>
-<!-- gambar-katalog-unsplash-2026-12-14 --><!-- repo-terpisah-studio-musik-2026-12-14 --><!-- admin-tampilan-nyambung-2026-12-14 --><!-- login-booking-nyambung-2026-12-14 --></body>
+<!-- gambar-katalog-unsplash-2026-12-14 --><!-- repo-terpisah-studio-musik-2026-12-14 --><!-- admin-tampilan-nyambung-2026-12-14 --><!-- login-booking-nyambung-2026-12-14 -->
+<script>/* animasi-studio-musik-2026-12-15: reveal sekali jalan, hormati reduced-motion */
+(()=>{const kurangGerak=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(kurangGerak||!('IntersectionObserver' in window)){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return}
+document.documentElement.classList.add('motion');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('reveal','in');el.style.removeProperty('--rd')},700)}})},
+  {threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const amati=el=>{if(el&&!el.classList.contains('in'))io.observe(el)};
+window.__smObserve=akar=>{
+  (akar||document).querySelectorAll('.reveal:not(.in)').forEach(amati)};
+/* Tandai judul/panel/kartu statis untuk reveal bertahap per induk */
+const pilih='section>.eyebrow,section>h2,section>.sub,.panel,.rule,details,.table-wrap,.honest';
+document.querySelectorAll(pilih).forEach(el=>{
+  if(el.closest('.hero')||el.classList.contains('summary'))return;
+  el.classList.add('reveal')});
+document.querySelectorAll('.reveal').forEach(el=>{
+  const saudara=[...el.parentElement.children].filter(x=>x.classList&&x.classList.contains('reveal'));
+  const i=Math.max(0,saudara.indexOf(el));
+  if(!el.style.getPropertyValue('--rd'))el.style.setProperty('--rd',Math.min(i,5)*60+'ms')});
+window.__smObserve(document);
+const kepala=document.querySelector('header');
+if(kepala){const cek=()=>kepala.classList.toggle('scrolled',scrollY>8);
+  addEventListener('scroll',cek,{passive:true});cek()}
+})();
+</script>
+</body>
 </html>

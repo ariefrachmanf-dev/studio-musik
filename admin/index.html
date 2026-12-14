@@ -227,6 +227,56 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
     text-transform:uppercase;color:var(--mut);text-align:left;flex:none}
   td .acts{justify-content:flex-end}
 }
+
+/* ===== Animasi StudioMusik 2026-12-15 =====
+   Hidup tapi berkelas: transform/opacity saja (GPU), 120-300ms,
+   easing tunggal cubic-bezier(.2,0,0,1), tanpa scroll-jacking/intro.
+   Reveal hanya aktif bila JS menandai html.motion; tanpa JS konten tetap tampil. */
+:root{--ease:cubic-bezier(.2,0,0,1);--dur:150ms;--dur-med:220ms;--dur-slow:300ms}
+@keyframes sm-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sm-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sm-row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sm-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes sm-swap{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+html.motion .reveal{opacity:0;transform:translateY(14px);
+  transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
+  transition-delay:var(--rd,0ms)}
+html.motion .reveal.in{opacity:1;transform:translateY(0)}
+.badge,.avail,.status-pill,.pill{transition:background-color var(--dur-med) var(--ease),color var(--dur-med) var(--ease)}
+.theme-toggle button svg{transition:transform var(--dur-med) var(--ease)}
+.theme-toggle button[aria-pressed="true"] svg{transform:rotate(18deg) scale(1.08)}
+.skeleton{pointer-events:none}
+.skeleton .sk{display:block;border-radius:var(--r-ctl);background:var(--surface-2);
+  animation:sm-pulse 1.1s var(--ease) infinite alternate}
+.skeleton .sk-foto{aspect-ratio:16/10;margin-bottom:var(--s3)}
+.skeleton .sk-judul{height:22px;width:62%;margin-bottom:var(--s2)}
+.skeleton .sk-teks{height:14px;width:88%;margin-bottom:var(--s2)}
+.skeleton .sk-teks.pendek{width:54%}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html.motion .reveal{opacity:1;transform:none}
+}
+
+/* Admin: login masuk halus, statistik & kartu bertahap, baris tabel sekali per tab */
+html.motion .login-card{animation:sm-pop var(--dur-slow) var(--ease) both}
+.stat{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease),opacity var(--dur-slow) var(--ease)}
+@media (hover:hover) and (pointer:fine){.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}}
+.card{transition:transform var(--dur-med) var(--ease),box-shadow var(--dur-med) var(--ease),opacity var(--dur-slow) var(--ease)}
+tbody tr.row-in{animation:sm-row var(--dur-med) var(--ease) both;animation-delay:var(--rd,0ms)}
+dialog[open]{animation:sm-pop 180ms var(--ease)}
+@keyframes sm-fade{from{opacity:0}to{opacity:1}}
+dialog::backdrop{animation:sm-fade 180ms var(--ease)}
+.toast{transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
+.toast.show{transform:translate(-50%,0) scale(1)}
+.toast:not(.show){transform:translate(-50%,16px) scale(.97)}
+.empty{animation:sm-rise var(--dur-med) var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  html.motion .login-card,dialog[open],.empty{animation:none!important}
+}
 </style>
 </head>
 <body class="terkunci">
@@ -271,7 +321,7 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
     <p class="sub">Alat musik, member, studio, dan booking — tambah, ubah, hapus, cari, dan atur status booking.</p>
     <p class="demo-label" style="background:var(--ok-soft);color:var(--ok)"><strong>Terhubung API Spring:</strong> login, katalog, booking, pembayaran, dan media tersimpan di MySQL lewat <code>localhost:8080/api</code>. Booking dari halaman publik langsung masuk daftar di bawah.</p>
     <p class="demo-label" id="wajibGanti" hidden><strong>Password awal wajib diganti.</strong> Isi form <a href="#sectionAkun">Ganti Password</a> di bawah sebelum lanjut.</p>
-    <div class="stats" id="stats" aria-label="Ringkasan statistik"></div>
+    <div class="stats" id="stats" aria-label="Ringkasan statistik" aria-busy="true"><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div></div>
   </section>
 
   <section id="data" aria-labelledby="judulData">
@@ -324,7 +374,7 @@ dialog::backdrop{background:rgba(10,31,51,.55)}
         <option value="foto">Foto</option><option value="video">Video</option>
       </select>
     </div>
-    <div id="mediaGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s6)"></div>
+    <div id="mediaGrid" aria-busy="true" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s6)"><article class="card skeleton" aria-hidden="true"><span class="sk sk-foto"></span><span class="sk sk-judul"></span><span class="sk sk-teks"></span><span class="sk sk-teks pendek"></span></article><article class="card skeleton" aria-hidden="true"><span class="sk sk-foto"></span><span class="sk sk-judul"></span><span class="sk sk-teks"></span><span class="sk sk-teks pendek"></span></article><article class="card skeleton" aria-hidden="true"><span class="sk sk-foto"></span><span class="sk sk-judul"></span><span class="sk sk-teks"></span><span class="sk sk-teks pendek"></span></article></div>
   </section>
 
   <section aria-labelledby="judulAkun" id="sectionAkun">
@@ -462,7 +512,8 @@ function renderStats(){
   ["Media",db.media.length,"audio, foto, dan video"],
   ["Pendapatan",rp(pendapatan),"dari booking terkonfirmasi + selesai"]
  ];
- $("stats").innerHTML=cards.map(function(c){return'<div class="stat"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div>'}).join("");
+ $("stats").removeAttribute("aria-busy");
+ $("stats").innerHTML=cards.map(function(c,idx){return'<div class="stat reveal" style="--rd:'+Math.min(idx,5)*60+'ms"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div>'}).join("");
 }
 function renderTabs(){
  $("tabs").innerHTML=ORDER.map(function(k){return'<button type="button" data-tab="'+k+'" aria-pressed="'+(k===aktif)+'">'+CONFIG[k].label+' ('+db[k].length+')</button>'}).join("");
@@ -476,6 +527,7 @@ function renderTabs(){
  $("btnTambah").disabled=aktif==="booking";
  $("btnTambah").title=aktif==="booking"?"Booking dibuat pelanggan dari halaman publik":"";
 }
+var __tabTeranimasi={};
 function renderTable(){
  var cfg=CONFIG[aktif];
  var q=$("cari").value.trim().toLowerCase();
@@ -486,7 +538,8 @@ function renderTable(){
   return cfg.cols.some(function(c){return String(r[c[0]]||"").toLowerCase().indexOf(q)>-1});
  });
  $("thead").innerHTML="<tr>"+cfg.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+"<th>Aksi</th></tr>";
- $("tbody").innerHTML=rows.map(function(r){
+ var animasiBaris=!__tabTeranimasi[aktif];__tabTeranimasi[aktif]=true;
+ $("tbody").innerHTML=rows.map(function(r,idx){
   var tds=cfg.cols.map(function(c){
    var v=c[0]==="item"?itemBooking(r):r[c[0]];
    if(c[0]==="jamMulai")v=v?String(v).slice(0,5).replace(":", "."):"-";
@@ -512,7 +565,7 @@ function renderTable(){
          +'<button type="button" class="btn danger small" data-tolak="'+esc(r.id)+'">Tolak</button>';
   }
   if(bolehHapus())aksi+='<button type="button" class="btn danger small" data-hapus="'+esc(r.id)+'">Hapus</button>';
-  return"<tr>"+tds+'<td><div class="acts">'+aksi+'</div></td></tr>';
+  return'<tr class="'+(animasiBaris?"row-in":"")+'" style="--rd:'+Math.min(idx,7)*35+'ms">'+tds+'<td><div class="acts">'+aksi+'</div></td></tr>';
  }).join("");
  $("empty").hidden=rows.length>0;
  $("jumlahBaris").textContent="Menampilkan "+rows.length+" dari "+db[aktif].length+" "+cfg.label.toLowerCase()+" (data dari API Spring / MySQL).";
@@ -525,7 +578,7 @@ function renderTable(){
  Array.prototype.forEach.call($("tbody").querySelectorAll("[data-tolak]"),function(b){b.addEventListener("click",function(){tolakBooking(b.dataset.tolak)})});
  Array.prototype.forEach.call($("tbody").querySelectorAll("[data-riwayat]"),function(b){b.addEventListener("click",function(){riwayatPembayaran(b.dataset.riwayat)})});
 }
-function renderAll(){renderStats();renderTabs();renderTable();renderMedia();isiPilihanMedia()}
+function renderAll(){renderStats();renderTabs();renderTable();renderMedia();isiPilihanMedia();if(window.__smObserve)window.__smObserve(document)}
 
 /* ===== Muat data dari API ===== */
 function muatBooking(){
@@ -709,9 +762,10 @@ function pratinjauMedia(m){
 }
 function renderMedia(){
  var grid=$("mediaGrid");if(!grid)return;
- grid.innerHTML=db.media.length?db.media.map(function(m){
+ grid.removeAttribute("aria-busy");
+ grid.innerHTML=db.media.length?db.media.map(function(m,idx){
   var kaitan=m.studioId!=null?"Studio #"+m.studioId:m.alatId!=null?"Alat #"+m.alatId:m.bookingId!=null?"Booking #"+m.bookingId:"Tanpa kaitan";
-  return '<article class="card" style="background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s4);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:var(--s3)">'
+  return '<article class="card reveal" style="--rd:'+Math.min(idx,5)*60+'ms;"background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s4);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:var(--s3)">'
    +'<div><span class="badge">'+esc(m.jenis||"media")+'</span> <span class="pill '+(m.publik?"ok":"warn")+'">'+(m.publik?"Publik":"Privat")+"</span></div>"
    +"<h3>"+esc(m.judul||"Tanpa judul")+"</h3>"
    +(m.deskripsi?'<p class="hint">'+esc(m.deskripsi)+"</p>":"")
@@ -875,6 +929,33 @@ function label(){var heads=[].map.call(th.querySelectorAll('th'),function(x){ret
 [].forEach.call(tb.querySelectorAll('tr'),function(tr){
 [].forEach.call(tr.children,function(td,i){td.setAttribute('data-label',heads[i]||'Aksi')})})}
 new MutationObserver(label).observe(tb,{childList:true});label()})();
+</script>
+
+<script>/* animasi-studio-musik-2026-12-15: reveal sekali jalan, hormati reduced-motion */
+(()=>{const kurangGerak=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(kurangGerak||!('IntersectionObserver' in window)){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return}
+document.documentElement.classList.add('motion');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('reveal','in');el.style.removeProperty('--rd')},700)}})},
+  {threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const amati=el=>{if(el&&!el.classList.contains('in'))io.observe(el)};
+window.__smObserve=akar=>{
+  (akar||document).querySelectorAll('.reveal:not(.in)').forEach(amati)};
+/* Tandai judul/panel/kartu statis untuk reveal bertahap per induk */
+const pilih='section>.eyebrow,section>h2,section>.sub,.panel,.rule,details,.table-wrap,.honest';
+document.querySelectorAll(pilih).forEach(el=>{
+  if(el.closest('.hero')||el.classList.contains('summary'))return;
+  el.classList.add('reveal')});
+document.querySelectorAll('.reveal').forEach(el=>{
+  const saudara=[...el.parentElement.children].filter(x=>x.classList&&x.classList.contains('reveal'));
+  const i=Math.max(0,saudara.indexOf(el));
+  if(!el.style.getPropertyValue('--rd'))el.style.setProperty('--rd',Math.min(i,5)*60+'ms')});
+window.__smObserve(document);
+const kepala=document.querySelector('header');
+if(kepala){const cek=()=>kepala.classList.toggle('scrolled',scrollY>8);
+  addEventListener('scroll',cek,{passive:true});cek()}
+})();
 </script>
 </body>
 </html>
