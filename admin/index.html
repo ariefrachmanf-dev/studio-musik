@@ -123,6 +123,55 @@ html[data-theme="dark"] .lihat-btn{color:#04211C!important}
 .tampil-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 @media(max-width:700px){.tampil-grid{grid-template-columns:1fr}.kat-row{grid-template-columns:1fr 130px}.back{display:none}.lihat-btn{font-size:13px;padding:8px 12px}}
 </style>
+<style>/* dashboard-admin-riset-2026-12-14 : Linear/Stripe SaaS pattern */
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--surface-2:#FBFAF7;--ink:#17202A;--mut:#5F6B76;--line:#E4DED2;--radius:10px;--shadow:0 1px 2px rgba(23,32,42,.05),0 8px 24px rgba(23,32,42,.06)}
+html[data-theme="dark"]{--bg:#0B1220;--surface:#111A2C;--surface-2:#0E1728;--ink:#F2EFE8;--mut:#A8B3C2;--line:#FFFFFF1F;--shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.32)}
+body{font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.studio-fluid{opacity:.16}
+html[data-theme="dark"] .studio-fluid{opacity:.22}
+.wrap{max-width:1200px;padding:0 24px}
+header{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.bar{padding:10px 0;min-height:56px}
+main.wrap{background:transparent;border:0;box-shadow:none;padding:0 24px;margin-top:8px}
+main>section{padding:24px 0;border-top:1px solid var(--line)}
+main>section:first-child{padding-top:28px}
+.eyebrow{font-size:11px;letter-spacing:.1em;margin-bottom:4px}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;margin-bottom:6px}
+h2{font-size:20px;letter-spacing:-.02em}
+.sub{font-size:14px;max-width:720px}
+.demo-label{margin-top:12px;padding:8px 12px;border-radius:8px;font-size:13px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow)}
+.stat small{font-size:11px;letter-spacing:.08em}
+.stat b{font-size:28px;line-height:1.15;margin-top:6px}
+.stat span{font-size:13px}
+.tabs{display:inline-flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:16px;max-width:100%;overflow-x:auto}
+.tabs button{border:0;border-radius:7px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.toolbar{gap:8px;margin-bottom:12px}
+input,select,textarea{font-size:14px;border-radius:8px;padding:9px 12px;min-height:40px}
+@media(max-width:700px){input,select,textarea{font-size:16px}}
+.btn,.lihat-btn,.keluar-btn{border-radius:8px;padding:9px 16px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.btn.small{padding:5px 10px;font-size:13px;min-height:32px}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+table{font-size:14px;min-width:620px}
+th,td{padding:10px 14px}
+thead th{font-size:11px;background:var(--surface-2)}
+tbody tr{transition:background .15s ease}
+.pill{padding:2px 9px;font-size:12px}
+.login-wrap{max-width:420px;margin:40px auto}
+.login-card{border-radius:12px;padding:28px;box-shadow:var(--shadow)}
+.login-card h1{font-size:24px}
+.akun-demo{border-radius:8px;font-size:13px;padding:12px 14px}
+footer{max-width:1200px;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 24px 32px;font-size:13px}
+dialog{border-radius:12px}
+.dlg-body{padding:24px}
+.field label,.login-card label,.tampil-grid label,.kat-row label{font-size:13px}
+.tampil-grid{gap:14px;margin-top:18px}
+.preview-mini{border-radius:10px;padding:20px;background:var(--surface)}
+.preview-mini h3{font-size:24px}
+@media(max-width:700px){.wrap,main.wrap{padding:0 16px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px}.stat b{font-size:24px}.toolbar .grow{flex-basis:100%}.tabs{display:flex;width:100%}.tabs button{flex:1;padding:7px 8px;font-size:13px}footer{padding:18px 16px 28px}}
+</style>
 </head>
 <body class="terkunci">
 <div class="studio-fluid" aria-hidden="true"></div>
@@ -130,7 +179,6 @@ html[data-theme="dark"] .lihat-btn{color:#04211C!important}
   <div class="wrap bar">
     <a class="brand" href="../" aria-label="StudioMusik admin, kembali ke demo"><span class="brand-name">Studio<span>Musik</span></span><small>Admin · Demo Primovia</small></a>
     <nav aria-label="Navigasi admin">
-      <a class="back perlu-login" href="../">← <span class="back-long">Kembali ke </span>demo</a>
       <a class="lihat-btn perlu-login" href="../">Lihat Website</a>
       <span class="role-badge perlu-login" id="roleBadge"></span>
       <button type="button" class="keluar-btn perlu-login" id="btnKeluar">Keluar</button>
