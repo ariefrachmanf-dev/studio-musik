@@ -520,7 +520,13 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
   .musik-lobi{padding:9px 13px 9px 11px}
   .musik-lobi .ml-status{display:none}
 }
+/* Equalizer hero mengikuti musik: idle sangat halus, live digerakkan AnalyserNode.
+   Batang hanya transform scaleY (GPU), tinggi wadah tetap 28px, caption aman. */
+.eq i{animation-duration:3.4s}
+@keyframes eq{from{transform:scaleY(.8)}to{transform:scaleY(1)}}
+.eq.eq-live i{animation:none;height:100%!important;will-change:transform}
 @media (prefers-reduced-motion:reduce){
+  .eq i{animation:none}
   .musik-lobi{transition:none}
   .musik-lobi:hover,.musik-lobi:active{transform:none}
   .musik-lobi[aria-pressed="true"] .ml-eq i{animation:none;height:11px}
@@ -1358,7 +1364,12 @@ if(sliderVolume){sliderVolume.value=Math.round(volume*100);
     }
   });
 }
-var ctx=null,master=null,kompresor=null,reverb=null,reverbGain=null,delayNode=null;
+var ctx=null,master=null,kompresor=null,reverb=null,reverbGain=null,delayNode=null,analyser=null;
+var eqEl=document.querySelector(".eq");
+var eqBatang=eqEl?Array.prototype.slice.call(eqEl.querySelectorAll("i")):[];
+var eqDasar=eqBatang.map(function(b){var h=parseFloat(b.style.height);return isNaN(h)?0.5:h/100});
+var eqKini=eqDasar.slice(),eqRaf=0,eqTerlihat=true,eqMeredup=false;
+var kurangGerak=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var timer=null,barBerikut=0,waktuBarBerikut=0,sedangMain=false,inginMain=false,terjedaTab=false;
 var TEMPO=72, DETIK_PER_KETUK=60/TEMPO, DETIK_PER_BAR=DETIK_PER_KETUK*4;
 /* Akor per bar: [bass MIDI, nada pad/piano MIDI...] */
@@ -1410,6 +1421,10 @@ function siapkanAudio(){
   kompresor.threshold.value=-14;kompresor.knee.value=12;
   kompresor.ratio.value=4;kompresor.attack.value=0.02;kompresor.release.value=0.24;
   master.connect(kompresor);kompresor.connect(ctx.destination);
+  /* Tap analisa untuk equalizer hero: hanya membaca, tidak mengubah suara. */
+  analyser=ctx.createAnalyser();analyser.fftSize=2048;
+  analyser.minDecibels=-90;analyser.maxDecibels=-28;analyser.smoothingTimeConstant=0.55;
+  kompresor.connect(analyser);
   reverb=ctx.createConvolver();reverb.buffer=buatImpulse(3.2,2.6);
   reverbGain=ctx.createGain();reverbGain.gain.value=0.35;
   reverb.connect(reverbGain);reverbGain.connect(master);
@@ -1521,6 +1536,80 @@ function penjadwal(){
     barBerikut++;
   }
 }
+/* Petakan data frekuensi nyata ke batang: band logaritmik 55 Hz-8 kHz,
+   kiri bass kanan treble, treble diberi kompensasi karena brush pelan. */
+function petaBand(data,sampleRate,fftSize,jumlah){
+  var hasil=[],binHz=sampleRate/fftSize;
+  var fMin=55,fMax=8000;
+  for(var b=0;b<jumlah;b++){
+    var f0=fMin*Math.pow(fMax/fMin,b/jumlah);
+    var f1=fMin*Math.pow(fMax/fMin,(b+1)/jumlah);
+    var i0=Math.max(1,Math.round(f0/binHz)),i1=Math.min(data.length-1,Math.max(i0+1,Math.round(f1/binHz)));
+    var puncak=0,jumlahNilai=0;
+    for(var i=i0;i<i1;i++){if(data[i]>puncak)puncak=data[i];jumlahNilai+=data[i]}
+    var rata=jumlahNilai/(i1-i0);
+    var nilai=(puncak*0.55+rata*0.45)/255;
+    var kompensasi=1+b*0.16;
+    hasil.push(Math.min(1,Math.pow(nilai,1.15)*kompensasi));
+  }
+  return hasil;
+}
+function gambarEq(){
+  eqBatang.forEach(function(batang,i){
+    batang.style.transform="scaleY("+eqKini[i].toFixed(3)+")";
+  });
+}
+function langkahEq(){
+  eqRaf=0;
+  if(kurangGerak||!eqBatang.length)return;
+  var target;
+  if(eqMeredup||!analyser){
+    target=eqDasar;
+  }else{
+    var data=new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+    var band=petaBand(data,ctx.sampleRate,analyser.fftSize,eqBatang.length);
+    target=band.map(function(v){return 0.12+0.88*v});
+  }
+  var selesai=true;
+  for(var i=0;i<eqBatang.length;i++){
+    var selisih=target[i]-eqKini[i];
+    /* Naik cepat mengikuti ketukan, turun pelan seperti jarum VU. */
+    eqKini[i]+=selisih*(selisih>0?0.55:0.12);
+    if(Math.abs(target[i]-eqKini[i])>0.004)selesai=false;
+  }
+  gambarEq();
+  if(eqMeredup){
+    if(selesai){ /* tenang: kembalikan animasi idle CSS yang sangat halus */
+      eqMeredup=false;
+      if(eqEl)eqEl.classList.remove("eq-live");
+      eqBatang.forEach(function(batang){batang.style.transform=""});
+      return;
+    }
+  }else if(!sedangMain&&!inginMain){
+    return;
+  }
+  if(eqTerlihat&&!document.hidden)eqRaf=requestAnimationFrame(langkahEq);
+}
+function nyalakanEq(){
+  if(kurangGerak||!eqBatang.length)return;
+  eqMeredup=false;
+  if(eqEl)eqEl.classList.add("eq-live");
+  if(!eqRaf&&eqTerlihat)eqRaf=requestAnimationFrame(langkahEq);
+}
+function redupkanEq(){
+  if(kurangGerak||!eqBatang.length||!eqEl||!eqEl.classList.contains("eq-live"))return;
+  eqMeredup=true;
+  if(!eqRaf)eqRaf=requestAnimationFrame(langkahEq);
+}
+/* rAF hanya saat hero terlihat: hemat baterai saat pengguna di bagian bawah. */
+if(eqEl&&"IntersectionObserver" in window){
+  new IntersectionObserver(function(entri){
+    eqTerlihat=entri[0].isIntersecting;
+    if(eqTerlihat&&(sedangMain||inginMain||eqMeredup)&&!eqRaf)
+      eqRaf=requestAnimationFrame(langkahEq);
+  },{threshold:0.05}).observe(eqEl);
+}
 function mulai(){
   if(!siapkanAudio())return;
   inginMain=true;terjedaTab=false;
@@ -1538,10 +1627,12 @@ function mulai(){
     }
     simpanPilihan(true);
     setTampilan(true,"Sedang diputar · ketuk jeda");
+    nyalakanEq();
   }).catch(function(){setTampilan(false,"Ketuk untuk memutar")});
 }
 function jeda(simpan){
   inginMain=false;
+  redupkanEq();
   if(ctx&&master){
     var sekarang=ctx.currentTime;
     master.gain.cancelScheduledValues(sekarang);
