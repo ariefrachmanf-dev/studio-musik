@@ -380,7 +380,7 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
   <section class="login-card" aria-labelledby="judulLogin">
     <p class="eyebrow">StudioMusik</p>
     <h1 id="judulLogin">Masuk Admin / Kasir</h1>
-    <p class="sub">Halaman admin terkunci. Login dulu sebagai admin atau kasir untuk mengelola alat, member, studio, booking, dan media audio/foto/video.</p>
+    <p class="sub">Halaman admin terkunci. Login sebagai admin atau kasir untuk mengelola alat, member, studio, booking, dan media audio/foto/video.</p>
     <form id="formLogin" novalidate style="margin-top:24px">
       <div class="field"><label for="loginUser">Username</label><input id="loginUser" type="text" autocomplete="username" required></div>
       <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
@@ -400,8 +400,8 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
 <main class="wrap">
   <section aria-labelledby="judulAdmin">
     <p class="eyebrow">Dashboard Admin</p>
-    <h1 id="judulAdmin">Kelola studio dari satu tempat.</h1>
-    <p class="sub">Alat musik, member, studio, dan booking — tambah, ubah, hapus, cari, dan atur status booking.</p>
+    <h1 id="judulAdmin">Satu tempat. Semua terkendali.</h1>
+    <p class="sub">Alat musik, member, studio, booking. Tambah, ubah, hapus, cari, atur status. Semua tercatat di MySQL.</p>
     <p class="demo-label" style="background:var(--ok-soft);color:var(--ok)"><strong>Terhubung API Spring:</strong> login, katalog, booking, pembayaran, dan media tersimpan di MySQL lewat <code>localhost:8080/api</code>. Booking dari halaman publik langsung masuk daftar di bawah.</p>
     <p class="demo-label" id="wajibGanti" hidden><strong>Password awal wajib diganti.</strong> Isi form <a href="#sectionAkun">Ganti Password</a> di bawah sebelum lanjut.</p>
     <div class="stats" id="stats" aria-label="Ringkasan statistik" aria-busy="true"><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div><div class="stat skeleton" aria-hidden="true"><span class="sk sk-teks pendek"></span><span class="sk sk-judul"></span></div></div>
@@ -410,7 +410,7 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
   <section id="data" aria-labelledby="judulData">
     <p class="eyebrow">Data</p>
     <h2 id="judulData">CRUD StudioMusik</h2>
-    <p class="sub" style="margin-bottom:24px">Pilih kategori, lalu kelola datanya. Perubahan tersimpan ke MySQL lewat API Spring.</p>
+    <p class="sub" style="margin-bottom:24px">Pilih kategori, kelola datanya. Setiap perubahan tersimpan ke MySQL lewat API Spring.</p>
     <div class="tabs" id="tabs" role="group" aria-label="Kategori data"></div>
     <div class="toolbar">
       <div class="grow"><input type="search" id="cari" placeholder="Cari nama, kode, atau keterangan…" aria-label="Cari data"></div>
@@ -424,7 +424,7 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
         <thead id="thead"></thead>
         <tbody id="tbody"></tbody>
       </table>
-      <div class="empty" id="empty" hidden>Tidak ada data yang cocok. Coba kata kunci lain, atau tambah data baru.</div>
+      <div class="empty" id="empty" hidden>Tidak ada data yang cocok. Ganti kata kunci, atau tambah data baru.</div>
     </div>
     <p class="note" id="jumlahBaris"></p>
   </section>
@@ -432,8 +432,8 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
 
   <section aria-labelledby="judulMedia" id="sectionMedia">
     <p class="eyebrow">Media — Audio, Foto, Video</p>
-    <h2 id="judulMedia">Unggah dan kelola media.</h2>
-    <p class="sub">File diunggah ke API Spring (<code>POST /api/media</code>), metadata-nya tersimpan di tabel <code>media</code> MySQL. Media publik tampil di galeri halaman utama dan bisa diputar/dilihat di bawah.</p>
+    <h2 id="judulMedia">Audio. Foto. Video. Di sini.</h2>
+    <p class="sub">File diunggah ke API Spring (<code>POST /api/media</code>), metadata tersimpan di tabel <code>media</code> MySQL. Yang publik tampil di galeri halaman utama dan bisa diputar/dilihat di bawah.</p>
     <form id="formMedia" class="panel" novalidate style="margin-bottom:24px">
       <h3>Upload media baru</h3>
       <div class="tampil-grid">
@@ -446,7 +446,7 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
         <div><label for="mediaAlat">Kaitkan ke alat</label><select id="mediaAlat"></select></div>
         <div><label for="mediaBooking">Kaitkan ke booking (hasil rekaman)</label><select id="mediaBooking"></select></div>
         <div><label for="mediaPublik">Tampil di galeri publik</label>
-          <input id="mediaPublik" type="checkbox" checked style="width:auto;min-height:auto"> <span class="hint">Centang = publik, kosong = privat</span></div>
+          <input id="mediaPublik" type="checkbox" checked style="width:auto;min-height:auto"> <span class="hint">Centang berarti publik. Kosong berarti privat.</span></div>
       </div>
       <p class="err" id="mediaErr" role="alert"></p>
       <button type="submit" class="btn" id="btnUploadMedia">Upload media</button>
@@ -475,14 +475,14 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
 
   <section id="koneksi" aria-labelledby="judulKoneksi">
     <p class="eyebrow">Koneksi Database</p>
-    <h2 id="judulKoneksi">Nyambung ke Spring + MySQL XAMPP.</h2>
+    <h2 id="judulKoneksi">Spring dan MySQL. Terhubung, atau tidak sama sekali.</h2>
     <p class="sub">Frontend ini disajikan Apache XAMPP, memanggil API Java Spring Boot di <code>http://localhost:8080/api</code> (konstanta <code>API_BASE</code> di atas skrip), dan Spring satu-satunya yang bicara ke MySQL <code>db_studio_musik</code> — kelola tabelnya lewat phpMyAdmin. Bila API mati, halaman menampilkan pesan &ldquo;API Spring belum jalan di localhost:8080&rdquo;.</p>
   </section>
 </main>
 
 <footer>
   <p><strong>StudioMusik — dashboard admin</strong></p>
-  <p>Dibuat oleh Arief Rachman Fikri · Primovia. Data tersimpan di MySQL lewat API Spring; harga katalog adalah harga contoh untuk ujian.</p>
+  <p>Dibuat oleh Arief Rachman Fikri · Primovia. Data tersimpan di MySQL lewat API Spring. Harga katalog adalah harga contoh untuk ujian.</p>
   <p><a href="../">← Kembali ke website StudioMusik</a></p>
 </footer>
 
@@ -507,7 +507,7 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
    Ganti API_BASE bila Spring jalan di alamat/port lain. */
 var API_BASE="http://localhost:8080/api";
 var API_ORIGIN=API_BASE.replace(/\/api\/?$/,"");
-var PESAN_API_MATI="API Spring belum jalan di localhost:8080. Jalankan Spring Boot (mvn spring-boot:run) dan MySQL XAMPP, lalu coba lagi.";
+var PESAN_API_MATI="API Spring belum jalan di localhost:8080. Jalankan Spring Boot (mvn spring-boot:run) dan MySQL XAMPP, lalu coba lagi. Data tidak diubah selama API mati.";
 var SESI_KEY="studiomusik-sesi-api-v1";
 
 var $=function(id){return document.getElementById(id)};
@@ -544,7 +544,7 @@ function api(path,opts){
    var data=null; try{data=teks?JSON.parse(teks):null}catch(e){}
    if(res.status===401&&sesi){
     sesi=null;simpanSesi();terapkanSesi();
-    throw new Error("Sesi berakhir atau token tidak berlaku. Login lagi ya.");
+    throw new Error("Sesi berakhir atau token tidak berlaku. Login lagi.");
    }
    if(!res.ok)throw new Error((data&&data.pesan)||("API menjawab "+res.status));
    return data;
@@ -727,7 +727,7 @@ function ubahStatus(id,status){
  if(status==="Terkonfirmasi"&&r){
   var dpWajib=Number(r.dpWajib!=null?r.dpWajib:Math.round((r.total||0)/2));
   if(Number(r.dpTerbayar||0)<dpWajib&&r.statusPembayaran==="Belum Bayar"){
-   toast("DP wajib dicatat dulu sebelum booking "+r.kode+" dikonfirmasi.");renderTable();return;
+   toast("DP wajib dicatat dulu. Booking "+r.kode+" belum bisa dikonfirmasi.");renderTable();return;
   }
  }
  api("/booking/"+encodeURIComponent(id)+"/status",{method:"PATCH",body:{status:status}})
