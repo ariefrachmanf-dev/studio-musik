@@ -623,6 +623,25 @@ footer .cols{grid-template-columns:1.618fr 1fr;gap:var(--g5)}
   footer .cols{grid-template-columns:1fr;gap:var(--g4)}
 }
 </style>
+<style>
+/* ===== Perbaikan kontras tombol 2026-12-15 =====
+   Akar masalah: aturan warna tautan html[data-theme] a mengalahkan
+   .btn, sehingga teks tombol tautan (Booking Studio A, CTA penutup,
+   sticky CTA HP) berwarna sama dengan latarnya dan tidak terbaca.
+   Tombol utama kini merah sinyal + teks putih di kedua tema. */
+a.btn,button.btn,a.sticky-cta{background:#D90429;color:#FFFFFF}
+a.btn:hover,button.btn:hover,a.sticky-cta:hover{background:#B3001B;color:#FFFFFF}
+a.btn.ghost,button.btn.ghost{background:transparent}
+html[data-theme="dark"] a.btn.ghost{color:#FF6B5E}
+html[data-theme="light"] a.btn.ghost{color:#8F0016}
+html[data-theme="dark"] a.btn.ghost:hover{background:#3A1114;color:#FF8A7A}
+html[data-theme="light"] a.btn.ghost:hover{background:#F3D9D7;color:#8F0016}
+a.btn.danger,button.btn.danger{background:transparent}
+/* Header selalu gelap: brand dan nav tetap putih tulang di kedua tema */
+html[data-theme] a.brand,html[data-theme] nav a{color:#F2EFE9}
+html[data-theme] nav a:hover{color:#FFFFFF}
+.chat-launcher{color:#FF7A6E}
+</style>
 </head>
 <body>
 <div class="studio-fluid" aria-hidden="true"></div>
