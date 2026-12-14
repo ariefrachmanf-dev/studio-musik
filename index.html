@@ -1071,7 +1071,8 @@ const sync=()=>document.body.classList.toggle('fluid-paused',document.hidden);do
 <!-- gambar-katalog-unsplash-2026-12-14 --><!-- repo-terpisah-studio-musik-2026-12-14 --><!-- admin-tampilan-nyambung-2026-12-14 --><!-- login-booking-nyambung-2026-12-14 -->
 <script>/* scroll-dua-arah-primovia-2026-12-15: animasi scroll atas-bawah
    disamakan dengan Primovia (scroll-dua-arah-rapi-2026-12-13).
-   - Unit .reveal di luar hero & kartu ringkasan, tanpa nesting dobel.
+   - Unit .reveal di luar hero, termasuk kartu ringkasan booking
+     (tetap position:static, hanya ikut animasi scroll), tanpa nesting dobel.
    - Armed hanya saat benar-benar di luar viewport (+buffer 28px).
    - Masuk dari bawah terangkat naik 20px, dari atas turun 20px,
      620ms cubic-bezier(.22,1,.36,1), stagger 40ms maks 5 urut arah scroll.
@@ -1083,10 +1084,11 @@ const sync=()=>document.body.classList.toggle('fluid-paused',document.hidden);do
 (()=>{try{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.documentElement.classList.add('motion');
-/* Tandai judul/panel/kartu statis sebagai unit scroll (hero & ringkasan tidak) */
+/* Tandai judul/panel/kartu statis sebagai unit scroll (hero tidak;
+   kartu ringkasan .panel.summary ikut, tetap position:static) */
 const pilih='section>.eyebrow,section>h2,section>.sub,.panel,.rule,details,.table-wrap,.honest';
 document.querySelectorAll(pilih).forEach(el=>{
-  if(el.closest('.hero')||el.classList.contains('summary'))return;
+  if(el.closest('.hero'))return;
   el.classList.add('reveal')});
 const BUFFER=28;
 const vh=()=> (window.visualViewport?visualViewport.height:innerHeight)||800;
@@ -1151,7 +1153,7 @@ const queue=(forceFast=false)=>{
    yang lahir di dalam viewport di-arm dari bawah lalu check menganimasikannya. */
 const daftar=(el,awal)=>{
   if(!el||!el.classList||!el.classList.contains('reveal'))return;
-  if(el.closest('.hero')||el.classList.contains('summary'))return;
+  if(el.closest('.hero'))return;
   if(els.includes(el))return;
   if(els.some(other=>other.contains(el)))return; /* tanpa nesting dobel */
   els=els.filter(other=>!el.contains(other));
