@@ -515,10 +515,20 @@ h1,h2,h3,.brand-name,.sum-item{font-weight:900;text-transform:uppercase;letter-s
 .musik-lobi[aria-pressed="true"] .ml-eq i:nth-child(3){animation-delay:.36s}
 .musik-lobi[aria-pressed="true"] .ml-eq i:nth-child(4){animation-delay:.54s}
 @keyframes ml-eq{0%,100%{height:5px}50%{height:16px}}
+/* Ruang aman footer: tombol musik+slider fixed tidak boleh menutupi
+   tautan "Masuk Admin/Kasir" di akhir halaman.
+   Desktop: wrap bottom 24 + tombol ±50 + gap 6 + slider ±38 = ±118px
+   dari bawah viewport; padding footer 152px memberi jeda ±34px.
+   HP: wrap bottom 84 (di atas CTA lengket) + tombol 48 + gap 6 +
+   slider 38 = 176px; padding footer 128px + padding body 76px = 204px. */
+footer{padding-bottom:152px}
+html{scroll-padding-bottom:152px}
 @media (max-width:560px){
   .musik-lobi-wrap{left:var(--s4);bottom:84px}
   .musik-lobi{padding:9px 13px 9px 11px}
   .musik-lobi .ml-status{display:none}
+  footer{padding-bottom:128px}
+  html{scroll-padding-bottom:204px}
 }
 /* Equalizer hero mengikuti musik: idle sangat halus, live digerakkan AnalyserNode.
    Batang hanya transform scaleY (GPU), tinggi wadah tetap 28px, caption aman. */
